@@ -7,9 +7,10 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "//build": "--include=dev est indispensable : l'hébergeur définit NODE_ENV=production (nécessaire à l'exécution), et npm omet alors les devDependencies — or tsc, vite et tailwind en font partie. Sans ce drapeau, la construction échoue sur « tsc: not found ».",
     "build": "npm run build:frontend && npm run build:backend",
-    "build:frontend": "npm --prefix frontend ci && npm --prefix frontend run build",
-    "build:backend": "npm --prefix backend ci && npm --prefix backend run prisma:generate && npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend ci --include=dev && npm --prefix backend run prisma:generate && npm --prefix backend run build",
     "//start": "Les variables sont vérifiées d'abord (message clair plutôt qu'une erreur interne de Prisma), puis les migrations sont appliquées : un déploiement qui change le schéma ne doit jamais servir de requêtes sur une base non migrée.",
     "start": "node scripts/check-env.mjs && npm --prefix backend run prisma:deploy && node backend/dist/server.js"
   }

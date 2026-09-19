@@ -214,6 +214,10 @@ Railway fait tourner un serveur Node permanent et fournit PostgreSQL : l'applica
 4. **Générez le domaine** (*Settings* → *Networking* → *Generate Domain*), puis reportez-le dans `CORS_ORIGIN` et redéployez.
 5. **Ouvrez l'URL immédiatement** pour faire la première configuration (voir la section suivante) — avant de diffuser l'adresse.
 
+### Si le déploiement plante
+
+**Pendant la construction**, `tsc: not found` (ou `vite: not found`) signifie que les dépendances de développement n'ont pas été installées : l'hébergeur définit `NODE_ENV=production`, et `npm ci` les omet alors — or `tsc`, `vite` et `tailwind` en font partie. C'est pourquoi les scripts de build de ce dépôt passent explicitement `--include=dev`.
+
 ### Si le déploiement plante au démarrage
 
 `npm start` vérifie d'abord la configuration et affiche précisément ce qui manque. Une erreur Prisma `P1012 — Environment variable not found: DATABASE_URL` signifie que la base n'est pas reliée au service : ajoutez PostgreSQL au projet (étape 2), puis la variable `DATABASE_URL` sur le service applicatif (étape 3). La construction, elle, n'a pas besoin de la base : elle réussit même sans ces variables.
