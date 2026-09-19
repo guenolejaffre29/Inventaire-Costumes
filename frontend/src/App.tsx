@@ -38,15 +38,20 @@ function RequireAuth({ children }: { children: ReactNode }) {
 
 /**
  * Tant qu'aucun compte n'existe (déploiement neuf), toute l'application redirige vers la
- * première configuration. Le statut n'est interrogé qu'une fois : dès qu'un compte existe,
- * la réponse ne change plus.
+ * première configuration.
+ *
+ * Ce statut est revérifié à chaque chargement et n'est jamais mis en cache durable : entre
+ * deux visites, quelqu'un d'autre a pu configurer l'installation. Sans cela, un navigateur
+ * ayant vu l'écran de configuration une fois continuerait d'y renvoyer indéfiniment, pour
+ * finir sur un refus du serveur (« déjà configurée »).
  */
 function SetupGate({ children }: { children: ReactNode }) {
   const location = useLocation();
   const { data, isLoading } = useQuery({
     queryKey: ["setup", "status"],
     queryFn: fetchSetupStatus,
-    staleTime: Infinity,
+    staleTime: 0,
+    gcTime: 0,
     retry: false,
   });
 

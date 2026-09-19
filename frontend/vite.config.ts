@@ -19,9 +19,9 @@ export default defineConfig(({ mode }) => {
         // doit donc fonctionner directement là où elle tourne réellement.
         devOptions: { enabled: true, type: "module" },
         manifest: {
-          name: "Inventaire Vestimentaire",
+          name: "Inventaire Costumes",
           short_name: "Inventaire",
-          description: "Gestion centralisée d'un inventaire de vêtements",
+          description: "Gestion centralisée de l'inventaire de costumes d'une association",
           theme_color: "#1f2937",
           background_color: "#ffffff",
           display: "standalone",

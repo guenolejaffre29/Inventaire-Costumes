@@ -33,7 +33,7 @@ export default function Login() {
       <Card className="w-full max-w-sm p-6">
         <div className="flex flex-col items-center gap-2 mb-6">
           <span className="text-3xl">👕</span>
-          <h1 className="text-xl font-semibold">Inventaire Vestimentaire</h1>
+          <h1 className="text-xl font-semibold">Inventaire Costumes</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">Connectez-vous à votre compte</p>
         </div>
 

@@ -44,7 +44,15 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <ErrorBoundary>
       <PersistQueryClientProvider
         client={queryClient}
-        persistOptions={{ persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: CACHE_BUSTER }}
+        persistOptions={{
+          persister,
+          maxAge: 1000 * 60 * 60 * 24 * 7,
+          buster: CACHE_BUSTER,
+          // L'état d'installation ne doit jamais être servi depuis le cache : il change une
+          // seule fois dans la vie du déploiement, et une réponse périmée enverrait
+          // indéfiniment vers un écran de configuration que le serveur refuse désormais.
+          dehydrateOptions: { shouldDehydrateQuery: (query) => query.queryKey[0] !== "setup" },
+        }}
       >
         <BrowserRouter>
           <AuthProvider>
