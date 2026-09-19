@@ -1,0 +1,105 @@
+import type { FastifyInstance } from "fastify";
+import { ConflictError, NotFoundError } from "../../lib/errors.js";
+import { createPersonSchema, updatePersonSchema } from "./schemas.js";
+
+const PERSON_SELECT = {
+  id: true,
+  name: true,
+  group: true,
+  ageGroup: true,
+  loans: { select: { returnedAt: true } },
+};
+
+/** Sépare les prêts en cours (qui bloquent la suppression) des prêts rendus (qui ne la
+ * bloquent pas : la personne peut partir avec son historique). */
+function withLoanCounts<T extends { loans: { returnedAt: Date | null }[] }>(person: T) {
+  const { loans, ...rest } = person;
+  return {
+    ...rest,
+    activeLoanCount: loans.filter((loan) => loan.returnedAt === null).length,
+    pastLoanCount: loans.filter((loan) => loan.returnedAt !== null).length,
+  };
+}
+
+/** Référentiel des personnes à qui l'on prête des costumes (onglet « Personnes »). */
+export default async function peopleRoutes(app: FastifyInstance) {
+  app.addHook("preHandler", app.authenticate);
+
+  app.get("/", async (request, reply) => {
+    const people = await app.prisma.person.findMany({
+      select: PERSON_SELECT,
+      orderBy: { name: "asc" },
+    });
+
+    reply.send({ people: people.map(withLoanCounts) });
+  });
+
+  app.post("/", async (request, reply) => {
+    const input = createPersonSchema.parse(request.body);
+    const userId = request.user!.id;
+
+    const existing = await app.prisma.person.findFirst({
+      where: { name: { equals: input.name, mode: "insensitive" } },
+      select: { name: true },
+    });
+    if (existing) {
+      throw new ConflictError(`« ${existing.name} » existe déjà dans la liste des personnes.`);
+    }
+
+    const person = await app.prisma.person.create({
+      data: { userId, name: input.name, group: input.group, ageGroup: input.ageGroup ?? null },
+      select: PERSON_SELECT,
+    });
+
+    reply.status(201).send({ person: withLoanCounts(person) });
+  });
+
+  app.patch("/:id", async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const input = updatePersonSchema.parse(request.body);
+
+    const existing = await app.prisma.person.findFirst({ where: { id } });
+    if (!existing) throw new NotFoundError("Personne");
+
+    const duplicate = await app.prisma.person.findFirst({
+      where: { id: { not: id }, name: { equals: input.name, mode: "insensitive" } },
+      select: { name: true },
+    });
+    if (duplicate) {
+      throw new ConflictError(`« ${duplicate.name} » existe déjà dans la liste des personnes.`);
+    }
+
+    const person = await app.prisma.person.update({
+      where: { id },
+      data: { name: input.name, group: input.group, ageGroup: input.ageGroup ?? null },
+      select: PERSON_SELECT,
+    });
+
+    reply.send({ person: withLoanCounts(person) });
+  });
+
+  app.delete("/:id", async (request, reply) => {
+    const { id } = request.params as { id: string };
+
+    const existing = await app.prisma.person.findFirst({
+      where: { id },
+      select: { name: true, _count: { select: { loans: { where: { returnedAt: null } } } } },
+    });
+    if (!existing) throw new NotFoundError("Personne");
+
+    // Seuls les prêts en cours bloquent : tant qu'une pièce est dehors, on doit savoir chez qui.
+    if (existing._count.loans > 0) {
+      throw new ConflictError(
+        `« ${existing.name} » a ${existing._count.loans} pièce(s) en cours d'emprunt : enregistrez leur retour avant de supprimer la fiche.`,
+      );
+    }
+
+    // Les prêts déjà rendus partent avec la fiche (la contrainte SQL interdit de les laisser
+    // orphelins, et cet historique n'a plus d'intérêt une fois la personne supprimée).
+    await app.prisma.$transaction([
+      app.prisma.loan.deleteMany({ where: { personId: id } }),
+      app.prisma.person.delete({ where: { id } }),
+    ]);
+    reply.status(204).send();
+  });
+}

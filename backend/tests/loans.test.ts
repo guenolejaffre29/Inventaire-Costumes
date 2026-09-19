@@ -1,0 +1,150 @@
+import type { FastifyInstance } from "fastify";
+import request from "supertest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { CSRF_HEADER, createAdminDirectly, createPerson, createTestApp, loginAs, uniqueSuffix } from "./helpers.js";
+
+describe("Recherche d'emprunts par personne", () => {
+  let app: FastifyInstance;
+  let cookie: string;
+  const sfx = uniqueSuffix();
+
+  beforeAll(async () => {
+    app = await createTestApp();
+    const user = await createAdminDirectly(app);
+    cookie = await loginAs(app, user.email, user.password);
+  });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  async function createItem(name: string, quantity = 1) {
+    const res = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name, quantity });
+    return res.body.item.id as string;
+  }
+
+  const personIds = new Map<string, string>();
+  async function personneId(name: string) {
+    if (!personIds.has(name)) personIds.set(name, await createPerson(app, cookie, name));
+    return personIds.get(name)!;
+  }
+
+  async function lend(itemId: string, borrowerName: string) {
+    const res = await request(app.server)
+      .post(`/api/clothes/${itemId}/loans`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ personId: await personneId(borrowerName) });
+    return res.body.item.activeLoans.find((l: { borrowerName: string }) => l.borrowerName === borrowerName).id as string;
+  }
+
+  function returnLoan(itemId: string, loanId: string) {
+    return request(app.server)
+      .post(`/api/clothes/${itemId}/loans/${loanId}/return`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+  }
+
+  it("liste les prêts en cours et passés d'une personne, en cours en premier", async () => {
+    const item1 = await createItem("Gilet vert");
+    const item2 = await createItem("Coiffe rousse");
+
+    const loan1 = await lend(item1, `Yann Le Gall ${sfx}`);
+    await returnLoan(item1, loan1);
+    await lend(item2, `Yann Le Gall ${sfx}`);
+
+    const res = await request(app.server)
+      .get("/api/loans")
+      .query({ search: `Yann Le Gall ${sfx}` })
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+
+    expect(res.status).toBe(200);
+    expect(res.body.total).toBe(2);
+    expect(res.body.loans[0].returnedAt).toBeNull();
+    expect(res.body.loans[0].clothingItem.id).toBe(item2);
+    expect(res.body.loans[1].returnedAt).not.toBeNull();
+  });
+
+  it("ne retourne pas les prêts d'une autre personne", async () => {
+    const item = await createItem("Ceinture noire");
+    await lend(item, `Morgane Le Bris ${sfx}`);
+
+    const res = await request(app.server)
+      .get("/api/loans")
+      .query({ search: `Yann Le Gall ${sfx}` })
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+
+    expect(res.body.loans.every((l: { borrowerName: string }) => l.borrowerName !== `Morgane Le Bris ${sfx}`)).toBe(true);
+  });
+
+  it("suggère des noms d'emprunteurs déjà connus", async () => {
+    const res = await request(app.server)
+      .get("/api/loans/borrowers")
+      .query({ search: `Morgane Le Bris ${sfx}` })
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+
+    expect(res.status).toBe(200);
+    expect(res.body.borrowers).toContain(`Morgane Le Bris ${sfx}`);
+  });
+
+  it("liste les emprunteurs en cours par ordre alphabétique, avec leur nombre de pièces", async () => {
+    const item1 = await createItem("Coiffe alphabétique", 2);
+    const item2 = await createItem("Gilet alphabétique");
+
+    await lend(item1, `Zoé Tanguy ${sfx}`);
+    await lend(item1, `Anna Kerguen ${sfx}`);
+    const rendu = await lend(item2, `Anna Kerguen ${sfx}`);
+    await returnLoan(item2, rendu);
+
+    const res = await request(app.server).get("/api/loans/current-borrowers").set("Cookie", cookie).set(CSRF_HEADER);
+
+    expect(res.status).toBe(200);
+    const noms = res.body.borrowers.map((b: { name: string }) => b.name);
+    expect(noms.indexOf(`Anna Kerguen ${sfx}`)).toBeLessThan(noms.indexOf(`Zoé Tanguy ${sfx}`));
+
+    const anna = res.body.borrowers.find((b: { name: string }) => b.name === `Anna Kerguen ${sfx}`);
+    // Le prêt rendu ne doit pas être compté : il ne reste qu'une pièce en cours.
+    expect(anna.itemCount).toBe(1);
+    expect(anna.since).toBeTruthy();
+  });
+
+  it("n'inclut pas une personne ayant tout rendu", async () => {
+    const item = await createItem("Ceinture rendue");
+    const loanId = await lend(item, `Personne Rendue ${sfx}`);
+    await returnLoan(item, loanId);
+
+    const res = await request(app.server).get("/api/loans/current-borrowers").set("Cookie", cookie).set(CSRF_HEADER);
+
+    expect(res.body.borrowers.map((b: { name: string }) => b.name)).not.toContain(`Personne Rendue ${sfx}`);
+  });
+
+  it("permet de réemprunter un article après son retour", async () => {
+    const item = await createItem("Chapeau paille");
+    const alanLoan = await lend(item, `Alan ${sfx}`);
+    await returnLoan(item, alanLoan);
+    await lend(item, `Erwan ${sfx}`);
+
+    const alanRes = await request(app.server)
+      .get("/api/loans")
+      .query({ search: `Alan ${sfx}` })
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+    expect(alanRes.body.total).toBe(1);
+    expect(alanRes.body.loans[0].returnedAt).not.toBeNull();
+
+    const erwanRes = await request(app.server)
+      .get("/api/loans")
+      .query({ search: `Erwan ${sfx}` })
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+    expect(erwanRes.body.total).toBe(1);
+    expect(erwanRes.body.loans[0].returnedAt).toBeNull();
+  });
+});

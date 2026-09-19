@@ -1,0 +1,24 @@
+# En développement (docker-compose.yml) : sert sur le port 80/443 du conteneur, sans domaine.
+# En production, remplacez {$DOMAIN} par votre nom de domaine réel — Caddy obtient alors
+# automatiquement un certificat Let's Encrypt et force HTTPS, sans configuration supplémentaire.
+{$DOMAIN:localhost} {
+	encode gzip
+
+	# Toutes les requêtes /api/* sont transmises telles quelles au backend Fastify.
+	handle /api/* {
+		reverse_proxy backend:3001
+	}
+
+	# Le reste sert l'application React (fichiers statiques + fallback SPA pour le routeur côté client).
+	handle {
+		root * /usr/share/caddy
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		X-Frame-Options "SAMEORIGIN"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+	}
+}

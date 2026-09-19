@@ -1,0 +1,260 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  // Le compte fondateur, unique (index partiel `users_single_superadmin`) : seul habilité à
+  // gérer les comptes administrateurs. Non attribuable via l'API.
+  superadmin
+  admin
+  member
+}
+
+enum ConnectionCodePurpose {
+  initial_activation
+  password_reset
+}
+
+enum ActivityAction {
+  create
+  update
+  delete
+}
+
+enum PersonGroup {
+  danseurs
+  sonneurs
+  autres
+}
+
+enum PersonAgeGroup {
+  enfants
+  ados
+  adultes
+}
+
+model User {
+  id                  String    @id @default(uuid())
+  email               String    @unique
+  passwordHash        String    @map("password_hash")
+  displayName         String    @map("display_name")
+  role                UserRole  @default(member)
+  activatedAt         DateTime? @map("activated_at")
+  // Null tant que la personne n'a pas terminé (ou passé) le guide de démarrage.
+  // Stocké côté serveur pour ne pas le relancer à chaque nouvel appareil.
+  tutorialSeenAt      DateTime? @map("tutorial_seen_at")
+  isActive            Boolean   @default(true) @map("is_active")
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+
+  sessions            Session[]
+  connectionCodes     ConnectionCode[] @relation("CodeOwner")
+  issuedCodes         ConnectionCode[] @relation("CodeIssuer")
+  categories          Category[]
+  locations           Location[]
+  conditions          Condition[]
+  clothingItems       ClothingItem[]
+  inventoryMovements  InventoryMovement[]
+  activityLogs        ActivityLog[]
+  loans               Loan[]
+  people              Person[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userAgent  String?   @map("user_agent")
+  ipAddress  String?   @map("ip_address")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  expiresAt  DateTime  @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model ConnectionCode {
+  id          String                @id @default(uuid())
+  userId      String                @map("user_id")
+  user        User                  @relation("CodeOwner", fields: [userId], references: [id], onDelete: Cascade)
+  codeHash    String                @map("code_hash")
+  purpose     ConnectionCodePurpose
+  createdById String?               @map("created_by")
+  createdBy   User?                 @relation("CodeIssuer", fields: [createdById], references: [id], onDelete: SetNull)
+  expiresAt   DateTime              @map("expires_at")
+  usedAt      DateTime?             @map("used_at")
+  createdAt   DateTime              @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("connection_codes")
+}
+
+model LoginAttempt {
+  id        BigInt   @id @default(autoincrement())
+  email     String
+  ipAddress String   @map("ip_address")
+  success   Boolean
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([email, createdAt])
+  @@index([ipAddress, createdAt])
+  @@map("login_attempts")
+}
+
+model Category {
+  id        String     @id @default(uuid())
+  userId    String?    @map("user_id")
+  user      User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  parentId  String?    @map("parent_id")
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Category[] @relation("CategoryTree")
+  name      String
+  position  Int        @default(0)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  clothingItems ClothingItem[]
+
+  @@unique([parentId, name])
+  @@index([userId])
+  @@map("categories")
+}
+
+model Location {
+  id        String     @id @default(uuid())
+  userId    String?    @map("user_id")
+  user      User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+  parentId  String?    @map("parent_id")
+  parent    Location?  @relation("LocationTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Location[] @relation("LocationTree")
+  name      String
+  position  Int        @default(0)
+  createdAt DateTime   @default(now()) @map("created_at")
+  updatedAt DateTime   @updatedAt @map("updated_at")
+
+  clothingItems ClothingItem[]
+
+  @@unique([parentId, name])
+  @@index([userId])
+  @@map("locations")
+}
+
+model Condition {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  position  Int      @default(0)
+  isDefault Boolean  @default(false) @map("is_default")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  clothingItems ClothingItem[]
+
+  @@unique([name])
+  @@index([userId])
+  @@map("conditions")
+}
+
+model ClothingItem {
+  id              String         @id @default(uuid())
+  userId          String?        @map("user_id")
+  user            User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  reference       String
+  name            String
+  categoryId      String?        @map("category_id")
+  category        Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  size            String?
+  color           String?
+  conditionId     String?        @map("condition_id")
+  condition       Condition?     @relation(fields: [conditionId], references: [id], onDelete: SetNull)
+  locationId      String?        @map("location_id")
+  location        Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  quantity        Int            @default(1)
+  estimatedValue  Decimal?       @map("estimated_value") @db.Decimal(10, 2)
+  description     String?
+  createdAt       DateTime       @default(now()) @map("created_at")
+  updatedAt       DateTime       @updatedAt @map("updated_at")
+
+  movements InventoryMovement[]
+  loans     Loan[]
+
+  @@unique([reference])
+  @@index([userId, categoryId])
+  @@index([userId, name])
+  @@map("clothing_items")
+}
+
+model Person {
+  id        String          @id @default(uuid())
+  userId    String?         @map("user_id")
+  user      User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name      String
+  group     PersonGroup     @map("person_group")
+  // Obligatoire pour les danseurs et sonneurs, absent pour « autres » (validé côté API).
+  ageGroup  PersonAgeGroup? @map("age_group")
+  createdAt DateTime        @default(now()) @map("created_at")
+  updatedAt DateTime        @updatedAt @map("updated_at")
+
+  loans Loan[]
+
+  // Une seule fiche par nom : c'est ce qui empêche « Yann Le Gall » et « yann le gall »
+  // de coexister et de fausser le suivi des emprunts.
+  @@unique([name])
+  @@index([userId, group])
+  @@map("people")
+}
+
+model Loan {
+  id             String       @id @default(uuid())
+  clothingItemId String       @map("clothing_item_id")
+  clothingItem   ClothingItem @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+  personId       String       @map("person_id")
+  // Restrict : on refuse de supprimer une personne qui a un historique d'emprunts,
+  // plutôt que d'effacer cet historique en silence.
+  person         Person       @relation(fields: [personId], references: [id], onDelete: Restrict)
+  userId         String?      @map("user_id")
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  lentAt         DateTime     @map("lent_at")
+  returnedAt     DateTime?    @map("returned_at")
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@index([userId, personId])
+  @@index([clothingItemId])
+  @@map("loans")
+}
+
+model InventoryMovement {
+  id             BigInt       @id @default(autoincrement())
+  clothingItemId String       @map("clothing_item_id")
+  clothingItem   ClothingItem @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+  userId         String?      @map("user_id")
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  delta          Int
+  reason         String?
+  createdAt      DateTime     @default(now()) @map("created_at")
+
+  @@index([clothingItemId])
+  @@map("inventory_movements")
+}
+
+model ActivityLog {
+  id         BigInt         @id @default(autoincrement())
+  userId     String?        @map("user_id")
+  user       User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  entityType String         @map("entity_type")
+  entityId   String         @map("entity_id")
+  action     ActivityAction
+  summary    String
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  @@index([userId, createdAt])
+  @@map("activity_log")
+}

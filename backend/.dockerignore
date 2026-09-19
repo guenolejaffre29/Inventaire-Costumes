@@ -1,0 +1,19 @@
+# Contexte de build du backend (docker-compose : context ./backend).
+# Sans ce fichier, `COPY . .` embarquerait secrets et données réelles dans les couches de l'image.
+
+node_modules
+dist
+*.tsbuildinfo
+
+# Secrets : fournis par docker-compose via l'environnement, jamais copiés dans l'image.
+.env
+.env.*
+
+# Données réelles : base PostgreSQL locale et sauvegardes (contiennent des hash de mot de passe).
+.local-db
+backups
+
+# Inutile en production.
+tests
+coverage
+*.log

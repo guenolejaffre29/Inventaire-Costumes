@@ -1,0 +1,298 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { createPerson, deletePerson, listPeople, updatePerson, type PersonInput } from "../api/people";
+import type { Person, PersonAgeGroup, PersonGroup } from "../api/types";
+import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
+import { useToast } from "../context/ToastContext";
+import { toUserMessage } from "../lib/errorMessage";
+
+const GROUPS: { value: PersonGroup; label: string; icon: string }[] = [
+  { value: "danseurs", label: "Danseurs", icon: "💃" },
+  { value: "sonneurs", label: "Sonneurs", icon: "🎶" },
+  { value: "autres", label: "Autres", icon: "👥" },
+];
+
+const AGE_GROUPS: { value: PersonAgeGroup; label: string }[] = [
+  { value: "enfants", label: "Enfants" },
+  { value: "ados", label: "Ados" },
+  { value: "adultes", label: "Adultes" },
+];
+
+const EMPTY_FORM: PersonInput = { name: "", group: "danseurs", ageGroup: "adultes" };
+
+function PersonForm({
+  title,
+  value,
+  onChange,
+  onSubmit,
+  onCancel,
+  submitLabel,
+  isPending,
+}: {
+  title: string;
+  value: PersonInput;
+  onChange: (next: PersonInput) => void;
+  onSubmit: () => void;
+  onCancel?: () => void;
+  submitLabel: string;
+  isPending: boolean;
+}) {
+  // « Autres » n'a pas de tranche d'âge : on la retire dès que ce groupe est choisi.
+  const setGroup = (group: PersonGroup) =>
+    onChange({ ...value, group, ageGroup: group === "autres" ? null : (value.ageGroup ?? "adultes") });
+
+  return (
+    <Card className="p-4 flex flex-col gap-3">
+      <h2 className="font-semibold">{title}</h2>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <TextField
+          label="Nom"
+          placeholder="Prénom et nom"
+          value={value.name}
+          onChange={(e) => onChange({ ...value, name: e.target.value })}
+        />
+        <SelectField label="Groupe" value={value.group} onChange={(e) => setGroup(e.target.value as PersonGroup)}>
+          {GROUPS.map((group) => (
+            <option key={group.value} value={group.value}>
+              {group.label}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          label="Tranche d'âge"
+          value={value.ageGroup ?? ""}
+          disabled={value.group === "autres"}
+          onChange={(e) => onChange({ ...value, ageGroup: e.target.value as PersonAgeGroup })}
+        >
+          {value.group === "autres" ? (
+            <option value="">—</option>
+          ) : (
+            AGE_GROUPS.map((age) => (
+              <option key={age.value} value={age.value}>
+                {age.label}
+              </option>
+            ))
+          )}
+        </SelectField>
+      </div>
+      <div className="flex gap-2">
+        <Button onClick={onSubmit} disabled={!value.name.trim() || isPending}>
+          {submitLabel}
+        </Button>
+        {onCancel && (
+          <Button variant="secondary" onClick={onCancel}>
+            Annuler
+          </Button>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function PersonRow({
+  person,
+  onEdit,
+  onDelete,
+  isDeleting,
+}: {
+  person: Person;
+  onEdit: () => void;
+  onDelete: () => void;
+  isDeleting: boolean;
+}) {
+  return (
+    <li className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
+      <Link to={`/emprunts?personne=${person.id}`} className="min-w-0 hover:text-brand-600">
+        <span className="font-medium block truncate">{person.name}</span>
+        <span className="text-xs text-gray-500 dark:text-gray-400">
+          {person.activeLoanCount > 0 ? (
+            <span className="text-amber-600 dark:text-amber-400">
+              {person.activeLoanCount} pièce{person.activeLoanCount > 1 ? "s" : ""} en cours
+            </span>
+          ) : person.pastLoanCount > 0 ? (
+            `${person.pastLoanCount} emprunt${person.pastLoanCount > 1 ? "s" : ""} rendu${person.pastLoanCount > 1 ? "s" : ""}`
+          ) : (
+            "aucun emprunt"
+          )}
+        </span>
+      </Link>
+      <span className="flex items-center gap-2 shrink-0">
+        <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
+          Renommer
+        </Button>
+        <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
+          Supprimer
+        </Button>
+      </span>
+    </li>
+  );
+}
+
+export default function People() {
+  const queryClient = useQueryClient();
+  const { notifySuccess, notifyError } = useToast();
+  const [form, setForm] = useState<PersonInput>(EMPTY_FORM);
+  const [editing, setEditing] = useState<{ id: string; input: PersonInput } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<Person | null>(null);
+
+  const { data, isLoading } = useQuery({ queryKey: ["people"], queryFn: listPeople });
+
+  const invalidate = () => {
+    queryClient.invalidateQueries({ queryKey: ["people"] });
+    queryClient.invalidateQueries({ queryKey: ["loans"] });
+  };
+
+  const createMutation = useMutation({
+    mutationFn: () => createPerson({ ...form, name: form.name.trim() }),
+    onSuccess: () => {
+      invalidate();
+      setForm(EMPTY_FORM);
+      notifySuccess("Personne ajoutée.");
+    },
+    onError: (err) => notifyError(toUserMessage(err, "Impossible d'ajouter cette personne.")),
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: () => updatePerson(editing!.id, { ...editing!.input, name: editing!.input.name.trim() }),
+    onSuccess: () => {
+      invalidate();
+      setEditing(null);
+      notifySuccess("Personne mise à jour.");
+    },
+    onError: (err) => notifyError(toUserMessage(err, "Impossible de mettre à jour cette personne.")),
+  });
+
+  const deleteMutation = useMutation({
+    mutationFn: deletePerson,
+    onSuccess: () => {
+      invalidate();
+      setConfirmDelete(null);
+      notifySuccess("Personne supprimée.");
+    },
+    onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer cette personne.")),
+  });
+
+  // Supprimer une fiche emporte son historique de prêts : on le dit avant, pas après.
+  function askDelete(person: Person) {
+    if (person.pastLoanCount > 0) setConfirmDelete(person);
+    else deleteMutation.mutate(person.id);
+  }
+
+  const people = data?.people ?? [];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h1 className="text-2xl font-semibold">Personnes</h1>
+      <p className="text-sm text-gray-600 dark:text-gray-400">
+        Les prêts se font depuis cette liste : une seule fiche par personne évite les doublons dus à l'orthographe.
+      </p>
+
+      {editing ? (
+        <PersonForm
+          title="Modifier une personne"
+          value={editing.input}
+          onChange={(input) => setEditing({ ...editing, input })}
+          onSubmit={() => updateMutation.mutate()}
+          onCancel={() => setEditing(null)}
+          submitLabel="Enregistrer"
+          isPending={updateMutation.isPending}
+        />
+      ) : (
+        <PersonForm
+          title="Ajouter une personne"
+          value={form}
+          onChange={setForm}
+          onSubmit={() => createMutation.mutate()}
+          submitLabel="Ajouter"
+          isPending={createMutation.isPending}
+        />
+      )}
+
+      {confirmDelete && (
+        <Card className="p-4 border-red-300 dark:border-red-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm">
+            Supprimer « {confirmDelete.name} » effacera aussi ses {confirmDelete.pastLoanCount} emprunt
+            {confirmDelete.pastLoanCount > 1 ? "s" : ""} déjà rendu{confirmDelete.pastLoanCount > 1 ? "s" : ""}.
+            Les costumes concernés ne sont pas touchés.
+          </p>
+          <div className="flex gap-2 shrink-0">
+            <Button variant="secondary" onClick={() => setConfirmDelete(null)}>
+              Annuler
+            </Button>
+            <Button
+              variant="danger"
+              onClick={() => deleteMutation.mutate(confirmDelete.id)}
+              disabled={deleteMutation.isPending}
+            >
+              Supprimer quand même
+            </Button>
+          </div>
+        </Card>
+      )}
+
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <Spinner />
+        </div>
+      )}
+
+      {data && people.length === 0 && (
+        <EmptyState
+          icon="👥"
+          title="Aucune personne enregistrée"
+          description="Ajoutez les danseurs, sonneurs et autres personnes à qui vous prêtez des costumes."
+        />
+      )}
+
+      {GROUPS.map((group) => {
+        const members = people.filter((person) => person.group === group.value);
+        if (members.length === 0) return null;
+
+        const sections =
+          group.value === "autres"
+            ? [{ label: null as string | null, members }]
+            : AGE_GROUPS.map((age) => ({
+                label: age.label,
+                members: members.filter((person) => person.ageGroup === age.value),
+              })).filter((section) => section.members.length > 0);
+
+        return (
+          <div key={group.value} className="flex flex-col gap-2">
+            <h2 className="font-semibold">
+              <span aria-hidden>{group.icon}</span> {group.label}{" "}
+              <Badge tone="gray">{members.length}</Badge>
+            </h2>
+            {sections.map((section) => (
+              <div key={section.label ?? "tous"} className="flex flex-col gap-1">
+                {section.label && (
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 px-1">
+                    {section.label} ({section.members.length})
+                  </h3>
+                )}
+                <Card className="p-2">
+                  <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+                    {section.members.map((person) => (
+                      <PersonRow
+                        key={person.id}
+                        person={person}
+                        isDeleting={deleteMutation.isPending}
+                        onEdit={() =>
+                          setEditing({
+                            id: person.id,
+                            input: { name: person.name, group: person.group, ageGroup: person.ageGroup },
+                          })
+                        }
+                        onDelete={() => askDelete(person)}
+                      />
+                    ))}
+                  </ul>
+                </Card>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

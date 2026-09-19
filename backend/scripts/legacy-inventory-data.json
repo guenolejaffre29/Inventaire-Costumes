@@ -1,0 +1,3772 @@
+[
+  {
+    "gender": "Garçons",
+    "sheet": "Costume \"1910\"",
+    "items": [
+      {
+        "name": "veste Auray Trad 1910",
+        "code": null,
+        "quantity": 15,
+        "estimatedValue": null,
+        "description": "16.0 | 15.0"
+      },
+      {
+        "name": "Gilet Trad neuf",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "14.0 | 13.0"
+      },
+      {
+        "name": "Gilet trad broché noir 1910",
+        "code": "GBN",
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7+1 | quantité brute: \"7+1\""
+      },
+      {
+        "name": "Gilet trad broché marron 1910",
+        "code": "GBC",
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "3 en cours | 5.0"
+      },
+      {
+        "name": "Gilet trad brodé rose (Parme)",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Gilet Auray trad 1910 (ancien)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Chemise col mao simple plastron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Chemise ancienne plastron",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Chemise à col simple",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "2.0 | 3.0"
+      },
+      {
+        "name": "Chemise à col arrondi",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Chemise col cassé sans plastron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Chemise col cassé avec plastron",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Plastron col cassé ancien",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "(ancien = sans plastron) | 6.0"
+      },
+      {
+        "name": "Plastron col cassé neuf",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Pantalon noir",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "11.0 | 12.0"
+      },
+      {
+        "name": "Pantalon rayé 2018 LABOUREUR",
+        "code": "PRL",
+        "quantity": 7,
+        "estimatedValue": 642.05,
+        "description": "different raye/couleur | 8.0 | 7.0 | valeur brute: \"642,05 euros\""
+      },
+      {
+        "name": "Pantalon rayé à pont",
+        "code": null,
+        "quantity": 16,
+        "estimatedValue": null,
+        "description": "different raye/couleur | 16.0"
+      },
+      {
+        "name": "Pantalon raye braguette",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "different raye/couleur | 11.0"
+      },
+      {
+        "name": "ceinture beige flanelle",
+        "code": null,
+        "quantity": 14,
+        "estimatedValue": null,
+        "description": "14.0"
+      },
+      {
+        "name": "ceinture beige flanelle avec plie",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "6.0 | 7.0"
+      },
+      {
+        "name": "Chapeau Auray velours 1910",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "17.0 | 11.0"
+      },
+      {
+        "name": "Chapeau paille 1910",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "9.0 | 10+1 | quantité brute: \"10+1\""
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume civil",
+    "items": [
+      {
+        "name": "Veste de ville noir",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "1 ancien | 6.0 | 7+1 | quantité brute: \"7+1\""
+      },
+      {
+        "name": "Veste de ville raye noir/gris",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Veste de ville gris",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Veste de ville marron/gris",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Redingote",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Gilet de ville noir",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Gilet de ville rouille \"tréger\"",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Gilet de ville violet",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Gilet de ville maron gris raye",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Gilet de ville broché noir",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "?"
+      },
+      {
+        "name": "Gilet ville marron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Gilet ville carreaute",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Gilet ville fleurs motif",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Gilet ville fleurs rayé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Costume de civil 3 pièce bleu",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "absent | ?"
+      },
+      {
+        "name": "Costume civil gris rayure rouge et blanc 2pièces",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Costume civil noir 2 pièces",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Veste marron claire",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "noté 2 en 2018 | 1.0"
+      },
+      {
+        "name": "Costume civil bleu marine 2pièces",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Costume civil noir raye gris",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Costume civil gris rayé 2pièces",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Chemise blanche raye bleu/marron col cravate",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "? | 10.0"
+      },
+      {
+        "name": "chemise beige écru",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon rayé bleu",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon rayé gris",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon noir rayé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon maron claire",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon maron fonce carreau",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon noir",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "12.0"
+      },
+      {
+        "name": "pantalon gris a pont elastic (jogging)",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Borsalino",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Borsalino vert",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Canotiers",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Casquette à carreau",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Gilet récent",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Cravatte récente",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Pantalon à carreau récent",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume scénique bragou",
+    "items": [
+      {
+        "name": "Gilet Beige galon noir",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "11 + 1 Michel | 11.0 | 12.0"
+      },
+      {
+        "name": "Gilet noir galon gris",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "11.0"
+      },
+      {
+        "name": "Bragou blanc neuf",
+        "code": null,
+        "quantity": 19,
+        "estimatedValue": null,
+        "description": "17.0 | 19.0"
+      },
+      {
+        "name": "Guêtre noir neuve",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "dont 1 celibataire | 6.0"
+      },
+      {
+        "name": "Ceinture noir",
+        "code": null,
+        "quantity": 21,
+        "estimatedValue": null,
+        "description": "13 anciennes - 7 neuves | ? | 21.0"
+      },
+      {
+        "name": "Gilet Lauzac rouge",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "12.0"
+      },
+      {
+        "name": "Bragou noir",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "RANGE dans Carton Tablier Pourlet Noeud vert | 8.0 | 9.0"
+      },
+      {
+        "name": "Ceinture rouge",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "dont 6 anciennes | 13.0 | 13+6 | quantité brute: \"13+6\""
+      },
+      {
+        "name": "Bragou blanc ancien",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "?"
+      },
+      {
+        "name": "Guêtre ancienne",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "dont 1 celibataire | 8.0 | 9.0"
+      },
+      {
+        "name": "Guetre bleu marine",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "cf \"ancien costume\" | 3.0 | 4.0"
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume 1870",
+    "items": [
+      {
+        "name": "veste Trad 1870",
+        "code": "VT",
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "10.0 | 11+1 | quantité brute: \"11+1\""
+      },
+      {
+        "name": "Gilet blanc à revers rouge",
+        "code": "GBR",
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "10 + 1 Yann vari | 12.0"
+      },
+      {
+        "name": "Chemise 1870",
+        "code": "CB",
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "1 modèle original | 10.0 | 11+1 | quantité brute: \"11+1\""
+      },
+      {
+        "name": "Pantalon à pont noir",
+        "code": "PPN",
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "PPN06 manque 1bouton | 9 + 1 Yann Vari | 11.0"
+      },
+      {
+        "name": "Chapeau 1870 mélusine",
+        "code": "CM",
+        "quantity": 5,
+        "estimatedValue": 725.0,
+        "description": "5.0 | valeur brute: \"725 euros\""
+      },
+      {
+        "name": "Chapeau 1870 feutre",
+        "code": "CF",
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "plus 1 pas termine | 4+1 | 5+1 | quantité brute: \"5+1\""
+      },
+      {
+        "name": "Boucle de chapeau",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": 165.0,
+        "description": "? | valeur brute: \"165 euros\""
+      },
+      {
+        "name": "Boucles anciennes modèles",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": 80.0,
+        "description": "? | valeur brute: \"80 euros\""
+      },
+      {
+        "name": "Floulard de cou blanc",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "1 modèle original | ? | 10.0"
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume Pourlet",
+    "items": [
+      {
+        "name": "Veste Pourlet",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "4.0 | 3.0"
+      },
+      {
+        "name": "Veste pourlet ancienne",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Gilet Pourlet",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "11.0"
+      },
+      {
+        "name": "Chemise rayé bleu pourlet",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Gouriz Pourlet",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Chapeau Pourlet",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume militaire",
+    "items": [
+      {
+        "name": "Veste bleu Horizon",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Veste militaire officier",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Pantalon bleu horizon",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Pantalon rouge",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Bande moltière bleu horizon",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Bande moltière noir",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Calot Bleu horizon",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "1.0 | 3.0"
+      },
+      {
+        "name": "Casque",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "perso morvan"
+      },
+      {
+        "name": "Veste verte",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Veste beige",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Pantalon beige",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Pantalon vert",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Béret beige",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Béret bleu marine",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Képi marine",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Képi gendarmerie",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Calot bleu récent",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Calot poilu",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Galon",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2 paire | 2 PAIRE | quantité brute: \"2 PAIRE\""
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Costume de travail",
+    "items": [
+      {
+        "name": "Veste de travail bleu",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Veste moleskine",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Blouse bleu",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Blouse grise",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "?"
+      },
+      {
+        "name": "Vareuse rouge",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Vareuse bleue",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Vareuse violette",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Varreuse gris raye",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Gilet de travail cotelé",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Chemise en lin",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Chemise ancienne col simple plastron",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "6.0 | 5.0"
+      },
+      {
+        "name": "Chemise ancienne col simple",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Chemise ancienne col mao",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "2.0 | ds carton costume travail"
+      },
+      {
+        "name": "Chemise lin KA col mao",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "4.0 | 5.0"
+      },
+      {
+        "name": "Chemise lin don Claire Lavenant",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "?"
+      },
+      {
+        "name": "Chemise rayé rouge + bleu",
+        "code": "CRRB",
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Pantalon teint marron, beige ( naturelle",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Pantalon de travail bleu",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Pantalon pêcheur marron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "pantalon velour cotele",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "pantalon \"velours cotele\" | 4.0"
+      },
+      {
+        "name": "Ceinture verte flanelle",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Ceinture verte avec plie + velcro",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Casquette de Marine",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Casquette d'ouvrier",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Béret noir",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "2.0 | 5.0"
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Accessoires",
+    "items": [
+      {
+        "name": "Noeud papillon",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "4 triangle | 10.0 | 12.0"
+      },
+      {
+        "name": "Col",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "col cassé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Mouchoir cou",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Cravatte noir",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Cravatte couleur",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "12.0"
+      },
+      {
+        "name": "Mouchoir",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Fourragère",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Galon militaire",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "paire | 1.0"
+      },
+      {
+        "name": "foulard maire tricolore",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "echarpe marron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Manchette homme",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Bretelles beige",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Bretelle noir",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Bretelle grise",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Bretelle grise raye noir",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Bretelle verte",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Ceinture",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "2.0 | 3.0"
+      },
+      {
+        "name": "Corde ceinture",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chaussons espadrille noir",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1 paire | quantité brute: \"1 paire\""
+      },
+      {
+        "name": "Chaussons espadrille bleu",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1 paire | quantité brute: \"1 paire\""
+      },
+      {
+        "name": "Chaussons espadrille marron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1 paire | quantité brute: \"1 paire\""
+      },
+      {
+        "name": "Chaussons noirs",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8 paires | quantité brute: \"8 paires\""
+      },
+      {
+        "name": "Chaussure claquuette",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "pointure 43"
+      },
+      {
+        "name": "casquette civil tissu gris/marron",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Cannes",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Batons bois",
+        "code": null,
+        "quantity": 16,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Saccoche cuire",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Sac à patatte",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Bannière rouge",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "haute",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "42 \\ 43"
+      },
+      {
+        "name": "claquette",
+        "code": null,
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": "43.0"
+      },
+      {
+        "name": "Bretelle à pince",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      }
+    ]
+  },
+  {
+    "gender": "Garçons",
+    "sheet": "Ancien costume",
+    "items": [
+      {
+        "name": "Gilet lalaisse revers rouge",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Veste Lalaisse revers vert",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Veste ancien 1900",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Veste ancienne",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Gilet violet brodé rhuys",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Gilets gris anciens",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Gilet ancien 1900",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "A VOIR SURCINTRE CAR DIFFERENT TETE | 1.0 | 4.0"
+      },
+      {
+        "name": "Gilet ancien",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "11.0 | 4.0"
+      },
+      {
+        "name": "chemise blanche rayé bleu + gris à col",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chemise lin troué",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Pantalon ancien noir",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "a voir poche difference | 5.0 | 6.0"
+      },
+      {
+        "name": "Bragou sale",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Bragou déchiré",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guêtre bleu",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "3.0 | 4.0"
+      },
+      {
+        "name": "Ceinture rouge ancienne",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Ceinture bleu",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "flanelle | 4.0"
+      },
+      {
+        "name": "Ceinture rouge rayé",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Ceinture noir uni",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Ceinture noir plissé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chapeau ancien vert",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Chapeau taupe",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "1.0 | 2.0"
+      },
+      {
+        "name": "Chapeau ancien",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Drap lin troué",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Costumes 1870-1890",
+    "items": [
+      {
+        "name": "Robes rouge",
+        "code": "RR",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Robes rayé verte",
+        "code": "RRV",
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Robes chevron grise",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Jupons rayé couleur",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons rouge",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons marron rayé",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Jupons bleu rayé",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Tabliers brochée bleu grande bavette",
+        "code": "TBB",
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tabliers brochée vert petite bavette",
+        "code": "TBV",
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Tablier marron petite bavette",
+        "code": "TM",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier beige moiré grande bavette",
+        "code": "TBM",
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Tablier beige moiré petite bavette",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tablier ancien petite bavette jaune 1890",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Tablier nouveau petite bavette jaune 1890",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier orange moiré grande bavette",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Tablier orange moiré petite bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier noir moiré grande bavette",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Tablier rouge petit point petite bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier saumon petite bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier saumon grande bavette",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tablier beige clair moiré grande bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier ocre satiné broché petite fleur grande bavette",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Tablier café moiré petite bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Bonnet",
+        "code": null,
+        "quantity": 17,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe",
+        "code": null,
+        "quantity": 15,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Col",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe Kornek",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe",
+        "code": null,
+        "quantity": 20,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Manchettes poignées serré guipure",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "quantité brute: \"7 paires\""
+      },
+      {
+        "name": "Manchettes poignées serré dentelle anglaise",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "quantité brute: \"6 paires\""
+      },
+      {
+        "name": "Manchettes poignées serré dentelle anglaise à boutons",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "quantité brute: \"12 paires\""
+      },
+      {
+        "name": "Guimpe à châle dentelle anglaise ancienne",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe à châle neuf plissé",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe à châle froufrou mousseline blanche",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tissu pour dentelle guimpe à châle",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe à châle froufrou mousseline noir",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "coiffe lalaisse",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Châle brochée marron",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Châle cachemire Espagne",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Châle cachemire",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "13.0"
+      },
+      {
+        "name": "Bottines plates",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "quantité brute: \"9 paires\""
+      },
+      {
+        "name": "Ballerines avec boucles",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "quantité brute: \"8 paires + 2 solo\""
+      },
+      {
+        "name": "Collants blanc",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "quantité brute: \"8 paires neuves + 3 utilisées\""
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Costumes 1900",
+    "items": [
+      {
+        "name": "Robes 1900",
+        "code": "ROA",
+        "quantity": 24,
+        "estimatedValue": null,
+        "description": "25.0 | quantité brute: \"24 + 1 ségo + 1 Youna\""
+      },
+      {
+        "name": "Jupes guilliers",
+        "code": "JGU",
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "quantité brute: \"6 + 1 ségo + 1 Emilie\""
+      },
+      {
+        "name": "Jupes noires été",
+        "code": "JNE",
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes chorales",
+        "code": "JCH",
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail bordeau",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail grise",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail noires",
+        "code": "JTN",
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail vertes",
+        "code": "JTV",
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail bleues",
+        "code": "JTB",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes travail marron",
+        "code": "JTM",
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "quantité brute: \"5+1 Youna\""
+      },
+      {
+        "name": "Haut de ville",
+        "code": "HTV",
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Caraco noir de travail sans lacet",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Caraco noir de travail avec lacet",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Haut beige rayé travail",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "9.0 | quantité brute: \"8 + 1 Youna\""
+      },
+      {
+        "name": "Haut travail noir anciens",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Haut travail noir nouveaux",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chemise travail blanche",
+        "code": null,
+        "quantity": 33,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chemisier blanc col claudine",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Haut mazurka",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "quantité brute: \"10+ 4\""
+      },
+      {
+        "name": "Jupes mendiants",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Boudins",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Culotte bleu",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Culotte blanche",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons rayé marron",
+        "code": "JRB",
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "10.0 | quantité brute: \"10 + 1 Youna\""
+      },
+      {
+        "name": "Jupon rayé couleur",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons rayé beige",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "4.0"
+      },
+      {
+        "name": "Jupons rayé bleu",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Jupons bleu blanc rouge",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Bragou de travail paludier",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Bragou patineuse bleu",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Variable (chemise de nuit blanche)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons mendiants lin rayé",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Panty fendu",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Panty blanc",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupons blanc",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier beige saumon",
+        "code": "TPF/TGF",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Tablier lavoir",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier blanc cuisine",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier bleu fleurette ancien",
+        "code": "TBFA",
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier bleu fleurette neuf",
+        "code": "TBFN",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier bleu nuit petite bavette",
+        "code": null,
+        "quantity": 17,
+        "estimatedValue": null,
+        "description": "17.0"
+      },
+      {
+        "name": "Tablier bleu rayé",
+        "code": "TBR",
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier broché aubergine",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier broché beige gauffré",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Tablier broché gris",
+        "code": "TGG",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier bronze brodé grande bavette",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier gris bleu tout les jours",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier lalaisse",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier losange ocre petite bavette",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier rouge malaisie",
+        "code": "TRM",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier marron brodé grande bavette",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Tablier marron brodé petite bavette",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6 dont 1 sans bavette"
+      },
+      {
+        "name": "Tablier marron petite bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier marron moiré grande bavette",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tablier noir broché gros bouquet ancien",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Tablier noir broché petit bouquet grande bavette",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "9.0"
+      },
+      {
+        "name": "Tablier noir uni grande bavette ancien",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tablier noir moiré grande bavette neufs",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Tablier rose soie sauvage",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Tablier rouge brodé petite bavette",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "12.0"
+      },
+      {
+        "name": "Tablier rouge grand carreau",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "quantité brute: \"13 +1 inès\""
+      },
+      {
+        "name": "Tablier rouge grande rayure",
+        "code": "TGR",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier rouge petite carreau",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "7.0"
+      },
+      {
+        "name": "Tablier satin brodé petit bouquet",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Tablier satin noir festonné",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Tablier velours brodé",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Tablier velours brodé petit bouquet",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Tablier velours peint noir grande bavette",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Tablier velours peint violet grande bavette",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier vert carreau",
+        "code": "TVC",
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier vert sans bavette",
+        "code": "TVCSB",
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier violet brodé grande bavette",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "8.0 | quantité brute: \"4+ 1 ségo\""
+      },
+      {
+        "name": "Tablier marron petite fleur grande bavette",
+        "code": "TMPF",
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tabllier rayé bleu blanc rouge",
+        "code": "TALa",
+        "quantity": 0,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier marron satiné feuille grande bavette",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tablier petite fleur moutarde",
+        "code": "TPFM",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier mendiant",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "quantité brute: \"9 +1 lorena + 1 Youna\""
+      },
+      {
+        "name": "Manchettes tulle brodé machine simple",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "quantité brute: \"6 paires\""
+      },
+      {
+        "name": "Manchettes tulle brodé machine",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paires\""
+      },
+      {
+        "name": "Manchettes crochet serré",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "quantité brute: \"3 paires\""
+      },
+      {
+        "name": "Manchettes grand tulle",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paires\""
+      },
+      {
+        "name": "Manchettes crochet peu serré",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paires\""
+      },
+      {
+        "name": "Manchettes tulle brodé",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "quantité brute: \"2 paires\""
+      },
+      {
+        "name": "Manchette gros crochet",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paires +1 seule\""
+      },
+      {
+        "name": "Manchette dentelle anglaise (à Yann)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "quantité brute: \"2 paires\""
+      },
+      {
+        "name": "Col sans dentelle",
+        "code": null,
+        "quantity": 17,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe sans dentelle",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Col dentelle",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe dentelle",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffette",
+        "code": null,
+        "quantity": 24,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Manchons travail blanc",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "quantité brute: \"11 paires +2 à carreaux\""
+      },
+      {
+        "name": "Manchons travail marron",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paires\""
+      },
+      {
+        "name": "Manchons travail vert",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "quantité brute: \"8 paires\""
+      },
+      {
+        "name": "Manchons travail bleu",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "quantité brute: \"9 paires +1 seul\""
+      },
+      {
+        "name": "Chapeau paille noir travail",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe à châle",
+        "code": null,
+        "quantity": 16,
+        "estimatedValue": null,
+        "description": "quantité brute: \"16 (mélangé avec 1870)\""
+      },
+      {
+        "name": "Nœud blanc",
+        "code": null,
+        "quantity": 37,
+        "estimatedValue": null,
+        "description": "37.0"
+      },
+      {
+        "name": "Lavallière",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Nœud noir",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Capot Pluvigner",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe blanche travail",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe noir travail",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "quantité brute: \"5 + 1 sego\""
+      },
+      {
+        "name": "Châle rouge",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "10.0"
+      },
+      {
+        "name": "Châle écru en tulle ancien",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Châle de travail carreaux bleu et écossais bleu",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Châle blanc tulle",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Châle tulle noir",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": "14.0"
+      },
+      {
+        "name": "Châle velours noir",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "13.0"
+      },
+      {
+        "name": "Châle broché noir",
+        "code": null,
+        "quantity": 19,
+        "estimatedValue": null,
+        "description": "19.0"
+      },
+      {
+        "name": "Châle mérinos noir",
+        "code": null,
+        "quantity": 16,
+        "estimatedValue": null,
+        "description": "17.0"
+      },
+      {
+        "name": "Châle noir",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Guimpe à châle noir",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "2.0"
+      },
+      {
+        "name": "Tissu guimpe à châle noir",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Fichu blanc",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "fichu bleu gros carreau",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "fichu marron carreau clair",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Fichu travail marron carreau foncé",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "quantité brute: \"8 (+ pas terminé)\""
+      },
+      {
+        "name": "Fichu noir",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Pélerine noir",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chaussette laine couleur",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "quantité brute: \"5 paires\""
+      },
+      {
+        "name": "Ceinture noir avec boucle",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "13.0"
+      },
+      {
+        "name": "Ceinture noir sans boucle",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3 + rouleau stock"
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Costumes 1920-1930",
+    "items": [
+      {
+        "name": "Robes 1925 mode à col ancienne",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": "11.0"
+      },
+      {
+        "name": "Robes 1925 mode à châle ancienne",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "3.0"
+      },
+      {
+        "name": "Robes 1925 neuf",
+        "code": "RAI",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "8.0"
+      },
+      {
+        "name": "Jupons beige rayé",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "6.0"
+      },
+      {
+        "name": "Tablier saumon festonné",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Tablier noir velours brodé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier velours noir brodé jaune neuf",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "en cours"
+      },
+      {
+        "name": "Tablier velours bordeaux brodé neuf",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "en cours"
+      },
+      {
+        "name": "Tablier bleu perlé",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5.0"
+      },
+      {
+        "name": "Manchettes brodé",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "quantité brute: \"5 PAIRES\""
+      },
+      {
+        "name": "Coiffes 1920 neuf",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Col 1920 neuf",
+        "code": null,
+        "quantity": 11,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe 1920 neuf",
+        "code": null,
+        "quantity": 15,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffette",
+        "code": null,
+        "quantity": 25,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Châle velours brodé",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "1.0"
+      },
+      {
+        "name": "Chaussure intermédiaire",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "5 paires | quantité brute: \"5 paires\""
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Costumes 1935-1940",
+    "items": [
+      {
+        "name": "Robes 1930/1940 Trad ancienne",
+        "code": null,
+        "quantity": 27,
+        "estimatedValue": null,
+        "description": "29.0"
+      },
+      {
+        "name": "Tablier noir trad ancien",
+        "code": null,
+        "quantity": 33,
+        "estimatedValue": null,
+        "description": "31.0"
+      },
+      {
+        "name": "Coiffe 1930",
+        "code": null,
+        "quantity": 20,
+        "estimatedValue": null,
+        "description": "quantité brute: \"20 +1 naig reine\""
+      },
+      {
+        "name": "Guimpe 1930",
+        "code": null,
+        "quantity": 19,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Col 1930",
+        "code": null,
+        "quantity": 15,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "coiffette 1930",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "manchette 1930",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "quantité brute: \"2 noires décousues\""
+      },
+      {
+        "name": "Coiffe 1940",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Guimpe 1940",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Col 1940",
+        "code": null,
+        "quantity": 14,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffette 1940",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Gant 1940",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 paire\""
+      },
+      {
+        "name": "Chaussure mariée blanche",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "quantité brute: \"2 paires\""
+      },
+      {
+        "name": "Trottines noir",
+        "code": null,
+        "quantity": 26,
+        "estimatedValue": null,
+        "description": "quantité brute: \"26 paires +1 Inès\""
+      },
+      {
+        "name": "Broches",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Barette",
+        "code": null,
+        "quantity": 14,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Foulard blanc",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Foulard noir",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Dons Kevrenn",
+    "items": [
+      {
+        "name": "Tablier noir 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier gris 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier vert 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier richelieu noir 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier dentelle beige1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tissu noir 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe auray trad 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "guimpe 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "col 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 13,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coifette 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "gants noirs 1940 satin (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant) | quantité brute: \"1 paires\""
+      },
+      {
+        "name": "gants dentelles blanc 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coifette dentelles 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe dentelles 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "cols dentelles 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "jupons blanc 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "manchettes noires 1940 (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier richelieux gris (Carton costume 1940)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Gilet homme velours (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "gilet homme ville (Famille Ezanno)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "veste homme velours (Famille Ezanno)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier noir grande bavette crêpe (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coifette (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier crêpe beige 1940 (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier bleu peint grande bavette (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier velours noir 1940 (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier crêpe gris (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "gilet+veste homme (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe enfants (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Ensemble homme (gilet,veste,pantalon,chapeau de Baud) (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier noir crêpe avec lys (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier bleu marine perlé fleur (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Caracot+jupe aven perlé (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Ezanno)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier a point rose (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier tulle bavette rose (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier tulle perlé (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Veste homme velours (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier noir velours peint (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 perlé (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Veste homme velours (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "gilet homme (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier crêpe perlé (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier dentelle bordeaux fil d'or (Famille Kerneur)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier créme 1940 (Famille Griffin)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 avec velours devoré (Famille Griffin)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "col, guimpe ensemble (Famille Griffin)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coifette (Famille Griffin)",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe 1940 (Famille Griffin)",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1920 (Famille Carnac 1)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier velours noir (Famille Carnac 1)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1920 (Famille Le Floch)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 (Famille Le Floch)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Le Floch)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier richelieu orange (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 perlé + tablier vert richelieu (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Famille bagouse Trinité sur mer (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier velours brodé rouge (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier bleu gris (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier crepe noir (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier soie violet broder (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Chapeau homme poil de taupe (Famille Montigné Etel)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Le Ménéah)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe a châle 1940 (Famille Le Ménéah)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier en tule brodé (Famille Le Ménéah)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1920 (Famille Le Ménéah)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 perlé (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier tulle couleur (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier crêpe creme a terminer (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier filet couleur saumon (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier richelieu rosé (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier richelieu mauve (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier crêpe noir perlé (Famille Crac'h)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Ardeven)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier richelieux orange (Famille Le Yondre)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant) | quantité brute: \"1 paire\""
+      },
+      {
+        "name": "robe a châle 1940 perlé (Famille Le Yondre)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "paires de manchette (Famille Le Yondre)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 perlé (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier violet prune peint (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier violet peint (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe 1940 (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "col 1940 (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffette (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "gants enfants (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "morceau dentelles (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "pince a cheveux (Famille Le Gloahec)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 perlé doré (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 enfants, ado (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tabliers enfants bleu peint (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier enfants rose brodé (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier enfants turquoise brodé perlé (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "col auray 1940 (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe 1940 (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffette 1940 (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Dentelle manchette (Famille Le Port)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "beguins (Famille Le Port)",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe Lorient (Famille Le Port)",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier noir crepe brodé (Famille Parisse)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "robe 1940 (Famille Parisse)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Jupe + caracot perlé pourlet (Famille Politis)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier velours noir peint (Famille Politis)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Robe 1940 (Famille Olivier)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "tablier guipure noir (Famille Olivier)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "chale velours avec chenille (Famille Olivier)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Tablier gris brodé, perlé (Famille Pluneret)",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "coiffe Lorient (Famille ( don yann-vari))",
+        "code": null,
+        "quantity": 2,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Jupons (Carton)",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Culotte (Carton)",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      },
+      {
+        "name": "Petite robe (Carton)",
+        "code": null,
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": "Don / achat (registre Kevrenn, à vérifier / fusionner avec l'inventaire courant)"
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Dérobée",
+    "items": [
+      {
+        "name": "Jupes",
+        "code": null,
+        "quantity": 21,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Robes",
+        "code": null,
+        "quantity": 12,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "haut/ chemisier",
+        "code": null,
+        "quantity": 16,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Gilet",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "foulard",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "chaussures",
+        "code": null,
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": "quantité brute: \"5 paires\""
+      },
+      {
+        "name": "Pull",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": "quantité brute: \"1 Inès\""
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Autres terroir",
+    "items": [
+      {
+        "name": "Robes Rhuys",
+        "code": "ROR",
+        "quantity": 5,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Robes pourlet",
+        "code": "ROP",
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Haut pourlet",
+        "code": "HCP",
+        "quantity": 3,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Haut guilliers",
+        "code": "HGG",
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Jupes parisienne",
+        "code": null,
+        "quantity": 6,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier guillier gris perle",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier pourlet nœud vert",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier pourlet ocre",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier guillier noir",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier richelieu pourlet",
+        "code": null,
+        "quantity": 8,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier pourlet prune",
+        "code": null,
+        "quantity": 4,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Tablier rayés prune empire",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Capot pourlet",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe artisane",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Coiffe Guillier",
+        "code": null,
+        "quantity": 7,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Chapeau Parisienne",
+        "code": null,
+        "quantity": 10,
+        "estimatedValue": null,
+        "description": null
+      },
+      {
+        "name": "Sac à main",
+        "code": null,
+        "quantity": 1,
+        "estimatedValue": null,
+        "description": null
+      }
+    ]
+  },
+  {
+    "gender": "Filles",
+    "sheet": "Mercerie",
+    "items": [
+      {
+        "name": "Ruban de velours 10 cm",
+        "code": null,
+        "quantity": 9,
+        "estimatedValue": null,
+        "description": "Mercerie — 9 rouleaux"
+      }
+    ]
+  }
+]

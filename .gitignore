@@ -1,0 +1,45 @@
+# Dépendances
+node_modules/
+
+# Builds
+dist/
+build/
+dev-dist/
+
+# Environnement
+.env
+.env.local
+*.env.local
+
+# Base PostgreSQL locale (scripts/local-db.ts) — données réelles, jamais dans Git
+backend/.local-db/
+
+# Sauvegardes (scripts/backup.ts) — contiennent des données réelles (dont des hash de mot de passe)
+backend/backups/
+
+
+# Logs
+*.log
+npm-debug.log*
+
+# Éditeurs / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Tests / couverture
+coverage/
+
+# Artefacts de build TypeScript incrémental
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Graphe de connaissances généré (/graphify) — régénérable, pas du code source
+graphify-out/
+
+# Outillage local de Claude Code (chemins absolus propres à la machine)
+.claude/
+
+# Scripts jetables de vérification (jamais versionnés)
+*.local.ts

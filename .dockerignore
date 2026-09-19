@@ -1,0 +1,23 @@
+# Contexte de build du frontend (docker-compose : context . — la racine du dépôt).
+# Sans ce fichier, les 528 Mo du dépôt seraient envoyés au démon Docker, secrets et
+# base de données locale compris.
+
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+frontend/dev-dist
+
+# Secrets : fournis par docker-compose via l'environnement, jamais copiés dans l'image.
+**/.env
+**/.env.*
+
+# Données réelles : base PostgreSQL locale et sauvegardes (contiennent des hash de mot de passe).
+backend/.local-db
+backend/backups
+
+# Inutile au build.
+.git
+graphify-out
+backend/tests
+**/coverage
+**/*.log

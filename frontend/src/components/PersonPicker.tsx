@@ -1,0 +1,102 @@
+import { useState } from "react";
+import type { Person, PersonAgeGroup, PersonGroup } from "../api/types";
+import { SelectField } from "./ui";
+
+const GROUPS: { value: PersonGroup; label: string }[] = [
+  { value: "danseurs", label: "Danseurs" },
+  { value: "sonneurs", label: "Sonneurs" },
+  { value: "autres", label: "Autres" },
+];
+
+const AGE_GROUPS: { value: PersonAgeGroup; label: string }[] = [
+  { value: "enfants", label: "Enfants" },
+  { value: "ados", label: "Ados" },
+  { value: "adultes", label: "Adultes" },
+];
+
+/** Sélection en cascade groupe → tranche d'âge → personne : sur une longue liste, on ne
+ * déroule jamais plus d'une dizaine de noms. « Autres » n'a pas de tranche d'âge, l'étape
+ * intermédiaire est alors sautée. */
+export function PersonPicker({
+  people,
+  selectedPersonId,
+  onSelect,
+}: {
+  people: Person[];
+  selectedPersonId: string;
+  onSelect: (personId: string) => void;
+}) {
+  const [group, setGroup] = useState<PersonGroup | "">("");
+  const [ageGroup, setAgeGroup] = useState<PersonAgeGroup | "">("");
+
+  const needsAgeGroup = group !== "" && group !== "autres";
+  const canListPeople = group === "autres" || (needsAgeGroup && ageGroup !== "");
+
+  const matching = canListPeople
+    ? people.filter((person) => person.group === group && (group === "autres" || person.ageGroup === ageGroup))
+    : [];
+
+  function changeGroup(next: PersonGroup | "") {
+    setGroup(next);
+    setAgeGroup("");
+    onSelect("");
+  }
+
+  function changeAgeGroup(next: PersonAgeGroup | "") {
+    setAgeGroup(next);
+    onSelect("");
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="grid gap-2 sm:grid-cols-3">
+        <SelectField label="Groupe" value={group} onChange={(e) => changeGroup(e.target.value as PersonGroup | "")}>
+          <option value="">Choisir…</option>
+          {GROUPS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </SelectField>
+
+        <SelectField
+          label="Tranche d'âge"
+          value={ageGroup}
+          disabled={!needsAgeGroup}
+          onChange={(e) => changeAgeGroup(e.target.value as PersonAgeGroup | "")}
+        >
+          {needsAgeGroup ? (
+            <>
+              <option value="">Choisir…</option>
+              {AGE_GROUPS.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </>
+          ) : (
+            <option value="">—</option>
+          )}
+        </SelectField>
+
+        <SelectField
+          label="Personne"
+          value={selectedPersonId}
+          disabled={!canListPeople || matching.length === 0}
+          onChange={(e) => onSelect(e.target.value)}
+        >
+          <option value="">{canListPeople ? "Choisir…" : "…"}</option>
+          {matching.map((person) => (
+            <option key={person.id} value={person.id}>
+              {person.name}
+            </option>
+          ))}
+        </SelectField>
+      </div>
+
+      {canListPeople && matching.length === 0 && (
+        <p className="text-sm text-gray-500 dark:text-gray-400">Personne dans cette catégorie pour l'instant.</p>
+      )}
+    </div>
+  );
+}
