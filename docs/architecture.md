@@ -52,6 +52,15 @@ Voir [backend/prisma/schema.prisma](../backend/prisma/schema.prisma) pour la dé
 - **loans** — chaque emprunt d'une pièce (`clothing_item_id`, `person_id`, `lent_at`, `returned_at` nullable) ; plusieurs prêts peuvent être ouverts simultanément sur un même article (jusqu'à sa quantité totale), un par personne. Source de vérité de la disponibilité et recherchable par personne via l'onglet Emprunts
 - **activity_log** — journal des actions (créations/modifications/suppressions)
 
+## Servir le frontend depuis l'API
+
+Deux modes de déploiement coexistent, sans configuration à basculer :
+
+- **Docker Compose** (VPS) : Caddy sert les fichiers du frontend et relaie `/api` vers le backend. L'image du backend ne contient pas `frontend/dist`, donc `plugins/static-frontend` ne trouve rien et reste inactif.
+- **Hébergeur à service unique** (Railway, Render) : le frontend est construit à côté du backend, `plugins/static-frontend` le détecte et le sert. Une seule origine, donc le cookie `SameSite=Lax` fonctionne sans configuration CORS.
+
+Le repli monopage (toute URL inconnue renvoie `index.html`) passe par l'unique gestionnaire de route inconnue de `plugins/error-handler`, qui délègue au décorateur `serveSpaFallback` quand il existe. `/api` en est explicitement exclu : une route d'API inexistante doit rester un 404 JSON, jamais du HTML (vérifié par `tests/http.test.ts`).
+
 ## Premier lancement et mises à jour
 
 `/api/setup` est le seul point d'entrée non authentifié qui écrit en base. Il ne répond que tant que la table `users` est vide et se referme définitivement ensuite, la vérification étant refaite **à l'intérieur** de la transaction de création pour que deux appels simultanés ne puissent pas produire deux comptes fondateurs. Il crée le superadministrateur et, au choix, importe l'inventaire livré (`prisma/seed-data/inventaire-initial.json`) ou amorce des taxonomies par défaut. Ce fichier ne contient aucun compte ni empreinte de mot de passe : l'auteur de chaque ligne est réattribué au compte fondateur à l'import.

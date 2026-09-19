@@ -1,0 +1,16 @@
+{
+  "name": "inventaire-vestimentaire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inventaire de costumes — API Fastify et application web servies par un seul service",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "npm --prefix frontend ci && npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend ci && npm --prefix backend run prisma:generate && npm --prefix backend run build",
+    "//start": "Les migrations sont appliquées avant le démarrage : un déploiement qui change le schéma ne doit jamais servir de requêtes sur une base non migrée.",
+    "start": "npm --prefix backend run prisma:deploy && node backend/dist/server.js"
+  }
+}

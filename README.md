@@ -143,7 +143,7 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (72 tests)
+cd backend && npm test    # tests d'intégration API (74 tests)
 cd frontend && npm test   # tests de composants/logique (38 tests)
 ```
 
@@ -192,6 +192,31 @@ docker compose exec backend npm run db:restore -- /tmp/backup.json --force
 **Sauvegardes de production** : `docker compose exec backend npm run db:backup` écrit un JSON dans le conteneur (`docker compose cp` pour le récupérer), ou directement au niveau PostgreSQL avec `docker compose exec db pg_dump -U inventory inventory > backup.sql`. À automatiser via une tâche planifiée (cron/systemd timer) et à copier **hors du serveur** — une sauvegarde sur la machine qu'elle protège ne protège de rien.
 
 Alternative sans Docker : un hébergeur PostgreSQL managé (Neon, Supabase) + un hébergeur Node.js (Render, Railway) pour le backend + n'importe quel hébergement de fichiers statiques pour le build du frontend, en configurant les mêmes variables d'environnement.
+
+## Déploiement sur Railway
+
+Railway fait tourner un serveur Node permanent et fournit PostgreSQL : l'application y va sans modification. **Un seul service** sert à la fois l'API et l'application web (`backend/src/plugins/static-frontend.ts`), ce qui donne une seule URL, un cookie de session en même origine et aucune configuration CORS à gérer.
+
+1. **Nouveau projet** → *Deploy from GitHub repo* → ce dépôt.
+2. **Ajoutez une base** : *New* → *Database* → *PostgreSQL*. Railway crée la variable `DATABASE_URL`.
+3. **Variables du service applicatif** (onglet *Variables*) :
+
+   | Variable | Valeur |
+   |---|---|
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (référence à la base du projet) |
+   | `COOKIE_SECRET` | une valeur aléatoire : `openssl rand -hex 32` — jamais celle du fichier d'exemple |
+   | `CORS_ORIGIN` | l'URL publique du service, ex. `https://inventaire-production.up.railway.app` |
+   | `NODE_ENV` | `production` |
+   | `SESSION_TTL_DAYS` | `30` (facultatif) |
+
+   `PORT` est injecté par Railway et `HOST` vaut `0.0.0.0` par défaut : rien à définir.
+
+4. **Générez le domaine** (*Settings* → *Networking* → *Generate Domain*), puis reportez-le dans `CORS_ORIGIN` et redéployez.
+5. **Ouvrez l'URL immédiatement** pour faire la première configuration (voir la section suivante) — avant de diffuser l'adresse.
+
+Le build et le démarrage sont décrits par [railway.json](railway.json) et les scripts du `package.json` à la racine : `npm run build` compile le frontend puis le backend, `npm start` applique les migrations Prisma **avant** de démarrer le serveur. Le point de santé `/api/health` sert de *healthcheck*.
+
+Pour mettre à jour : `git push` sur `main`, Railway reconstruit et redéploie, et les appareils déjà installés proposent la mise à jour (voir « Mises à jour »).
 
 ## Premier lancement d'un déploiement
 

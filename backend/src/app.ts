@@ -2,6 +2,7 @@ import Fastify, { type FastifyInstance } from "fastify";
 import dbPlugin from "./plugins/db.js";
 import securityPlugin from "./plugins/security.js";
 import authGuardPlugin from "./plugins/auth-guard.js";
+import staticFrontendPlugin from "./plugins/static-frontend.js";
 import errorHandlerPlugin from "./plugins/error-handler.js";
 import setupRoutes from "./modules/setup/routes.js";
 import authRoutes from "./modules/auth/routes.js";
@@ -44,6 +45,9 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(peopleRoutes, { prefix: "/api/people" });
   await app.register(activityLogRoutes, { prefix: "/api/activity-log" });
   await app.register(dashboardRoutes, { prefix: "/api/dashboard" });
+
+  // En dernier : le gestionnaire « route inconnue » de ce plugin ne doit pas intercepter les routes d'API.
+  await app.register(staticFrontendPlugin);
 
   return app;
 }

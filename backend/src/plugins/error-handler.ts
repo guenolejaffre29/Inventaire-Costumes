@@ -1,7 +1,14 @@
 import fp from "fastify-plugin";
-import type { FastifyInstance } from "fastify";
+import type { FastifyInstance, FastifyReply } from "fastify";
 import { ZodError } from "zod";
 import { AppError } from "../lib/errors.js";
+
+declare module "fastify" {
+  interface FastifyInstance {
+    /** Défini uniquement quand le frontend est servi par l'API (voir plugins/static-frontend). */
+    serveSpaFallback?: (reply: FastifyReply) => void;
+  }
+}
 
 export default fp(async (app: FastifyInstance) => {
   app.setErrorHandler((error, request, reply) => {
@@ -34,7 +41,14 @@ export default fp(async (app: FastifyInstance) => {
     });
   });
 
-  app.setNotFoundHandler((_request, reply) => {
+  // Unique gestionnaire de route inconnue de l'application. Quand l'API sert aussi le frontend
+  // (plugins/static-frontend), une URL hors `/api` n'est pas une erreur : c'est une route de
+  // l'application web, à qui l'on renvoie `index.html` pour qu'elle l'affiche elle-même.
+  app.setNotFoundHandler((request, reply) => {
+    if (!request.url.startsWith("/api/") && app.serveSpaFallback) {
+      app.serveSpaFallback(reply);
+      return;
+    }
     reply.status(404).send({ error: { code: "NOT_FOUND", message: "Route introuvable." } });
   });
 });
