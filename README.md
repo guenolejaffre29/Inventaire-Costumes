@@ -214,6 +214,10 @@ Railway fait tourner un serveur Node permanent et fournit PostgreSQL : l'applica
 4. **Générez le domaine** (*Settings* → *Networking* → *Generate Domain*), puis reportez-le dans `CORS_ORIGIN` et redéployez.
 5. **Ouvrez l'URL immédiatement** pour faire la première configuration (voir la section suivante) — avant de diffuser l'adresse.
 
+### Si le déploiement plante au démarrage
+
+`npm start` vérifie d'abord la configuration et affiche précisément ce qui manque. Une erreur Prisma `P1012 — Environment variable not found: DATABASE_URL` signifie que la base n'est pas reliée au service : ajoutez PostgreSQL au projet (étape 2), puis la variable `DATABASE_URL` sur le service applicatif (étape 3). La construction, elle, n'a pas besoin de la base : elle réussit même sans ces variables.
+
 Le build et le démarrage sont décrits par [railway.json](railway.json) et les scripts du `package.json` à la racine : `npm run build` compile le frontend puis le backend, `npm start` applique les migrations Prisma **avant** de démarrer le serveur. Le point de santé `/api/health` sert de *healthcheck*.
 
 Pour mettre à jour : `git push` sur `main`, Railway reconstruit et redéploie, et les appareils déjà installés proposent la mise à jour (voir « Mises à jour »).
