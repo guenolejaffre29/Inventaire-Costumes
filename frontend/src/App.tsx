@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { fetchSetupStatus } from "./api/setup";
 import AppShell from "./components/AppShell";
 import { Spinner } from "./components/ui";
 import { useAuth } from "./context/AuthContext";
 import { TutorialProvider } from "./context/TutorialContext";
 import Login from "./pages/Login";
 import Activate from "./pages/Activate";
+import Setup from "./pages/Setup";
 import Dashboard from "./pages/Dashboard";
 import Clothes from "./pages/Clothes";
 import ClothingForm from "./pages/ClothingForm";
@@ -33,9 +36,30 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/**
+ * Tant qu'aucun compte n'existe (déploiement neuf), toute l'application redirige vers la
+ * première configuration. Le statut n'est interrogé qu'une fois : dès qu'un compte existe,
+ * la réponse ne change plus.
+ */
+function SetupGate({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  const { data, isLoading } = useQuery({
+    queryKey: ["setup", "status"],
+    queryFn: fetchSetupStatus,
+    staleTime: Infinity,
+    retry: false,
+  });
+
+  if (isLoading) return <FullPageSpinner />;
+  if (data?.needsSetup && location.pathname !== "/setup") return <Navigate to="/setup" replace />;
+  return <>{children}</>;
+}
+
 export default function App() {
   return (
+    <SetupGate>
     <Routes>
+      <Route path="/setup" element={<Setup />} />
       <Route path="/login" element={<Login />} />
       <Route path="/activate" element={<Activate />} />
       <Route
@@ -62,5 +86,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </SetupGate>
   );
 }

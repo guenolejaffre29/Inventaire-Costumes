@@ -1,4 +1,4 @@
-import type { PrismaClient } from "@prisma/client";
+import type { Prisma, PrismaClient } from "@prisma/client";
 
 export const DEFAULT_CATEGORIES = [
   "T-shirts",
@@ -31,7 +31,11 @@ export const DEFAULT_CONDITIONS = [
 /** Crée les catégories et états par défaut, uniquement si l'inventaire est encore vierge.
  * L'inventaire étant commun à l'association, un nouveau compte rejoint l'existant : il ne
  * doit surtout pas redupliquer les catégories. */
-export async function seedDefaultsForUser(prisma: PrismaClient, userId: string): Promise<void> {
+/** Accepte un client de transaction aussi bien que le client global (premier lancement). */
+export async function seedDefaultsForUser(
+  prisma: PrismaClient | Prisma.TransactionClient,
+  userId: string,
+): Promise<void> {
   if ((await prisma.category.count()) === 0) {
     await prisma.category.createMany({
       data: DEFAULT_CATEGORIES.map((name, index) => ({ userId, name, position: index })),

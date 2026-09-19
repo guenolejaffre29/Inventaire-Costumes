@@ -143,7 +143,7 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (66 tests)
+cd backend && npm test    # tests d'intégration API (72 tests)
 cd frontend && npm test   # tests de composants/logique (38 tests)
 ```
 
@@ -192,6 +192,35 @@ docker compose exec backend npm run db:restore -- /tmp/backup.json --force
 **Sauvegardes de production** : `docker compose exec backend npm run db:backup` écrit un JSON dans le conteneur (`docker compose cp` pour le récupérer), ou directement au niveau PostgreSQL avec `docker compose exec db pg_dump -U inventory inventory > backup.sql`. À automatiser via une tâche planifiée (cron/systemd timer) et à copier **hors du serveur** — une sauvegarde sur la machine qu'elle protège ne protège de rien.
 
 Alternative sans Docker : un hébergeur PostgreSQL managé (Neon, Supabase) + un hébergeur Node.js (Render, Railway) pour le backend + n'importe quel hébergement de fichiers statiques pour le build du frontend, en configurant les mêmes variables d'environnement.
+
+## Premier lancement d'un déploiement
+
+Sur une installation neuve (base vide, aucun compte), l'application affiche automatiquement un écran de **première configuration** qui pose deux questions :
+
+1. **L'inventaire de départ** — soit reprendre celui livré avec l'application (`backend/prisma/seed-data/inventaire-initial.json` : costumes, catégories, emplacements, états, personnes et emprunts), soit **partir de zéro** pour une autre association, avec seulement les catégories et états par défaut.
+2. **Le compte administrateur** — nom et email. Aucun mot de passe n'est saisi là : un code de connexion à usage unique s'affiche, et sert à définir le mot de passe sur `/activate`. Ce premier compte est le **superadministrateur** de l'installation.
+
+Ces routes (`/api/setup`) sont les seules non authentifiées qui écrivent. Elles **ne répondent que tant qu'aucun compte n'existe** et se ferment définitivement dès la configuration faite. Conséquence pratique : faites cette configuration **juste après avoir déployé**, avant de diffuser l'adresse — entre la mise en ligne et la configuration, quiconque connaît l'URL pourrait prendre la main sur l'installation.
+
+Pour regénérer le fichier de données livré à partir de l'inventaire courant :
+
+```bash
+cd backend && npx tsx scripts/export-seed-data.ts
+```
+
+Il ne contient **jamais** de compte, de session ni d'empreinte de mot de passe : uniquement l'inventaire. Chaque ligne importée est attribuée au compte fondateur créé lors de la configuration.
+
+## Mises à jour
+
+L'application est une PWA : le navigateur garde en cache la version installée. Quand vous déployez une nouvelle version (push puis redéploiement chez l'hébergeur), les appareils **ne basculent pas tout seuls** — chacun voit apparaître « Une nouvelle version est disponible » avec le choix **Mettre à jour** ou **Plus tard**. Tant que la personne n'accepte pas, elle continue sur sa version : personne n'est interrompu en pleine saisie.
+
+La vérification a lieu à l'ouverture de l'application, une fois par heure, et à chaque retour en ligne. Accepter recharge la page, et les autres onglets ouverts se rechargent aussi.
+
+Côté serveur, un redéploiement doit appliquer les migrations de base de données avant de démarrer l'API :
+
+```bash
+npm run prisma:deploy && npm start
+```
 
 ## Comptes et première connexion
 

@@ -9,7 +9,10 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       VitePWA({
-        registerType: "autoUpdate",
+        // "prompt" et non "autoUpdate" : une nouvelle version n'est jamais appliquée dans le dos
+        // de l'utilisateur. Le service worker se met en attente et l'application propose la mise
+        // à jour, qui ne s'installe qu'une fois acceptée (voir components/UpdatePrompt).
+        registerType: "prompt",
         includeAssets: ["favicon.svg"],
         // Active le service worker aussi en développement (`npm run dev`) : l'application est
         // utilisée en mode dev sur cette machine (pas de build de production), le mode hors-ligne

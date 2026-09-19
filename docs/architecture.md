@@ -52,6 +52,12 @@ Voir [backend/prisma/schema.prisma](../backend/prisma/schema.prisma) pour la dé
 - **loans** — chaque emprunt d'une pièce (`clothing_item_id`, `person_id`, `lent_at`, `returned_at` nullable) ; plusieurs prêts peuvent être ouverts simultanément sur un même article (jusqu'à sa quantité totale), un par personne. Source de vérité de la disponibilité et recherchable par personne via l'onglet Emprunts
 - **activity_log** — journal des actions (créations/modifications/suppressions)
 
+## Premier lancement et mises à jour
+
+`/api/setup` est le seul point d'entrée non authentifié qui écrit en base. Il ne répond que tant que la table `users` est vide et se referme définitivement ensuite, la vérification étant refaite **à l'intérieur** de la transaction de création pour que deux appels simultanés ne puissent pas produire deux comptes fondateurs. Il crée le superadministrateur et, au choix, importe l'inventaire livré (`prisma/seed-data/inventaire-initial.json`) ou amorce des taxonomies par défaut. Ce fichier ne contient aucun compte ni empreinte de mot de passe : l'auteur de chaque ligne est réattribué au compte fondateur à l'import.
+
+Le service worker est en `registerType: "prompt"` et non `autoUpdate` : une version déployée n'est jamais appliquée sans accord. Elle reste en attente et l'application propose la mise à jour, ce qui évite d'interrompre une saisie ou une préparation de spectacle.
+
 ## Authentification et codes de connexion
 
 Les comptes sont créés par un administrateur (pas d'auto-inscription). Aucun mot de passe ne circule jamais en clair entre l'admin et l'utilisateur : à la création d'un compte, l'admin obtient un **code de connexion** à usage unique (14 caractères, haché en base comme un mot de passe, valable 48h) qu'il transmet à la personne concernée par un canal de son choix. Celle-ci l'utilise sur `/activate` (email + code + nouveau mot de passe) pour activer son compte. Le même mécanisme sert à réinitialiser un mot de passe oublié : l'admin régénère un code depuis **Paramètres → Utilisateurs**, ce qui invalide immédiatement l'ancien mot de passe et toutes les sessions actives.

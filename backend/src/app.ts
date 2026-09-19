@@ -3,6 +3,7 @@ import dbPlugin from "./plugins/db.js";
 import securityPlugin from "./plugins/security.js";
 import authGuardPlugin from "./plugins/auth-guard.js";
 import errorHandlerPlugin from "./plugins/error-handler.js";
+import setupRoutes from "./modules/setup/routes.js";
 import authRoutes from "./modules/auth/routes.js";
 import usersRoutes from "./modules/users/routes.js";
 import categoriesRoutes from "./modules/categories/routes.js";
@@ -31,6 +32,7 @@ export async function buildApp(): Promise<FastifyInstance> {
 
   app.get("/api/health", async () => ({ status: "ok" }));
 
+  await app.register(setupRoutes, { prefix: "/api/setup" });
   await app.register(authRoutes, { prefix: "/api/auth" });
   await app.register(usersRoutes, { prefix: "/api/users" });
   await app.register(categoriesRoutes, { prefix: "/api/categories" });
