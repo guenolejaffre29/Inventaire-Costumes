@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from "react";
+import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -32,17 +32,28 @@ export function TextField({
   label,
   error,
   className = "",
+  id,
   ...props
 }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) {
+  // htmlFor/id explicites plutôt qu'un <select>/<input> imbriqué dans son <label> : certains
+  // navigateurs (Chromium récents notamment) renvoient un clic sur le contrôle imbriqué comme
+  // « activation forwardée » par le label en plus du clic natif, ce qui rouvre puis referme
+  // aussitôt un menu déroulant — d'où l'impression qu'il faut maintenir le clic ou viser la
+  // petite flèche pour que ça marche. Voir SelectField, touché par le même souci.
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
-    <label className={`flex flex-col gap-1 text-sm ${className}`}>
-      <span className="font-medium text-gray-700 dark:text-gray-300">{label}</span>
+    <div className={`flex flex-col gap-1 text-sm ${className}`}>
+      <label htmlFor={fieldId} className="font-medium text-gray-700 dark:text-gray-300">
+        {label}
+      </label>
       <input
+        id={fieldId}
         className="rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-brand-500"
         {...props}
       />
       {error && <span className="text-red-600 text-xs">{error}</span>}
-    </label>
+    </div>
   );
 }
 
@@ -50,18 +61,26 @@ export function SelectField({
   label,
   children,
   className = "",
+  id,
   ...props
 }: SelectHTMLAttributes<HTMLSelectElement> & { label: string }) {
+  // Voir le commentaire de TextField : association explicite plutôt qu'un <select> imbriqué
+  // dans son <label>, pour éviter le double déclenchement qui referme le menu à l'ouverture.
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
   return (
-    <label className={`flex flex-col gap-1 text-sm ${className}`}>
-      <span className="font-medium text-gray-700 dark:text-gray-300">{label}</span>
+    <div className={`flex flex-col gap-1 text-sm ${className}`}>
+      <label htmlFor={fieldId} className="font-medium text-gray-700 dark:text-gray-300">
+        {label}
+      </label>
       <select
+        id={fieldId}
         className="rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-brand-500"
         {...props}
       >
         {children}
       </select>
-    </label>
+    </div>
   );
 }
 
