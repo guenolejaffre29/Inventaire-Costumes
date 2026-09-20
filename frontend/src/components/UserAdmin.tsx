@@ -15,6 +15,11 @@ const ROLE_LABELS: Record<UserRole, string> = {
   viewer: "Lecteur",
 };
 
+// superadmin n'est jamais dans cette liste : compte fondateur unique, non attribuable
+// (voir backend/src/modules/users/schemas.ts). "admin" y figure mais n'est proposé, à la
+// création comme au changement de rôle, qu'au superadministrateur (voir isSuperAdmin plus bas).
+const ASSIGNABLE_ROLE_OPTIONS: UserRole[] = ["viewer", "editor", "member", "admin"];
+
 export function UserAdmin() {
   const queryClient = useQueryClient();
   const { user: currentUser } = useAuth();
@@ -77,6 +82,15 @@ export function UserAdmin() {
     onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer ce compte.")),
   });
 
+  const changeRoleMutation = useMutation({
+    mutationFn: (input: { id: string; role: UserRole }) => usersApi.updateUser(input.id, { role: input.role }),
+    onSuccess: () => {
+      invalidate();
+      notifySuccess("Rôle mis à jour.");
+    },
+    onError: (err) => notifyError(toUserMessage(err, "Impossible de changer ce rôle.")),
+  });
+
   function handleCreate(event: FormEvent) {
     event.preventDefault();
     createMutation.mutate();
@@ -90,10 +104,9 @@ export function UserAdmin() {
           <TextField label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <TextField label="Nom affiché" required value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
           <SelectField label="Rôle" value={role} onChange={(e) => setRole(e.target.value as UserRole)}>
-            <option value="viewer">Lecteur</option>
-            <option value="editor">Modificateur</option>
-            <option value="member">Membre</option>
-            {isSuperAdmin && <option value="admin">Administrateur</option>}
+            {ASSIGNABLE_ROLE_OPTIONS.map(
+              (r) => (r !== "admin" || isSuperAdmin) && <option key={r} value={r}>{ROLE_LABELS[r]}</option>,
+            )}
           </SelectField>
           <Button type="submit" disabled={createMutation.isPending}>
             Créer
@@ -125,7 +138,26 @@ export function UserAdmin() {
                   <div className="font-medium text-sm">{user.displayName}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">{user.email}</div>
                 </div>
-                <Badge tone={user.role === "superadmin" ? "amber" : undefined}>{ROLE_LABELS[user.role]}</Badge>
+                {canManage(user) && user.role !== "superadmin" ? (
+                  <select
+                    aria-label={`Rôle de ${user.displayName}`}
+                    className="rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-2 py-1 text-xs"
+                    value={user.role}
+                    disabled={changeRoleMutation.isPending}
+                    onChange={(e) => changeRoleMutation.mutate({ id: user.id, role: e.target.value as UserRole })}
+                  >
+                    {ASSIGNABLE_ROLE_OPTIONS.map(
+                      (r) =>
+                        (r !== "admin" || isSuperAdmin) && (
+                          <option key={r} value={r}>
+                            {ROLE_LABELS[r]}
+                          </option>
+                        ),
+                    )}
+                  </select>
+                ) : (
+                  <Badge tone={user.role === "superadmin" ? "amber" : undefined}>{ROLE_LABELS[user.role]}</Badge>
+                )}
                 {!user.isActive && <Badge tone="red">Désactivé</Badge>}
                 {!user.isActivated && <Badge tone="amber">Compte non activé</Badge>}
                 <div className="flex gap-2">

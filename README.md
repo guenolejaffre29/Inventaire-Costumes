@@ -143,8 +143,8 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (100 tests)
-cd frontend && npm test   # tests de composants/logique (46 tests)
+cd backend && npm test    # tests d'intégration API (102 tests)
+cd frontend && npm test   # tests de composants/logique (47 tests)
 ```
 
 Les tests backend (authentification, rôles, inventaire commun à tous les comptes, gestion des costumes, personnes et emprunts, import CSV, tableau de bord) démarrent **leur propre base PostgreSQL jetable** (`backend/tests/global-setup.ts`), détruite à la fin : le `DATABASE_URL` de votre `.env` n'est jamais touché. Un test lancé sans ce dispositif refuse de démarrer, pour qu'aucune fixture ne puisse atterrir dans vos données réelles. Les tests frontend (Vitest + Testing Library) n'ont besoin de rien de spécial.
@@ -282,6 +282,8 @@ Les comptes ne s'auto-créent pas : un administrateur crée chaque compte (scrip
 | **Lecteur** | Consultation seule de tout l'inventaire (costumes, emprunts, personnes, catégories, emplacements, historique, valeur). Aucune action de modification nulle part. |
 
 **Aucun rôle ne donne accès aux mots de passe des autres comptes** — ils sont hachés en Argon2id, donc illisibles par construction, y compris pour le superadministrateur. Pour rendre l'accès à quelqu'un (mot de passe oublié, compte repris), le superadministrateur génère un **code de connexion** depuis la liste des utilisateurs : l'ancien mot de passe est immédiatement invalidé, les sessions révoquées, et la personne choisit un nouveau mot de passe elle-même.
+
+Le rôle d'un compte existant peut être **changé à tout moment** depuis la liste des utilisateurs (menu déroulant sur sa ligne), avec la même hiérarchie que pour la création : un administrateur ordinaire ne le fait que pour un membre/modificateur/lecteur, seul le superadministrateur peut promouvoir quelqu'un administrateur, et le compte superadministrateur lui-même n'est jamais concerné.
 
 Un compte peut être **désactivé** (il pourra être réactivé plus tard) ou **supprimé définitivement**. Dans les deux cas les sessions ouvertes sont révoquées immédiatement. Une suppression ne retire jamais de l'inventaire ce que la personne a saisi (costumes, catégories, personnes, emprunts, journal) : seul le lien vers son compte est détaché, l'auteur devient simplement inconnu. Un administrateur ne peut pas supprimer son propre compte, ce qui garantit qu'il reste toujours au moins un administrateur.
 

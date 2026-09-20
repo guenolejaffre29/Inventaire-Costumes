@@ -289,6 +289,39 @@ describe("Rôles editor et viewer", () => {
     });
   });
 
+  describe("changement de rôle d'un compte existant", () => {
+    it("un admin peut faire passer un membre modificateur puis lecteur", async () => {
+      const member = await createUserDirectly(app, "member");
+
+      const toEditor = await request(app.server)
+        .patch(`/api/users/${member.user.id}`)
+        .set("Cookie", adminCookie)
+        .set(CSRF_HEADER)
+        .send({ role: "editor" });
+      expect(toEditor.status).toBe(200);
+      expect(toEditor.body.user.role).toBe("editor");
+
+      const toViewer = await request(app.server)
+        .patch(`/api/users/${member.user.id}`)
+        .set("Cookie", adminCookie)
+        .set(CSRF_HEADER)
+        .send({ role: "viewer" });
+      expect(toViewer.status).toBe(200);
+      expect(toViewer.body.user.role).toBe("viewer");
+    });
+
+    it("un admin ordinaire ne peut pas promouvoir quelqu'un administrateur", async () => {
+      const member = await createUserDirectly(app, "member");
+
+      const res = await request(app.server)
+        .patch(`/api/users/${member.user.id}`)
+        .set("Cookie", adminCookie)
+        .set(CSRF_HEADER)
+        .send({ role: "admin" });
+      expect(res.status).toBe(403);
+    });
+  });
+
   describe("création des comptes editor/viewer par un admin", () => {
     it("un admin peut créer un compte editor et un compte viewer", async () => {
       const editorRes = await request(app.server)

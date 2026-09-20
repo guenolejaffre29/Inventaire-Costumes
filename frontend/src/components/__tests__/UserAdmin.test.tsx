@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { User, UserRole } from "../../api/types";
 import { ToastProvider } from "../../context/ToastContext";
@@ -55,15 +56,20 @@ describe("Gestion des comptes", () => {
     expect(superRow.queryByText("Supprimer")).not.toBeInTheDocument();
     expect(superRow.queryByText("Désactiver")).not.toBeInTheDocument();
 
-    // Un autre administrateur non plus.
-    expect(row(list, "Autre Admin").queryByText("Supprimer")).not.toBeInTheDocument();
+    // Un autre administrateur non plus : son rôle reste un badge, pas un sélecteur.
+    const otherAdminRow = row(list, "Autre Admin");
+    expect(otherAdminRow.queryByText("Supprimer")).not.toBeInTheDocument();
+    expect(otherAdminRow.queryByLabelText("Rôle de Autre Admin")).not.toBeInTheDocument();
 
-    // Les membres, si.
+    // Les membres, si : rôle modifiable, suppression possible.
     const memberRow = row(list, "Un Membre");
     expect(memberRow.getByText("Supprimer")).toBeInTheDocument();
     expect(memberRow.getByText("Désactiver")).toBeInTheDocument();
+    expect(memberRow.getByLabelText("Rôle de Un Membre")).toBeInTheDocument();
+    // …mais pas de promotion au rôle administrateur, réservée au superadministrateur.
+    expect(memberRow.queryByRole("option", { name: "Administrateur" })).not.toBeInTheDocument();
 
-    // …et il ne peut pas créer d'administrateur.
+    // …et il ne peut pas non plus créer directement un compte administrateur.
     expect(screen.queryByRole("option", { name: "Administrateur" })).not.toBeInTheDocument();
   });
 
@@ -73,14 +79,29 @@ describe("Gestion des comptes", () => {
     const adminRow = row(list, "Autre Admin");
     expect(adminRow.getByText("Supprimer")).toBeInTheDocument();
     expect(adminRow.getByText("Désactiver")).toBeInTheDocument();
+    expect(adminRow.getByLabelText("Rôle de Autre Admin")).toBeInTheDocument();
 
-    expect(screen.getByRole("option", { name: "Administrateur" })).toBeInTheDocument();
+    expect(within(screen.getByLabelText("Rôle")).getByRole("option", { name: "Administrateur" })).toBeInTheDocument();
+    // …et peut aussi promouvoir un compte existant au rôle administrateur.
+    expect(adminRow.getByRole("option", { name: "Administrateur" })).toBeInTheDocument();
 
     // Son propre compte reste insupprimable et indésactivable.
     const ownRow = row(list, "Fondateur");
     expect(ownRow.queryByText("Supprimer")).not.toBeInTheDocument();
     expect(ownRow.queryByText("Désactiver")).not.toBeInTheDocument();
+    expect(ownRow.queryByLabelText("Rôle de Fondateur")).not.toBeInTheDocument();
     // Il peut en revanche se régénérer un accès.
     expect(ownRow.getByText(/Réinitialiser le mot de passe|Régénérer le code/)).toBeInTheDocument();
+  });
+
+  it("changer le rôle d'un compte gérable appelle updateUser avec le nouveau rôle", async () => {
+    const user = userEvent.setup();
+    const list = await renderAs("admin", "u-admin");
+    const usersApi = await import("../../api/users");
+
+    const memberRow = row(list, "Un Membre");
+    await user.selectOptions(memberRow.getByLabelText("Rôle de Un Membre"), "Modificateur");
+
+    expect(usersApi.updateUser).toHaveBeenCalledWith("u-member", { role: "editor" });
   });
 });
