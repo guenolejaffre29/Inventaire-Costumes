@@ -9,6 +9,7 @@ import { TutorialProvider } from "./context/TutorialContext";
 import Login from "./pages/Login";
 import Activate from "./pages/Activate";
 import Setup from "./pages/Setup";
+import NewInventory from "./pages/NewInventory";
 import Dashboard from "./pages/Dashboard";
 import Clothes from "./pages/Clothes";
 import ClothingForm from "./pages/ClothingForm";
@@ -36,6 +37,11 @@ function RequireAuth({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+// Pages accessibles même quand l'installation a besoin d'être configurée : /setup, bien sûr,
+// mais aussi /nouvel-inventaire, qui explique comment démarrer un inventaire séparé et redirige
+// elle-même vers /setup si CETTE installation est celle qui est vierge.
+const SETUP_EXEMPT_PATHS = ["/setup", "/nouvel-inventaire"];
+
 /**
  * Tant qu'aucun compte n'existe (déploiement neuf), toute l'application redirige vers la
  * première configuration.
@@ -56,7 +62,7 @@ function SetupGate({ children }: { children: ReactNode }) {
   });
 
   if (isLoading) return <FullPageSpinner />;
-  if (data?.needsSetup && location.pathname !== "/setup") return <Navigate to="/setup" replace />;
+  if (data?.needsSetup && !SETUP_EXEMPT_PATHS.includes(location.pathname)) return <Navigate to="/setup" replace />;
   return <>{children}</>;
 }
 
@@ -65,6 +71,7 @@ export default function App() {
     <SetupGate>
     <Routes>
       <Route path="/setup" element={<Setup />} />
+      <Route path="/nouvel-inventaire" element={<NewInventory />} />
       <Route path="/login" element={<Login />} />
       <Route path="/activate" element={<Activate />} />
       <Route

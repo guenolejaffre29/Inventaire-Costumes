@@ -30,6 +30,8 @@ services:
       COOKIE_SECRET: ${COOKIE_SECRET:?COOKIE_SECRET est requis (openssl rand -hex 32)}
       CORS_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost}
       SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+      # Optionnel : verrouille la première configuration derrière un code (voir README).
+      SETUP_TOKEN: ${SETUP_TOKEN:-}
 
   frontend:
     build:

@@ -143,8 +143,8 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (74 tests)
-cd frontend && npm test   # tests de composants/logique (38 tests)
+cd backend && npm test    # tests d'intégration API (77 tests)
+cd frontend && npm test   # tests de composants/logique (41 tests)
 ```
 
 Les tests backend (authentification, rôles, inventaire commun à tous les comptes, gestion des costumes, personnes et emprunts, import CSV, tableau de bord) démarrent **leur propre base PostgreSQL jetable** (`backend/tests/global-setup.ts`), détruite à la fin : le `DATABASE_URL` de votre `.env` n'est jamais touché. Un test lancé sans ce dispositif refuse de démarrer, pour qu'aucune fixture ne puisse atterrir dans vos données réelles. Les tests frontend (Vitest + Testing Library) n'ont besoin de rien de spécial.
@@ -233,7 +233,19 @@ Sur une installation neuve (base vide, aucun compte), l'application affiche auto
 1. **L'inventaire de départ** — soit reprendre celui livré avec l'application (`backend/prisma/seed-data/inventaire-initial.json` : costumes, catégories, emplacements, états, personnes et emprunts), soit **partir de zéro** pour une autre association, avec seulement les catégories et états par défaut.
 2. **Le compte administrateur** — nom et email. Aucun mot de passe n'est saisi là : un code de connexion à usage unique s'affiche, et sert à définir le mot de passe sur `/activate`. Ce premier compte est le **superadministrateur** de l'installation.
 
-Ces routes (`/api/setup`) sont les seules non authentifiées qui écrivent. Elles **ne répondent que tant qu'aucun compte n'existe** et se ferment définitivement dès la configuration faite. Conséquence pratique : faites cette configuration **juste après avoir déployé**, avant de diffuser l'adresse — entre la mise en ligne et la configuration, quiconque connaît l'URL pourrait prendre la main sur l'installation.
+Ces routes (`/api/setup`) sont les seules non authentifiées qui écrivent. Elles **ne répondent que tant qu'aucun compte n'existe** et se ferment définitivement dès la configuration faite. Conséquence pratique : faites cette configuration **juste après avoir déployé**, avant de diffuser l'adresse — entre la mise en ligne et la configuration, quiconque connaît l'URL peut remplir ce formulaire et en devenir le superadministrateur définitif (c'est ce qui se passe si quelqu'un teste le lien avant vous).
+
+### Verrouiller la première configuration (optionnel)
+
+Pour ne pas dépendre uniquement de la rapidité à faire cette configuration, définissez la variable d'environnement **`SETUP_TOKEN`** (une valeur au choix, par exemple `openssl rand -hex 16`) sur le service applicatif. L'écran de configuration exige alors ce code, connu de vous seul : quelqu'un d'autre ouvrant le lien avant vous voit le formulaire mais ne peut pas le valider.
+
+Cette variable est optionnelle et sans effet une fois l'installation faite (les routes `/api/setup` sont de toute façon fermées à ce moment-là) : vous pouvez l'ajouter, la retirer ou la changer sans risque pour une installation déjà configurée.
+
+### Démarrer un nouvel inventaire séparé (nouveau client, nouvelle association)
+
+Une installation = une base de données = un inventaire : il n'y a pas de bascule entre plusieurs inventaires à l'intérieur d'un même déploiement. Pour un client différent, il faut un **nouveau déploiement avec sa propre base**, en répétant les étapes de la section « Déploiement sur Railway » ci-dessus dans un **nouveau projet** Railway (pas un service ajouté à l'existant).
+
+Le lien « Commencer un nouvel inventaire » de l'écran de connexion (page `/nouvel-inventaire`) rappelle cette marche à suivre ; sur une installation elle-même vierge, il mène directement à la configuration plutôt qu'à ces explications.
 
 Pour regénérer le fichier de données livré à partir de l'inventaire courant :
 

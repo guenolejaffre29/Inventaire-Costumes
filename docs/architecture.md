@@ -65,6 +65,10 @@ Le repli monopage (toute URL inconnue renvoie `index.html`) passe par l'unique g
 
 `/api/setup` est le seul point d'entrée non authentifié qui écrit en base. Il ne répond que tant que la table `users` est vide et se referme définitivement ensuite, la vérification étant refaite **à l'intérieur** de la transaction de création pour que deux appels simultanés ne puissent pas produire deux comptes fondateurs. Il crée le superadministrateur et, au choix, importe l'inventaire livré (`prisma/seed-data/inventaire-initial.json`) ou amorce des taxonomies par défaut. Ce fichier ne contient aucun compte ni empreinte de mot de passe : l'auteur de chaque ligne est réattribué au compte fondateur à l'import.
 
+Sans autre protection, cette course est gagnée par quiconque ouvre l'URL en premier. `SETUP_TOKEN` (variable d'environnement optionnelle, lue directement dans `process.env` plutôt que via le `env` validé au démarrage, pour rester ajoutable/retirable sans redéploiement d'autre chose) verrouille le formulaire derrière un code comparé en temps constant (`node:crypto` `timingSafeEqual`). `GET /api/setup/status` annonce `requiresToken` sans jamais révéler le code.
+
+Une installation = une base de données = un inventaire, sans multi-tenance interne : `frontend/src/pages/NewInventory.tsx` (route `/nouvel-inventaire`, lien depuis l'écran de connexion) explique qu'un inventaire séparé demande un nouveau déploiement, et redirige directement vers `/setup` si l'installation courante est elle-même celle qui est vierge.
+
 Le service worker est en `registerType: "prompt"` et non `autoUpdate` : une version déployée n'est jamais appliquée sans accord. Elle reste en attente et l'application propose la mise à jour, ce qui évite d'interrompre une saisie ou une préparation de spectacle.
 
 ## Authentification et codes de connexion

@@ -70,6 +70,11 @@ export default function Login() {
             Vous avez un code de connexion ?
           </Link>
         </p>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+          <Link to="/nouvel-inventaire" className="text-brand-600 hover:underline">
+            Commencer un nouvel inventaire
+          </Link>
+        </p>
       </Card>
     </div>
   );

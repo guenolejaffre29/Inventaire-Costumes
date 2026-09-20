@@ -1,6 +1,6 @@
 import type { FastifyInstance } from "fastify";
 import request from "supertest";
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { CSRF_HEADER, createTestApp } from "./helpers.js";
 
 /**
@@ -33,10 +33,17 @@ describe("Première configuration", () => {
     await app.prisma.user.deleteMany();
   });
 
+  afterEach(() => {
+    // Ne doit jamais fuiter d'un test à l'autre : lu directement dans process.env à chaque
+    // requête (voir modules/setup/routes.ts), donc actif tant qu'on ne le retire pas ici.
+    delete process.env.SETUP_TOKEN;
+  });
+
   it("annonce une installation vierge et décrit l'inventaire livré", async () => {
     const res = await request(app.server).get("/api/setup/status");
     expect(res.status).toBe(200);
     expect(res.body.needsSetup).toBe(true);
+    expect(res.body.requiresToken).toBe(false);
     expect(res.body.seed.summary.clothingItems).toBeGreaterThan(0);
   });
 
@@ -118,5 +125,47 @@ describe("Première configuration", () => {
       .send({ email: "pas-un-email", displayName: "Test", mode: "empty" });
     expect(res.status).toBe(400);
     expect(await app.prisma.user.count()).toBe(0);
+  });
+
+  describe("verrou optionnel (SETUP_TOKEN)", () => {
+    it("annonce qu'un code est requis, sans jamais le révéler", async () => {
+      process.env.SETUP_TOKEN = "code-secret-du-fondateur";
+      const res = await request(app.server).get("/api/setup/status");
+      expect(res.body.requiresToken).toBe(true);
+      expect(JSON.stringify(res.body)).not.toContain("code-secret-du-fondateur");
+    });
+
+    it("refuse la configuration sans code, ou avec un code incorrect", async () => {
+      process.env.SETUP_TOKEN = "code-secret-du-fondateur";
+
+      const sansCode = await request(app.server)
+        .post("/api/setup")
+        .set(CSRF_HEADER)
+        .send({ email: "sans-code@asso.bzh", displayName: "Sans code", mode: "empty" });
+      expect(sansCode.status).toBe(403);
+
+      const mauvaisCode = await request(app.server)
+        .post("/api/setup")
+        .set(CSRF_HEADER)
+        .send({ email: "mauvais-code@asso.bzh", displayName: "Mauvais code", mode: "empty", token: "devine" });
+      expect(mauvaisCode.status).toBe(403);
+
+      expect(await app.prisma.user.count()).toBe(0);
+    });
+
+    it("accepte la configuration avec le bon code", async () => {
+      process.env.SETUP_TOKEN = "code-secret-du-fondateur";
+
+      const res = await request(app.server)
+        .post("/api/setup")
+        .set(CSRF_HEADER)
+        .send({
+          email: "avec-le-bon-code@asso.bzh",
+          displayName: "Avec le bon code",
+          mode: "empty",
+          token: "code-secret-du-fondateur",
+        });
+      expect(res.status).toBe(201);
+    });
   });
 });

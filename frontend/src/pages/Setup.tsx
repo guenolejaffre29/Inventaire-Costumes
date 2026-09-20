@@ -45,10 +45,11 @@ export default function Setup() {
   const [mode, setMode] = useState<Mode>("seed");
   const [email, setEmail] = useState("");
   const [displayName, setDisplayName] = useState("");
+  const [token, setToken] = useState("");
   const [error, setError] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: () => setupApi.runSetup({ email, displayName, mode }),
+    mutationFn: () => setupApi.runSetup({ email, displayName, mode, token: token || undefined }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["setup", "status"] }),
     onError: (err) => setError(toUserMessage(err, "L'installation a échoué.")),
   });
@@ -157,6 +158,23 @@ export default function Setup() {
               définir le vôtre à l'étape suivante.
             </p>
           </fieldset>
+
+          {data?.requiresToken && (
+            <fieldset className="flex flex-col gap-2">
+              <legend className="text-sm font-medium mb-2">Code d'installation</legend>
+              <TextField
+                label="Code"
+                type="password"
+                required
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+              />
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Cette installation est verrouillée : seule la personne qui connaît ce code peut la
+                configurer. Demandez-le à qui a déployé l'application.
+              </p>
+            </fieldset>
+          )}
 
           {error && (
             <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 rounded-lg px-3 py-2">
