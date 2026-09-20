@@ -21,12 +21,21 @@ export async function createTestApp(): Promise<FastifyInstance> {
 
 /** Insère directement un administrateur en base, comme le ferait le script de seed / une création manuelle. */
 export async function createAdminDirectly(app: FastifyInstance, password = "InitialPassw0rd!") {
-  const email = `admin-${randomUUID()}@example.com`;
+  return createUserDirectly(app, "admin", password);
+}
+
+/** Insère directement un compte d'un rôle donné, comme le ferait un admin depuis Paramètres. */
+export async function createUserDirectly(
+  app: FastifyInstance,
+  role: "admin" | "member" | "editor" | "viewer",
+  password = "InitialPassw0rd!",
+) {
+  const email = `${role}-${randomUUID()}@example.com`;
   const user = await app.prisma.user.create({
     data: {
       email,
-      displayName: "Admin Test",
-      role: "admin",
+      displayName: `${role[0]!.toUpperCase()}${role.slice(1)} Test`,
+      role,
       passwordHash: await hashSecret(password),
       activatedAt: new Date(),
     },

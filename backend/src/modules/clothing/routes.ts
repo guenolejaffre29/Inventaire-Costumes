@@ -94,7 +94,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
       .send(csv);
   });
 
-  app.post("/import", async (request, reply) => {
+  app.post("/import", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { csv } = importClothingSchema.parse(request.body);
     const summary = await importClothesFromCsv(app.prisma, request.user!.id, csv);
     reply.send(summary);
@@ -169,7 +169,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.send({ movements: movements.map((m) => ({ ...m, id: m.id.toString() })) });
   });
 
-  app.post("/", async (request, reply) => {
+  app.post("/", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const input = createClothingSchema.parse(request.body);
     const userId = request.user!.id;
 
@@ -213,7 +213,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.status(201).send({ item: withAvailability(item) });
   });
 
-  app.patch("/:id", async (request, reply) => {
+  app.patch("/:id", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const input = updateClothingSchema.parse(request.body);
     const userId = request.user!.id;
@@ -268,7 +268,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.send({ item: withAvailability(item) });
   });
 
-  app.post("/:id/adjust-quantity", async (request, reply) => {
+  app.post("/:id/adjust-quantity", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const { delta, reason } = adjustQuantitySchema.parse(request.body);
     const userId = request.user!.id;
@@ -299,7 +299,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.send({ item: withAvailability(item) });
   });
 
-  app.post("/:id/loans", async (request, reply) => {
+  app.post("/:id/loans", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const { personId } = createLoanSchema.parse(request.body);
     const userId = request.user!.id;
@@ -321,7 +321,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.status(201).send({ item: withAvailability(item) });
   });
 
-  app.post("/:id/loans/:loanId/return", async (request, reply) => {
+  app.post("/:id/loans/:loanId/return", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id, loanId } = request.params as { id: string; loanId: string };
     const userId = request.user!.id;
 
@@ -338,7 +338,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
     reply.send({ item: withAvailability(item) });
   });
 
-  app.delete("/:id", async (request, reply) => {
+  app.delete("/:id", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const userId = request.user!.id;
 

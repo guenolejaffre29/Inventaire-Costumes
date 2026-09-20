@@ -34,7 +34,7 @@ export default async function peopleRoutes(app: FastifyInstance) {
     reply.send({ people: people.map(withLoanCounts) });
   });
 
-  app.post("/", async (request, reply) => {
+  app.post("/", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const input = createPersonSchema.parse(request.body);
     const userId = request.user!.id;
 
@@ -54,7 +54,7 @@ export default async function peopleRoutes(app: FastifyInstance) {
     reply.status(201).send({ person: withLoanCounts(person) });
   });
 
-  app.patch("/:id", async (request, reply) => {
+  app.patch("/:id", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const input = updatePersonSchema.parse(request.body);
 
@@ -78,7 +78,7 @@ export default async function peopleRoutes(app: FastifyInstance) {
     reply.send({ person: withLoanCounts(person) });
   });
 
-  app.delete("/:id", async (request, reply) => {
+  app.delete("/:id", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
 
     const existing = await app.prisma.person.findFirst({

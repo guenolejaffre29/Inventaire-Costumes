@@ -34,7 +34,7 @@ export default async function locationsRoutes(app: FastifyInstance) {
     reply.send({ locations });
   });
 
-  app.post("/", async (request, reply) => {
+  app.post("/", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const input = createLocationSchema.parse(request.body);
     if (input.parentId) {
       const parent = await app.prisma.location.findFirst({
@@ -57,7 +57,7 @@ export default async function locationsRoutes(app: FastifyInstance) {
     reply.status(201).send({ location });
   });
 
-  app.patch("/:id", async (request, reply) => {
+  app.patch("/:id", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const input = updateLocationSchema.parse(request.body);
 
@@ -75,7 +75,7 @@ export default async function locationsRoutes(app: FastifyInstance) {
     reply.send({ location });
   });
 
-  app.delete("/:id", async (request, reply) => {
+  app.delete("/:id", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const existing = await app.prisma.location.findFirst({ where: { id } });
     if (!existing) throw new NotFoundError("Emplacement");
@@ -84,7 +84,7 @@ export default async function locationsRoutes(app: FastifyInstance) {
     reply.status(204).send();
   });
 
-  app.post("/reorder", async (request, reply) => {
+  app.post("/reorder", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { orderedIds } = reorderLocationsSchema.parse(request.body);
     await app.prisma.$transaction(
       orderedIds.map((id, index) =>

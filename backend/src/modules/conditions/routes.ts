@@ -15,7 +15,7 @@ export default async function conditionsRoutes(app: FastifyInstance) {
     reply.send({ conditions });
   });
 
-  app.post("/", async (request, reply) => {
+  app.post("/", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { name } = upsertConditionSchema.parse(request.body);
     const existing = await app.prisma.condition.findFirst({ where: { name } });
     if (existing) throw new ConflictError("Cet état existe déjà.");
@@ -30,7 +30,7 @@ export default async function conditionsRoutes(app: FastifyInstance) {
     reply.status(201).send({ condition });
   });
 
-  app.patch("/:id", async (request, reply) => {
+  app.patch("/:id", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const { name } = upsertConditionSchema.parse(request.body);
 
@@ -41,7 +41,7 @@ export default async function conditionsRoutes(app: FastifyInstance) {
     reply.send({ condition });
   });
 
-  app.delete("/:id", async (request, reply) => {
+  app.delete("/:id", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { id } = request.params as { id: string };
     const existing = await app.prisma.condition.findFirst({ where: { id } });
     if (!existing) throw new NotFoundError("État");
@@ -50,7 +50,7 @@ export default async function conditionsRoutes(app: FastifyInstance) {
     reply.status(204).send();
   });
 
-  app.post("/reorder", async (request, reply) => {
+  app.post("/reorder", { preHandler: app.requireTaxonomyWrite }, async (request, reply) => {
     const { orderedIds } = reorderConditionsSchema.parse(request.body);
     await app.prisma.$transaction(
       orderedIds.map((id, index) =>

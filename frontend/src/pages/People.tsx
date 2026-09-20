@@ -2,8 +2,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPerson, deletePerson, listPeople, updatePerson, type PersonInput } from "../api/people";
-import type { Person, PersonAgeGroup, PersonGroup } from "../api/types";
+import { canWriteInventory, type Person, type PersonAgeGroup, type PersonGroup } from "../api/types";
 import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
 
@@ -95,11 +96,13 @@ function PersonRow({
   onEdit,
   onDelete,
   isDeleting,
+  canEdit,
 }: {
   person: Person;
   onEdit: () => void;
   onDelete: () => void;
   isDeleting: boolean;
+  canEdit: boolean;
 }) {
   return (
     <li className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
@@ -117,20 +120,24 @@ function PersonRow({
           )}
         </span>
       </Link>
-      <span className="flex items-center gap-2 shrink-0">
-        <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
-          Renommer
-        </Button>
-        <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
-          Supprimer
-        </Button>
-      </span>
+      {canEdit && (
+        <span className="flex items-center gap-2 shrink-0">
+          <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
+            Renommer
+          </Button>
+          <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
+            Supprimer
+          </Button>
+        </span>
+      )}
     </li>
   );
 }
 
 export default function People() {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const canEdit = canWriteInventory(user?.role);
   const { notifySuccess, notifyError } = useToast();
   const [form, setForm] = useState<PersonInput>(EMPTY_FORM);
   const [editing, setEditing] = useState<{ id: string; input: PersonInput } | null>(null);
@@ -188,26 +195,27 @@ export default function People() {
         Les prêts se font depuis cette liste : une seule fiche par personne évite les doublons dus à l'orthographe.
       </p>
 
-      {editing ? (
-        <PersonForm
-          title="Modifier une personne"
-          value={editing.input}
-          onChange={(input) => setEditing({ ...editing, input })}
-          onSubmit={() => updateMutation.mutate()}
-          onCancel={() => setEditing(null)}
-          submitLabel="Enregistrer"
-          isPending={updateMutation.isPending}
-        />
-      ) : (
-        <PersonForm
-          title="Ajouter une personne"
-          value={form}
-          onChange={setForm}
-          onSubmit={() => createMutation.mutate()}
-          submitLabel="Ajouter"
-          isPending={createMutation.isPending}
-        />
-      )}
+      {canEdit &&
+        (editing ? (
+          <PersonForm
+            title="Modifier une personne"
+            value={editing.input}
+            onChange={(input) => setEditing({ ...editing, input })}
+            onSubmit={() => updateMutation.mutate()}
+            onCancel={() => setEditing(null)}
+            submitLabel="Enregistrer"
+            isPending={updateMutation.isPending}
+          />
+        ) : (
+          <PersonForm
+            title="Ajouter une personne"
+            value={form}
+            onChange={setForm}
+            onSubmit={() => createMutation.mutate()}
+            submitLabel="Ajouter"
+            isPending={createMutation.isPending}
+          />
+        ))}
 
       {confirmDelete && (
         <Card className="p-4 border-red-300 dark:border-red-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -276,6 +284,7 @@ export default function People() {
                       <PersonRow
                         key={person.id}
                         person={person}
+                        canEdit={canEdit}
                         isDeleting={deleteMutation.isPending}
                         onEdit={() =>
                           setEditing({

@@ -37,7 +37,13 @@ Un seul backend, une seule base de données : pas de microservices, non justifi�
 
 **L'inventaire est commun à l'association** : tout compte connecté voit et modifie les mêmes costumes, catégories, personnes et emprunts. Les tables métier conservent un `user_id`, mais il n'indique plus que **l'auteur** de la ligne (utile pour le journal d'activité) — il ne filtre plus les lectures. Ce `user_id` est **nullable, en `ON DELETE SET NULL`** : supprimer un compte détache ses lignes sans jamais les effacer, sinon la suppression d'un administrateur emporterait tout l'inventaire qu'il a saisi. Seules les tables réellement liées au compte (`sessions`, `connection_codes`) restent en `CASCADE`. Les contraintes d'unicité (référence d'un costume, nom d'une personne, d'un état ou d'une catégorie) valent donc pour toute l'installation.
 
-Le rôle (`superadmin` / `admin` / `member`) reste la seule frontière de droits. Un administrateur gère l'inventaire et les comptes membres ; le **superadmin** — compte unique, garanti par l'index partiel `users_single_superadmin` — est seul habilité à gérer les comptes administrateurs, et son propre compte n'est ni supprimable, ni désactivable, ni déclassable. Le rôle n'est pas attribuable via l'API : il est posé par la migration sur le compte le plus ancien.
+Le rôle (`superadmin` / `admin` / `member` / `editor` / `viewer`) reste la seule frontière de droits. Un administrateur gère l'inventaire et les comptes membres/modificateurs/lecteurs ; le **superadmin** — compte unique, garanti par l'index partiel `users_single_superadmin` — est seul habilité à gérer les comptes administrateurs, et son propre compte n'est ni supprimable, ni désactivable, ni déclassable. Le rôle n'est pas attribuable via l'API : il est posé par la migration sur le compte le plus ancien.
+
+`editor` (« modificateur ») et `viewer` (« lecteur ») affinent `member` sur deux axes indépendants, testés par deux décorateurs Fastify appliqués aux routes mutantes concernées (jamais aux `GET`, ouverts à tout compte authentifié) :
+- `requireInventoryWrite` (`canWriteInventory`) : bloque uniquement `viewer`. Costumes, personnes et emprunts.
+- `requireTaxonomyWrite` (`canManageTaxonomy`) : bloque `viewer` et `editor`. Catégories, emplacements, états — la structure de l'inventaire, pas son contenu.
+
+Côté frontend, les mêmes deux prédicats (dupliqués dans `api/types.ts`, comme `isAdminRole`) conditionnent l'affichage des boutons d'action ; les pages elles-mêmes restent visibles à tous les rôles (y compris Catégories/Emplacements en lecture seule pour editor/viewer), la sécurité réelle étant côté serveur.
 
 Voir [backend/prisma/schema.prisma](../backend/prisma/schema.prisma) pour la définition exacte (source de vérité). Tables principales :
 
@@ -87,7 +93,7 @@ Flux de connexion : email + mot de passe → vérification Argon2id → (compte 
 - Injections SQL : impossible par construction (Prisma paramètre toutes les requêtes)
 - XSS : React échappe le rendu par défaut ; `Content-Security-Policy` stricte via `@fastify/helmet`
 - CSRF : cookie `SameSite=Lax` + en-tête personnalisé obligatoire sur toute requête mutante (infranchissable par un simple formulaire cross-site)
-- Inventaire commun à tous les comptes, hiérarchie superadmin/admin/membre pour la gestion des comptes : testé explicitement (voir `backend/tests/permissions.test.ts`, `superadmin.test.ts` et `user-deletion.test.ts`)
+- Inventaire commun à tous les comptes, hiérarchie superadmin/admin/membre pour la gestion des comptes, et droits editor/viewer sur l'inventaire : testé explicitement (voir `backend/tests/permissions.test.ts`, `superadmin.test.ts`, `user-deletion.test.ts` et `roles.test.ts`)
 - Secrets : toujours via variables d'environnement, jamais dans le code (`.env` ignoré par Git)
 - Dépendances : Fastify maintenu à jour (v5) pour rester sans CVE connue côté production (`npm audit --omit=dev`) ; en local, l'API n'écoute que sur `127.0.0.1` par défaut (pas d'exposition réseau non nécessaire), Docker force `0.0.0.0` uniquement à l'intérieur du réseau interne du conteneur
 

@@ -143,8 +143,8 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (86 tests)
-cd frontend && npm test   # tests de composants/logique (41 tests)
+cd backend && npm test    # tests d'intégration API (100 tests)
+cd frontend && npm test   # tests de composants/logique (46 tests)
 ```
 
 Les tests backend (authentification, rôles, inventaire commun à tous les comptes, gestion des costumes, personnes et emprunts, import CSV, tableau de bord) démarrent **leur propre base PostgreSQL jetable** (`backend/tests/global-setup.ts`), détruite à la fin : le `DATABASE_URL` de votre `.env` n'est jamais touché. Un test lancé sans ce dispositif refuse de démarrer, pour qu'aucune fixture ne puisse atterrir dans vos données réelles. Les tests frontend (Vitest + Testing Library) n'ont besoin de rien de spécial.
@@ -276,8 +276,10 @@ Les comptes ne s'auto-créent pas : un administrateur crée chaque compte (scrip
 | Rôle | Peut faire |
 |---|---|
 | **Superadministrateur** | Tout ce que fait un administrateur, plus la gestion des comptes administrateurs (création, désactivation, suppression, réinitialisation). Compte unique — le compte fondateur — garanti par un index unique partiel en base. Il ne peut être ni supprimé, ni désactivé, ni déclassé, y compris par lui-même, et le rôle n'est pas attribuable via l'application. |
-| **Administrateur** | Gère l'inventaire et les comptes **membres**. Il ne peut pas toucher aux autres administrateurs ni au superadministrateur. Plusieurs administrateurs sont possibles. |
-| **Membre** | Consulte et modifie l'inventaire commun. Pas d'accès à la gestion des comptes. |
+| **Administrateur** | Gère l'inventaire et les comptes **membres, modificateurs et lecteurs**. Il ne peut pas toucher aux autres administrateurs ni au superadministrateur. Plusieurs administrateurs sont possibles. |
+| **Membre** | Accès complet à l'inventaire : costumes, personnes, emprunts, **et** sa structure (catégories, emplacements, états). Pas d'accès à la gestion des comptes. |
+| **Modificateur** | Crée, modifie et supprime costumes, personnes et emprunts (quantités, état, référence compris) — l'usage courant, au jour le jour. Ne peut ni créer/modifier/supprimer une catégorie, un emplacement ou un état, ni gérer de compte ; ces écrans restent visibles en lecture seule. |
+| **Lecteur** | Consultation seule de tout l'inventaire (costumes, emprunts, personnes, catégories, emplacements, historique, valeur). Aucune action de modification nulle part. |
 
 **Aucun rôle ne donne accès aux mots de passe des autres comptes** — ils sont hachés en Argon2id, donc illisibles par construction, y compris pour le superadministrateur. Pour rendre l'accès à quelqu'un (mot de passe oublié, compte repris), le superadministrateur génère un **code de connexion** depuis la liste des utilisateurs : l'ancien mot de passe est immédiatement invalidé, les sessions révoquées, et la personne choisit un nouveau mot de passe elle-même.
 

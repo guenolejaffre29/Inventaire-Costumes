@@ -10,9 +10,10 @@ import {
   returnLoan,
 } from "../api/clothes";
 import { listPeople } from "../api/people";
-import type { ClothingItem } from "../api/types";
+import { canWriteInventory, type ClothingItem } from "../api/types";
 import { PersonPicker } from "../components/PersonPicker";
 import { Badge, Button, Card, Spinner } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
 import { readBackOrigin } from "../lib/backOrigin";
@@ -59,6 +60,8 @@ export default function ClothingDetail() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { notifySuccess, notifyError } = useToast();
+  const { user } = useAuth();
+  const canEdit = canWriteInventory(user?.role);
   const { isOnline, queueAdjustQuantity, queueLend, queueReturn } = useOffline();
   const [selectedPersonId, setSelectedPersonId] = useState("");
   const [showLendForm, setShowLendForm] = useState(false);
@@ -179,21 +182,23 @@ export default function ClothingDetail() {
           <h1 className="text-2xl font-semibold">{item.name}</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">{item.reference}</p>
         </div>
-        <div className="flex gap-2">
-          <Link to={isOnline ? `/clothes/${item.id}/edit` : "#"} aria-disabled={!isOnline}>
-            <Button variant="secondary" disabled={!isOnline} title={!isOnline ? "Indisponible hors-ligne" : undefined}>
-              Modifier
+        {canEdit && (
+          <div className="flex gap-2">
+            <Link to={isOnline ? `/clothes/${item.id}/edit` : "#"} aria-disabled={!isOnline}>
+              <Button variant="secondary" disabled={!isOnline} title={!isOnline ? "Indisponible hors-ligne" : undefined}>
+                Modifier
+              </Button>
+            </Link>
+            <Button
+              variant="danger"
+              disabled={!isOnline}
+              title={!isOnline ? "Indisponible hors-ligne" : undefined}
+              onClick={() => setConfirmDelete(true)}
+            >
+              Supprimer
             </Button>
-          </Link>
-          <Button
-            variant="danger"
-            disabled={!isOnline}
-            title={!isOnline ? "Indisponible hors-ligne" : undefined}
-            onClick={() => setConfirmDelete(true)}
-          >
-            Supprimer
-          </Button>
-        </div>
+          </div>
+        )}
       </div>
 
       {confirmDelete && (
@@ -254,17 +259,21 @@ export default function ClothingDetail() {
       <Card className="p-4 md:p-6 flex flex-col gap-3">
         <h2 className="font-semibold">Stock</h2>
         <div className="flex items-center gap-3">
-          <Button
-            variant="secondary"
-            onClick={() => handleAdjust(-1, item)}
-            disabled={item.availableQuantity <= 0 || adjustMutation.isPending}
-          >
-            −1
-          </Button>
+          {canEdit && (
+            <Button
+              variant="secondary"
+              onClick={() => handleAdjust(-1, item)}
+              disabled={item.availableQuantity <= 0 || adjustMutation.isPending}
+            >
+              −1
+            </Button>
+          )}
           <span className="text-xl font-semibold w-10 text-center">{item.quantity}</span>
-          <Button variant="secondary" onClick={() => handleAdjust(1, item)} disabled={adjustMutation.isPending}>
-            +1
-          </Button>
+          {canEdit && (
+            <Button variant="secondary" onClick={() => handleAdjust(1, item)} disabled={adjustMutation.isPending}>
+              +1
+            </Button>
+          )}
         </div>
       </Card>
 
@@ -290,21 +299,24 @@ export default function ClothingDetail() {
                       {pendingSync ? "en attente de synchronisation" : `depuis le ${formatDate(loan.lentAt)}`}
                     </span>
                   </div>
-                  <Button
-                    variant="secondary"
-                    disabled={pendingSync || returnMutation.isPending}
-                    title={pendingSync ? "Cet emprunt sera synchronisé avant de pouvoir être rendu." : undefined}
-                    onClick={() => handleReturn(item, loan.id, loan.borrowerName)}
-                  >
-                    Marquer comme rendu
-                  </Button>
+                  {canEdit && (
+                    <Button
+                      variant="secondary"
+                      disabled={pendingSync || returnMutation.isPending}
+                      title={pendingSync ? "Cet emprunt sera synchronisé avant de pouvoir être rendu." : undefined}
+                      onClick={() => handleReturn(item, loan.id, loan.borrowerName)}
+                    >
+                      Marquer comme rendu
+                    </Button>
+                  )}
                 </li>
               );
             })}
           </ul>
         )}
 
-        {item.availableQuantity > 0 &&
+        {canEdit &&
+          item.availableQuantity > 0 &&
           (showLendForm ? (
             <div className="flex flex-col gap-2">
               {people.length === 0 ? (

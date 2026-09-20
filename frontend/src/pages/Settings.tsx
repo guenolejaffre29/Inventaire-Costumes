@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import * as authApi from "../api/auth";
 import { conditionsApi } from "../api/taxonomies";
-import { isAdminRole } from "../api/types";
+import { canManageTaxonomy, isAdminRole } from "../api/types";
 import type { Condition } from "../api/types";
 import { Button, Card, TextField } from "../components/ui";
 import { FlatListManager } from "../components/FlatListManager";
@@ -78,7 +78,11 @@ function AccountTab() {
 export default function Settings() {
   const { user } = useAuth();
   const [tab, setTab] = useState<Tab>("Compte");
-  const visibleTabs = TABS.filter((t) => t !== "Utilisateurs" || isAdminRole(user?.role));
+  const visibleTabs = TABS.filter((t) => {
+    if (t === "Utilisateurs") return isAdminRole(user?.role);
+    if (t === "États") return canManageTaxonomy(user?.role);
+    return true;
+  });
 
   return (
     <div className="flex flex-col gap-4">
@@ -102,7 +106,7 @@ export default function Settings() {
       </div>
 
       {tab === "Compte" && <AccountTab />}
-      {tab === "États" && (
+      {tab === "États" && canManageTaxonomy(user?.role) && (
         <FlatListManager<Condition> title="États" queryKey="conditions" api={conditionsApi} reorderable />
       )}
       {tab === "Utilisateurs" && isAdminRole(user?.role) && <UserAdmin />}

@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button, Card, SelectField, TextField } from "./ui";
+import { canManageTaxonomy } from "../api/types";
+import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
 import { flattenTree } from "../lib/tree";
@@ -33,6 +35,8 @@ export function TreeManager<T extends TreeItem>({
   api: TreeApi<T>;
 }) {
   const queryClient = useQueryClient();
+  const { user } = useAuth();
+  const canEdit = canManageTaxonomy(user?.role);
   const { notifySuccess, notifyError } = useToast();
   const [newName, setNewName] = useState("");
   const [newParentId, setNewParentId] = useState("");
@@ -95,30 +99,32 @@ export function TreeManager<T extends TreeItem>({
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">{title}</h1>
 
-      <Card className="p-4 flex flex-col gap-3">
-        <h2 className="font-semibold text-sm text-gray-500 dark:text-gray-400">Ajouter</h2>
-        <div className="flex flex-col md:flex-row gap-3">
-          <TextField label="Nom" value={newName} onChange={(e) => setNewName(e.target.value)} className="flex-1" />
-          <SelectField label="Parent" value={newParentId} onChange={(e) => setNewParentId(e.target.value)} className="flex-1">
-            <option value="">Aucun (niveau racine)</option>
-            {tree.map(({ node, depth }) => (
-              <option key={node.id} value={node.id}>
-                {"— ".repeat(depth)}
-                {node.name}
-              </option>
-            ))}
-          </SelectField>
-          <div className="flex items-end">
-            <Button
-              type="button"
-              disabled={!newName.trim() || createMutation.isPending}
-              onClick={() => createMutation.mutate()}
-            >
-              Ajouter
-            </Button>
+      {canEdit && (
+        <Card className="p-4 flex flex-col gap-3">
+          <h2 className="font-semibold text-sm text-gray-500 dark:text-gray-400">Ajouter</h2>
+          <div className="flex flex-col md:flex-row gap-3">
+            <TextField label="Nom" value={newName} onChange={(e) => setNewName(e.target.value)} className="flex-1" />
+            <SelectField label="Parent" value={newParentId} onChange={(e) => setNewParentId(e.target.value)} className="flex-1">
+              <option value="">Aucun (niveau racine)</option>
+              {tree.map(({ node, depth }) => (
+                <option key={node.id} value={node.id}>
+                  {"— ".repeat(depth)}
+                  {node.name}
+                </option>
+              ))}
+            </SelectField>
+            <div className="flex items-end">
+              <Button
+                type="button"
+                disabled={!newName.trim() || createMutation.isPending}
+                onClick={() => createMutation.mutate()}
+              >
+                Ajouter
+              </Button>
+            </div>
           </div>
-        </div>
-      </Card>
+        </Card>
+      )}
 
       <Card className="p-2">
         {isLoading && <p className="p-4 text-sm text-gray-500">Chargement…</p>}
@@ -144,53 +150,55 @@ export function TreeManager<T extends TreeItem>({
                   <span className="text-sm">{node.name}</span>
                 )}
               </span>
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  aria-label="Monter"
-                  className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 px-1"
-                  onClick={() => moveSibling(node, -1)}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  aria-label="Descendre"
-                  className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 px-1"
-                  onClick={() => moveSibling(node, 1)}
-                >
-                  ↓
-                </button>
-                {editingId === node.id ? (
-                  <Button
-                    variant="secondary"
-                    className="px-2 py-1 text-xs"
-                    onClick={() => updateMutation.mutate({ id: node.id, name: editingName.trim() })}
+              {canEdit && (
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    aria-label="Monter"
+                    className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 px-1"
+                    onClick={() => moveSibling(node, -1)}
                   >
-                    OK
-                  </Button>
-                ) : (
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Descendre"
+                    className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 px-1"
+                    onClick={() => moveSibling(node, 1)}
+                  >
+                    ↓
+                  </button>
+                  {editingId === node.id ? (
+                    <Button
+                      variant="secondary"
+                      className="px-2 py-1 text-xs"
+                      onClick={() => updateMutation.mutate({ id: node.id, name: editingName.trim() })}
+                    >
+                      OK
+                    </Button>
+                  ) : (
+                    <Button
+                      variant="ghost"
+                      className="px-2 py-1 text-xs"
+                      onClick={() => {
+                        setEditingId(node.id);
+                        setEditingName(node.name);
+                      }}
+                    >
+                      Modifier
+                    </Button>
+                  )}
                   <Button
                     variant="ghost"
-                    className="px-2 py-1 text-xs"
+                    className="px-2 py-1 text-xs text-red-600"
                     onClick={() => {
-                      setEditingId(node.id);
-                      setEditingName(node.name);
+                      if (confirm(`Supprimer « ${node.name} » ?`)) deleteMutation.mutate(node.id);
                     }}
                   >
-                    Modifier
+                    Supprimer
                   </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  className="px-2 py-1 text-xs text-red-600"
-                  onClick={() => {
-                    if (confirm(`Supprimer « ${node.name} » ?`)) deleteMutation.mutate(node.id);
-                  }}
-                >
-                  Supprimer
-                </Button>
-              </div>
+                </div>
+              )}
             </li>
           ))}
         </ul>

@@ -2,11 +2,29 @@ import fp from "fastify-plugin";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { UnauthorizedError, ForbiddenError } from "../lib/errors.js";
 
-export type Role = "superadmin" | "admin" | "member";
+export type Role = "superadmin" | "admin" | "member" | "editor" | "viewer";
 
 /** Le superadmin a tous les droits d'un administrateur, plus la gestion des comptes admin. */
 export function isAdminRole(role: Role | undefined): boolean {
   return role === "admin" || role === "superadmin";
+}
+
+/**
+ * Peut créer/modifier/supprimer des costumes, personnes et emprunts (quantités, état,
+ * référence compris). Tous les rôles sauf viewer (lecture seule).
+ */
+export function canWriteInventory(role: Role | undefined): boolean {
+  return role !== undefined && role !== "viewer";
+}
+
+/**
+ * Peut créer/modifier/supprimer/réordonner des catégories, emplacements et états — la
+ * structure de l'inventaire, distincte de son contenu. editor en est délibérément exclu
+ * (voir le retour client à l'origine de ce rôle) : il opère sur l'inventaire au jour le jour
+ * sans en changer l'organisation.
+ */
+export function canManageTaxonomy(role: Role | undefined): boolean {
+  return role === "superadmin" || role === "admin" || role === "member";
 }
 
 export interface AuthUser {
@@ -26,6 +44,8 @@ declare module "fastify" {
     authenticate: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
     requireAdmin: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
     requireSuperAdmin: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
+    requireInventoryWrite: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
+    requireTaxonomyWrite: (request: FastifyRequest, reply: FastifyReply) => Promise<void>;
   }
 }
 
@@ -89,6 +109,18 @@ export default fp(async (app: FastifyInstance) => {
   app.decorate("requireSuperAdmin", async (request: FastifyRequest, _reply: FastifyReply) => {
     if (request.user?.role !== "superadmin") {
       throw new ForbiddenError("Réservé au superadministrateur.");
+    }
+  });
+
+  app.decorate("requireInventoryWrite", async (request: FastifyRequest, _reply: FastifyReply) => {
+    if (!canWriteInventory(request.user?.role)) {
+      throw new ForbiddenError("Compte en lecture seule : action non autorisée.");
+    }
+  });
+
+  app.decorate("requireTaxonomyWrite", async (request: FastifyRequest, _reply: FastifyReply) => {
+    if (!canManageTaxonomy(request.user?.role)) {
+      throw new ForbiddenError("Réservé aux comptes membres ou administrateurs.");
     }
   });
 });

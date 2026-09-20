@@ -1,8 +1,21 @@
-export type UserRole = "superadmin" | "admin" | "member";
+export type UserRole = "superadmin" | "admin" | "member" | "editor" | "viewer";
 
 /** Le superadmin a tous les droits d'un administrateur, plus la gestion des comptes admin. */
 export function isAdminRole(role: UserRole | undefined): boolean {
   return role === "admin" || role === "superadmin";
+}
+
+/**
+ * Peut créer/modifier/supprimer des costumes, personnes et emprunts. Tous les rôles sauf
+ * viewer (lecture seule) — voir plugins/auth-guard.ts côté serveur pour le même découpage.
+ */
+export function canWriteInventory(role: UserRole | undefined): boolean {
+  return role !== undefined && role !== "viewer";
+}
+
+/** Peut créer/modifier/supprimer/réordonner catégories, emplacements et états. */
+export function canManageTaxonomy(role: UserRole | undefined): boolean {
+  return role === "superadmin" || role === "admin" || role === "member";
 }
 
 export interface User {

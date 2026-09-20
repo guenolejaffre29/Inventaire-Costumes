@@ -11,6 +11,8 @@ const ROLE_LABELS: Record<UserRole, string> = {
   superadmin: "Superadministrateur",
   admin: "Administrateur",
   member: "Membre",
+  editor: "Modificateur",
+  viewer: "Lecteur",
 };
 
 export function UserAdmin() {
@@ -88,6 +90,8 @@ export function UserAdmin() {
           <TextField label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <TextField label="Nom affiché" required value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
           <SelectField label="Rôle" value={role} onChange={(e) => setRole(e.target.value as UserRole)}>
+            <option value="viewer">Lecteur</option>
+            <option value="editor">Modificateur</option>
             <option value="member">Membre</option>
             {isSuperAdmin && <option value="admin">Administrateur</option>}
           </SelectField>
@@ -95,6 +99,11 @@ export function UserAdmin() {
             Créer
           </Button>
         </form>
+        <p className="text-xs text-gray-500 dark:text-gray-400">
+          <strong>Lecteur</strong> : consultation seule. <strong>Modificateur</strong> : gère costumes, personnes et
+          emprunts au quotidien, sans créer de catégorie ni de compte. <strong>Membre</strong> : accès complet à
+          l'inventaire, y compris catégories/emplacements/états.
+        </p>
         {lastActivationCode && (
           <p className="text-sm bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 rounded-lg px-3 py-2">
             Code de connexion pour <strong>{lastActivationCode.email}</strong> :{" "}

@@ -2,9 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState, type ChangeEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { importClothesCsv, listClothes, type ImportSummary } from "../api/clothes";
+import { canWriteInventory } from "../api/types";
 import { ClothingCard } from "../components/ClothingCard";
 import { ClothingTable } from "../components/ClothingTable";
 import { Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
 import { useCategories, useConditions, useLocations } from "../hooks/useTaxonomies";
@@ -34,6 +36,8 @@ export default function Clothes() {
   const queryClient = useQueryClient();
   const { notifySuccess, notifyError } = useToast();
   const { isOnline } = useOffline();
+  const { user } = useAuth();
+  const canEdit = canWriteInventory(user?.role);
   const { data: categoriesData } = useCategories();
   const { data: locationsData } = useLocations();
   const { data: conditionsData } = useConditions();
@@ -97,26 +101,30 @@ export default function Clothes() {
           <a href="/api/clothes/export.csv" download>
             <Button variant="secondary">Exporter en CSV</Button>
           </a>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".csv,text/csv"
-            className="hidden"
-            onChange={handleFileSelected}
-          />
-          <Button
-            variant="secondary"
-            disabled={importMutation.isPending || !isOnline}
-            title={!isOnline ? "Indisponible hors-ligne" : undefined}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            {importMutation.isPending ? "Import…" : "Importer un CSV"}
-          </Button>
-          <Link to={isOnline ? "/clothes/new" : "#"} aria-disabled={!isOnline}>
-            <Button disabled={!isOnline} title={!isOnline ? "Indisponible hors-ligne" : undefined}>
-              + Ajouter
-            </Button>
-          </Link>
+          {canEdit && (
+            <>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                className="hidden"
+                onChange={handleFileSelected}
+              />
+              <Button
+                variant="secondary"
+                disabled={importMutation.isPending || !isOnline}
+                title={!isOnline ? "Indisponible hors-ligne" : undefined}
+                onClick={() => fileInputRef.current?.click()}
+              >
+                {importMutation.isPending ? "Import…" : "Importer un CSV"}
+              </Button>
+              <Link to={isOnline ? "/clothes/new" : "#"} aria-disabled={!isOnline}>
+                <Button disabled={!isOnline} title={!isOnline ? "Indisponible hors-ligne" : undefined}>
+                  + Ajouter
+                </Button>
+              </Link>
+            </>
+          )}
         </div>
       </div>
 
@@ -229,9 +237,11 @@ export default function Clothes() {
           title="Aucun costume trouvé"
           description="Essayez d'élargir vos filtres, ou ajoutez votre premier costume."
           action={
-            <Link to="/clothes/new">
-              <Button>Ajouter un costume</Button>
-            </Link>
+            canEdit && (
+              <Link to="/clothes/new">
+                <Button>Ajouter un costume</Button>
+              </Link>
+            )
           }
         />
       )}

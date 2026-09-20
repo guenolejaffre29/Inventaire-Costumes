@@ -12,7 +12,15 @@ enum UserRole {
   // gérer les comptes administrateurs. Non attribuable via l'API.
   superadmin
   admin
+  // Accès complet à l'inventaire (costumes, personnes, emprunts) et à sa structure
+  // (catégories/emplacements/états) ; ne gère pas les comptes.
   member
+  // Sous-ensemble de member : peut créer/modifier/supprimer costumes, personnes et emprunts
+  // (quantités, état, référence compris), mais pas créer ou gérer catégories/emplacements/états
+  // ni de compte. Voir requireInventoryWrite/requireTaxonomyWrite (plugins/auth-guard.ts).
+  editor
+  // Lecture seule sur tout l'inventaire ; aucune action de modification nulle part.
+  viewer
 }
 
 enum ConnectionCodePurpose {
