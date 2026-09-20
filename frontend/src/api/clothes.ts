@@ -28,6 +28,8 @@ export function getClothingItem(id: string) {
 
 export interface ClothingInput {
   name: string;
+  /** Facultative : laissée vide, une référence est générée automatiquement à partir du nom. */
+  reference?: string;
   categoryId?: string | null;
   size?: string | null;
   color?: string | null;

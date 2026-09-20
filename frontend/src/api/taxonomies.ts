@@ -18,3 +18,26 @@ function createTaxonomyApi<T, TListKey extends string>(resourcePath: string, lis
 export const categoriesApi = createTaxonomyApi<Category, "categories">("categories", "categories");
 export const locationsApi = createTaxonomyApi<Location, "locations">("locations", "locations");
 export const conditionsApi = createTaxonomyApi<Condition, "conditions">("conditions", "conditions");
+
+export interface CategoryValueEntry {
+  categoryId: string;
+  directValue: number;
+  directItemCount: number;
+  directQuantity: number;
+  directUnpricedCount: number;
+  totalValue: number;
+  totalItemCount: number;
+  totalQuantity: number;
+  totalUnpricedCount: number;
+}
+
+export interface CategoryValuesResponse {
+  values: CategoryValueEntry[];
+  uncategorized: { value: number; itemCount: number; quantity: number; unpricedCount: number };
+  grandTotal: number;
+}
+
+/** Valeur estimée de l'inventaire agrégée par catégorie (voir onglet « Valeur »). */
+export function fetchCategoryValues() {
+  return apiFetch<CategoryValuesResponse>("/categories/values");
+}

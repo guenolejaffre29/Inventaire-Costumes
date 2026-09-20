@@ -1,9 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { listCurrentBorrowers, listLoans } from "../api/loans";
 import { listPeople } from "../api/people";
 import type { Loan } from "../api/types";
-import { Badge, Card, EmptyState, Spinner, TextField } from "../components/ui";
+import { LendPicker } from "../components/LendPicker";
+import { Badge, Button, Card, EmptyState, Spinner, TextField } from "../components/ui";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
@@ -102,6 +104,7 @@ function CurrentBorrowersList({ onSelect }: { onSelect: (personId: string) => vo
 
 /** Détail d'une personne : ce qu'elle a en ce moment, puis ce qu'elle a déjà rendu. */
 function BorrowerDetail({ personId, onBack }: { personId: string; onBack: () => void }) {
+  const [showLendPicker, setShowLendPicker] = useState(false);
   const { data, isLoading } = useQuery({
     queryKey: ["loans", "person", personId],
     queryFn: () => listLoans({ personId }),
@@ -125,6 +128,14 @@ function BorrowerDetail({ personId, onBack }: { personId: string; onBack: () => 
       </button>
 
       <h2 className="text-xl font-semibold">{name}</h2>
+
+      {showLendPicker ? (
+        <LendPicker personId={personId} personName={name} />
+      ) : (
+        <Button variant="secondary" className="self-start" onClick={() => setShowLendPicker(true)}>
+          Prêter une pièce
+        </Button>
+      )}
 
       {isLoading && (
         <div className="flex justify-center py-16">

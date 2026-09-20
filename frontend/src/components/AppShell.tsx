@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { to: "/emprunts", label: "Emprunts", icon: "🧾" },
   { to: "/personnes", label: "Personnes", icon: "👥" },
   { to: "/par-categorie", label: "Par catégorie", icon: "🗃️" },
+  { to: "/valeur-par-categorie", label: "Valeur", icon: "💰" },
   { to: "/categories", label: "Catégories", icon: "📂" },
   { to: "/locations", label: "Emplacements", icon: "📍" },
   { to: "/history", label: "Historique", icon: "📜" },

@@ -2,6 +2,9 @@ import { z } from "zod";
 
 export const createClothingSchema = z.object({
   name: z.string().min(1).max(200),
+  // Facultative : laissée vide, une référence est générée automatiquement à partir du nom
+  // (voir lib/reference.ts). Fournie, elle doit être unique dans tout l'inventaire.
+  reference: z.string().trim().min(1).max(50).optional(),
   categoryId: z.string().uuid().nullable().optional(),
   size: z.string().max(50).nullable().optional(),
   color: z.string().max(50).nullable().optional(),

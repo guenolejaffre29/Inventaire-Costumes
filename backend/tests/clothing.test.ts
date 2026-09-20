@@ -45,6 +45,75 @@ describe("Gestion des vêtements", () => {
     expect(first.body.item.reference).not.toBe(second.body.item.reference);
   });
 
+  it("accepte une référence choisie à la création", async () => {
+    const res = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Coiffe personnalisée", quantity: 1, reference: `REF-CUSTOM-${sfx}` });
+
+    expect(res.status).toBe(201);
+    expect(res.body.item.reference).toBe(`REF-CUSTOM-${sfx}`);
+  });
+
+  it("refuse une référence choisie déjà utilisée", async () => {
+    const reference = `REF-DOUBLON-${sfx}`;
+    const first = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Premier article", quantity: 1, reference });
+    expect(first.status).toBe(201);
+
+    const second = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Second article", quantity: 1, reference });
+    expect(second.status).toBe(409);
+  });
+
+  it("permet de changer la référence d'un vêtement existant", async () => {
+    const createRes = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Article à rebaptiser", quantity: 1 });
+
+    const newReference = `REF-RENOMME-${sfx}`;
+    const res = await request(app.server)
+      .patch(`/api/clothes/${createRes.body.item.id}`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ reference: newReference });
+
+    expect(res.status).toBe(200);
+    expect(res.body.item.reference).toBe(newReference);
+  });
+
+  it("refuse de changer la référence vers une déjà utilisée par un autre article", async () => {
+    const takenReference = `REF-PRIS-${sfx}`;
+    await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Article référence prise", quantity: 1, reference: takenReference });
+
+    const other = await request(app.server)
+      .post("/api/clothes")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: "Autre article", quantity: 1 });
+
+    const res = await request(app.server)
+      .patch(`/api/clothes/${other.body.item.id}`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ reference: takenReference });
+
+    expect(res.status).toBe(409);
+  });
+
   it("modifie un vêtement", async () => {
     const createRes = await request(app.server)
       .post("/api/clothes")

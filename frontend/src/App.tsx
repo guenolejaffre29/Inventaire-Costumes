@@ -17,6 +17,7 @@ import ClothingDetail from "./pages/ClothingDetail";
 import Categories from "./pages/Categories";
 import Locations from "./pages/Locations";
 import CategoryBrowser from "./pages/CategoryBrowser";
+import CategoryValues from "./pages/CategoryValues";
 import Loans from "./pages/Loans";
 import People from "./pages/People";
 import History from "./pages/History";
@@ -91,6 +92,7 @@ export default function App() {
         <Route path="/categories" element={<Categories />} />
         <Route path="/locations" element={<Locations />} />
         <Route path="/par-categorie" element={<CategoryBrowser />} />
+        <Route path="/valeur-par-categorie" element={<CategoryValues />} />
         <Route path="/emprunts" element={<Loans />} />
         <Route path="/personnes" element={<People />} />
         <Route path="/history" element={<History />} />

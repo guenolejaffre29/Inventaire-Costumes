@@ -2,7 +2,7 @@ import type { Prisma } from "@prisma/client";
 import type { FastifyInstance } from "fastify";
 import { logActivity } from "../../lib/activity-log.js";
 import { toCsv } from "../../lib/csv.js";
-import { NotFoundError, ValidationError } from "../../lib/errors.js";
+import { ConflictError, NotFoundError, ValidationError } from "../../lib/errors.js";
 import { countActiveLoans, createLoan, returnLoan } from "../../lib/loans.js";
 import { buildReference } from "../../lib/reference.js";
 import { importClothesFromCsv } from "./import.js";
@@ -173,10 +173,16 @@ export default async function clothingRoutes(app: FastifyInstance) {
     const input = createClothingSchema.parse(request.body);
     const userId = request.user!.id;
 
-    const existingReferences = await app.prisma.clothingItem.findMany({
-      select: { reference: true },
-    });
-    const reference = buildReference(input.name, new Set(existingReferences.map((r) => r.reference)));
+    let reference = input.reference;
+    if (reference) {
+      const duplicate = await app.prisma.clothingItem.findFirst({ where: { reference } });
+      if (duplicate) throw new ConflictError(`La référence « ${reference} » est déjà utilisée.`);
+    } else {
+      const existingReferences = await app.prisma.clothingItem.findMany({
+        select: { reference: true },
+      });
+      reference = buildReference(input.name, new Set(existingReferences.map((r) => r.reference)));
+    }
 
     const item = await app.prisma.$transaction(async (tx) => {
       const created = await tx.clothingItem.create({
@@ -214,6 +220,13 @@ export default async function clothingRoutes(app: FastifyInstance) {
 
     const existing = await app.prisma.clothingItem.findFirst({ where: { id } });
     if (!existing) throw new NotFoundError("Costume");
+
+    if (input.reference !== undefined && input.reference !== existing.reference) {
+      const duplicate = await app.prisma.clothingItem.findFirst({
+        where: { reference: input.reference, id: { not: id } },
+      });
+      if (duplicate) throw new ConflictError(`La référence « ${input.reference} » est déjà utilisée.`);
+    }
 
     const { quantity: newQuantity, ...rest } = input;
 

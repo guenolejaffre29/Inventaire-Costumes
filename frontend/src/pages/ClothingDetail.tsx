@@ -232,10 +232,16 @@ export default function ClothingDetail() {
           <div className="font-medium">{item.location?.name ?? "—"}</div>
         </div>
         {item.estimatedValue && (
-          <div>
-            <div className="text-gray-500 dark:text-gray-400">Valeur estimée</div>
-            <div className="font-medium">{Number(item.estimatedValue).toFixed(2)} €</div>
-          </div>
+          <>
+            <div>
+              <div className="text-gray-500 dark:text-gray-400">Valeur estimée (par pièce)</div>
+              <div className="font-medium">{Number(item.estimatedValue).toFixed(2)} €</div>
+            </div>
+            <div>
+              <div className="text-gray-500 dark:text-gray-400">Valeur totale ({item.quantity} pièce{item.quantity > 1 ? "s" : ""})</div>
+              <div className="font-medium">{(Number(item.estimatedValue) * item.quantity).toFixed(2)} €</div>
+            </div>
+          </>
         )}
         {item.description && (
           <div className="col-span-2 md:col-span-3">

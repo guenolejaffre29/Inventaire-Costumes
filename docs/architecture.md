@@ -47,10 +47,14 @@ Voir [backend/prisma/schema.prisma](../backend/prisma/schema.prisma) pour la dé
 - **login_attempts** — journal des tentatives de connexion (verrouillage après 5 échecs / 15 min)
 - **categories**, **locations** — arborescences auto-référencées (`parent_id`), réordonnables
 - **conditions** — liste plate réordonnable (les marques ont été retirées du périmètre)
-- **clothing_items** — l'article central : référence auto-générée (seule identification, pas de code-barres), quantité totale possédée, valeur estimée. La disponibilité (quantité actuellement en inventaire) et les emprunteurs en cours sont dérivés de `loans`, pas stockés sur l'article
+- **clothing_items** — l'article central : référence (générée à partir du nom si absente, sinon choisie librement — unique dans tout l'inventaire, modifiable ensuite), quantité totale possédée, valeur estimée **par pièce** (la valeur totale, dérivée, vaut `valeur_estimee × quantité`). La disponibilité (quantité actuellement en inventaire) et les emprunteurs en cours sont dérivés de `loans`, pas stockés sur l'article
 - **inventory_movements** — chaque variation de quantité, avec motif
 - **loans** — chaque emprunt d'une pièce (`clothing_item_id`, `person_id`, `lent_at`, `returned_at` nullable) ; plusieurs prêts peuvent être ouverts simultanément sur un même article (jusqu'à sa quantité totale), un par personne. Source de vérité de la disponibilité et recherchable par personne via l'onglet Emprunts
 - **activity_log** — journal des actions (créations/modifications/suppressions)
+
+## Valeur par catégorie
+
+`GET /api/categories/values` agrège `estimatedValue × quantity` par catégorie, calculé en mémoire (les ~500 lignes de l'inventaire tiennent largement en une requête, pas besoin de SQL agrégé pour cette échelle). Chaque catégorie porte une valeur **directe** (articles qui lui sont rattachés) et une valeur **cumulée** (directe + celle de toutes ses sous-catégories, calculée récursivement) : les catégories racines type « Garçons » ne portent généralement aucun article en direct — les pièces sont sur les sous-catégories — donc seule la valeur cumulée y est parlante. Un compartiment séparé couvre les articles sans catégorie.
 
 ## Servir le frontend depuis l'API
 

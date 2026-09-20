@@ -10,6 +10,7 @@ import { flattenTree } from "../lib/tree";
 
 const EMPTY_FORM: ClothingInput = {
   name: "",
+  reference: "",
   categoryId: "",
   size: "",
   color: "",
@@ -45,6 +46,7 @@ export default function ClothingForm() {
     const item = existing.item;
     setForm({
       name: item.name,
+      reference: item.reference,
       categoryId: item.categoryId ?? "",
       size: item.size ?? "",
       color: item.color ?? "",
@@ -61,6 +63,9 @@ export default function ClothingForm() {
     mutationFn: (input: ClothingInput) => {
       const payload: ClothingInput = {
         ...input,
+        // Vide = laisser le serveur générer (création) ou ne pas toucher à l'existante (édition) :
+        // jamais envoyer de chaîne vide, le champ est soit absent, soit une vraie référence.
+        reference: input.reference?.trim() || undefined,
         categoryId: input.categoryId || null,
         conditionId: input.conditionId || null,
         locationId: input.locationId || null,
@@ -110,6 +115,13 @@ export default function ClothingForm() {
             required
             value={form.name}
             onChange={(e) => setForm({ ...form, name: e.target.value })}
+          />
+
+          <TextField
+            label="Référence"
+            placeholder={isEditing ? undefined : "Laissée vide, générée automatiquement"}
+            value={form.reference ?? ""}
+            onChange={(e) => setForm({ ...form, reference: e.target.value })}
           />
 
           <div className="grid grid-cols-2 gap-4">
@@ -162,7 +174,7 @@ export default function ClothingForm() {
               onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })}
             />
             <TextField
-              label="Valeur estimée (€)"
+              label="Valeur estimée par pièce (€)"
               type="number"
               min={0}
               step="0.01"

@@ -35,6 +35,106 @@ export default async function categoriesRoutes(app: FastifyInstance) {
     reply.send({ categories });
   });
 
+  /**
+   * Valeur estimée de l'inventaire, agrégée par catégorie. « Valeur estimée » d'une pièce
+   * s'entend par exemplaire (voir modules/clothing) : la valeur d'un article est donc
+   * `valeur_estimee × quantité`, et change avec le stock.
+   *
+   * Chaque catégorie porte sa valeur « directe » (articles qui lui sont rattachés) et sa
+   * valeur « cumulée » (directe + celle de toutes ses sous-catégories) : les catégories comme
+   * « Garçons » ne portent elles-mêmes aucun article (les pièces sont sur les sous-catégories),
+   * la valeur cumulée est donc ce qu'il faut regarder pour ces nœuds racines.
+   */
+  app.get("/values", async (_request, reply) => {
+    const [categories, items] = await Promise.all([
+      app.prisma.category.findMany({
+        select: { id: true, parentId: true },
+        orderBy: [{ position: "asc" }, { name: "asc" }],
+      }),
+      app.prisma.clothingItem.findMany({
+        select: { categoryId: true, quantity: true, estimatedValue: true },
+      }),
+    ]);
+
+    interface Bucket {
+      value: number;
+      itemCount: number;
+      quantity: number;
+      unpricedCount: number;
+    }
+    const emptyBucket = (): Bucket => ({ value: 0, itemCount: 0, quantity: 0, unpricedCount: 0 });
+
+    const direct = new Map<string | null, Bucket>();
+    for (const item of items) {
+      const bucket = direct.get(item.categoryId) ?? emptyBucket();
+      bucket.itemCount += 1;
+      bucket.quantity += item.quantity;
+      if (item.estimatedValue === null) {
+        bucket.unpricedCount += 1;
+      } else {
+        bucket.value += Number(item.estimatedValue) * item.quantity;
+      }
+      direct.set(item.categoryId, bucket);
+    }
+
+    const childrenByParent = new Map<string | null, string[]>();
+    for (const category of categories) {
+      const siblings = childrenByParent.get(category.parentId) ?? [];
+      siblings.push(category.id);
+      childrenByParent.set(category.parentId, siblings);
+    }
+
+    const total = new Map<string, Bucket>();
+    function computeTotal(categoryId: string): Bucket {
+      const cached = total.get(categoryId);
+      if (cached) return cached;
+      const own = direct.get(categoryId) ?? emptyBucket();
+      const result = { ...own };
+      for (const childId of childrenByParent.get(categoryId) ?? []) {
+        const childTotal = computeTotal(childId);
+        result.value += childTotal.value;
+        result.itemCount += childTotal.itemCount;
+        result.quantity += childTotal.quantity;
+        result.unpricedCount += childTotal.unpricedCount;
+      }
+      total.set(categoryId, result);
+      return result;
+    }
+
+    const values = categories.map((category) => {
+      const directBucket = direct.get(category.id) ?? emptyBucket();
+      const totalBucket = computeTotal(category.id);
+      return {
+        categoryId: category.id,
+        directValue: directBucket.value,
+        directItemCount: directBucket.itemCount,
+        directQuantity: directBucket.quantity,
+        directUnpricedCount: directBucket.unpricedCount,
+        totalValue: totalBucket.value,
+        totalItemCount: totalBucket.itemCount,
+        totalQuantity: totalBucket.quantity,
+        totalUnpricedCount: totalBucket.unpricedCount,
+      };
+    });
+
+    const uncategorized = direct.get(null) ?? emptyBucket();
+    const grandTotal = items.reduce(
+      (sum, item) => sum + (item.estimatedValue === null ? 0 : Number(item.estimatedValue) * item.quantity),
+      0,
+    );
+
+    reply.send({
+      values,
+      uncategorized: {
+        value: uncategorized.value,
+        itemCount: uncategorized.itemCount,
+        quantity: uncategorized.quantity,
+        unpricedCount: uncategorized.unpricedCount,
+      },
+      grandTotal,
+    });
+  });
+
   app.post("/", async (request, reply) => {
     const input = createCategorySchema.parse(request.body);
     if (input.parentId) {

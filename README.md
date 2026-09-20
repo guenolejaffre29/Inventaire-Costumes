@@ -143,7 +143,7 @@ L'application est accessible sur `http://localhost:5173` (le serveur de dévelop
 ## 8. Lancement des tests
 
 ```bash
-cd backend && npm test    # tests d'intégration API (77 tests)
+cd backend && npm test    # tests d'intégration API (86 tests)
 cd frontend && npm test   # tests de composants/logique (41 tests)
 ```
 
@@ -287,7 +287,15 @@ Si la personne utilisait l'application **hors ligne** au moment de la suppressio
 
 ## Identification des articles
 
-Chaque vêtement est identifié uniquement par sa **référence interne**, générée automatiquement à partir des initiales du nom (ex. « Gilet ville noir » → `GVN-001`). Pas de photo, pas de code-barres ni de QR code dans cette version.
+Chaque vêtement est identifié par sa **référence interne**, générée automatiquement à partir des initiales du nom (ex. « Gilet ville noir » → `GVN-001`) si elle n'est pas renseignée. Elle peut aussi être choisie librement à la création, et changée à tout moment depuis la fiche de l'article — elle doit alors rester unique dans tout l'inventaire. Pas de photo, pas de code-barres ni de QR code dans cette version.
+
+## Valeur de l'inventaire
+
+La **valeur estimée** saisie sur un article s'entend **par pièce** : la fiche d'un costume affiche à la fois ce prix unitaire et la valeur totale (prix unitaire × quantité), qui évolue donc avec le stock. L'onglet **Valeur** ventile cette valeur totale par catégorie, avec cumul sur les sous-catégories (une catégorie racine comme « Garçons » ne porte généralement aucun article en direct, sa valeur vient entièrement de ses sous-catégories).
+
+## Prêter depuis la fiche d'une personne
+
+Dans l'onglet **Emprunts**, la fiche d'une personne propose « Prêter une pièce » : une recherche (nom, référence, couleur, catégorie) reste sur cette page et permet de prêter directement une pièce disponible, sans passer par la fiche de l'article.
 
 ## Feuille de route
 
