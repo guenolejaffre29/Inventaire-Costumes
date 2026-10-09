@@ -191,6 +191,12 @@ docker compose exec backend npm run db:restore -- /tmp/backup.json --force
 
 **Sauvegardes de production** : `docker compose exec backend npm run db:backup` écrit un JSON dans le conteneur (`docker compose cp` pour le récupérer), ou directement au niveau PostgreSQL avec `docker compose exec db pg_dump -U inventory inventory > backup.sql`. À automatiser via une tâche planifiée (cron/systemd timer) et à copier **hors du serveur** — une sauvegarde sur la machine qu'elle protège ne protège de rien.
 
+### Déploiement automatique sur le VPS OVH
+
+L'instance de production tourne sur un VPS OVH (`ubuntu@51.222.86.207`, https://inventaire-kevrenn.fr) avec la configuration Docker Compose ci-dessus. À chaque push sur `main`, le workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) se connecte au VPS et lance `~/deploy-inventaire.sh` (récupère `origin/main` puis `docker compose up -d --build`). La clé du secret `VPS_SSH_KEY` est restreinte côté serveur à ce seul script. Le workflow peut aussi être relancé à la main depuis l'onglet *Actions*.
+
+Une sauvegarde `pg_dump` est faite chaque nuit à 3h30 dans `~/backups/` sur le VPS (14 jours conservés) — à copier régulièrement hors du serveur.
+
 Alternative sans Docker : un hébergeur PostgreSQL managé (Neon, Supabase) + un hébergeur Node.js (Render, Railway) pour le backend + n'importe quel hébergement de fichiers statiques pour le build du frontend, en configurant les mêmes variables d'environnement.
 
 ## Déploiement sur Railway

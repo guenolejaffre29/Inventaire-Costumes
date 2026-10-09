@@ -1,0 +1,34 @@
+# Déploie automatiquement sur le VPS OVH à chaque push sur main.
+# La clé VPS_SSH_KEY est restreinte côté serveur (authorized_keys) à ~/deploy-inventaire.sh :
+# elle ne peut rien lancer d'autre, quelle que soit la commande envoyée.
+name: Déploiement VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Mise à jour du serveur
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Empreinte publique du VPS (pas un secret) : empêche une usurpation du serveur.
+          echo "51.222.86.207 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBP69X5wC8P+ekauEAp+na3YsOowtGQLO4DVT7ZAAC6R" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes ubuntu@51.222.86.207 deploy
+
+      - name: Vérification du site
+        run: |
+          sleep 15
+          curl -fsS --retry 6 --retry-delay 10 --retry-all-errors https://inventaire-kevrenn.fr/api/health

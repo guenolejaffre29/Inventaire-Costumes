@@ -1,4 +1,6 @@
 FROM node:20-bookworm-slim AS build
+# Prisma a besoin d'OpenSSL, absent de l'image slim.
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm install
@@ -8,6 +10,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 FROM node:20-bookworm-slim
+RUN apt-get update -y && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
