@@ -1,7 +1,15 @@
 import type { FastifyInstance } from "fastify";
 import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { CSRF_HEADER, createAdminDirectly, createPerson, createTestApp, loginAs, uniqueSuffix } from "./helpers.js";
+import {
+  CSRF_HEADER,
+  createAdminDirectly,
+  createPerson,
+  createTestApp,
+  createUserDirectly,
+  loginAs,
+  uniqueSuffix,
+} from "./helpers.js";
 
 describe("Référentiel des personnes", () => {
   let app: FastifyInstance;
@@ -193,6 +201,67 @@ describe("Référentiel des personnes", () => {
       .set("Cookie", cookie)
       .set(CSRF_HEADER)
       .send({ personId: "00000000-0000-0000-0000-000000000000" });
+
+    expect(res.status).toBe(404);
+  });
+
+  it("coche et décoche le chèque de caution, non fourni par défaut", async () => {
+    const personId = await createPerson(app, cookie, `Caution ${sfx}`);
+    const caution = (depositCheck: unknown) =>
+      request(app.server)
+        .patch(`/api/people/${personId}/caution`)
+        .set("Cookie", cookie)
+        .set(CSRF_HEADER)
+        .send({ depositCheck });
+
+    const list = await request(app.server).get("/api/people").set("Cookie", cookie).set(CSRF_HEADER);
+    expect(list.body.people.find((p: { id: string }) => p.id === personId).depositCheck).toBe(false);
+
+    const checked = await caution(true);
+    expect(checked.status).toBe(200);
+    expect(checked.body.person).toMatchObject({ id: personId, depositCheck: true });
+
+    expect((await caution(false)).body.person.depositCheck).toBe(false);
+    expect((await caution("oui")).status).toBe(400);
+  });
+
+  it("garde le chèque de caution quand on renomme la personne", async () => {
+    const personId = await createPerson(app, cookie, `Caution Renommée ${sfx}`);
+    await request(app.server)
+      .patch(`/api/people/${personId}/caution`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ depositCheck: true });
+
+    const res = await request(app.server)
+      .patch(`/api/people/${personId}`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ name: `Caution Nouveau Nom ${sfx}`, group: "autres" });
+
+    expect(res.body.person.depositCheck).toBe(true);
+  });
+
+  it("refuse au lecteur de modifier le chèque de caution", async () => {
+    const personId = await createPerson(app, cookie, `Caution Lecteur ${sfx}`);
+    const viewer = await createUserDirectly(app, "viewer");
+    const viewerCookie = await loginAs(app, viewer.email, viewer.password);
+
+    const res = await request(app.server)
+      .patch(`/api/people/${personId}/caution`)
+      .set("Cookie", viewerCookie)
+      .set(CSRF_HEADER)
+      .send({ depositCheck: true });
+
+    expect(res.status).toBe(403);
+  });
+
+  it("renvoie 404 pour le chèque de caution d'une personne inexistante", async () => {
+    const res = await request(app.server)
+      .patch("/api/people/00000000-0000-0000-0000-000000000000/caution")
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ depositCheck: true });
 
     expect(res.status).toBe(404);
   });

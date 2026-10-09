@@ -208,6 +208,8 @@ model Person {
   group     PersonGroup     @map("person_group")
   // Obligatoire pour les danseurs et sonneurs, absent pour « autres » (validé côté API).
   ageGroup  PersonAgeGroup? @map("age_group")
+  // Chèque de caution fourni ou non (case à cocher de l'onglet « Personnes »).
+  depositCheck Boolean      @default(false) @map("deposit_check")
   createdAt DateTime        @default(now()) @map("created_at")
   updatedAt DateTime        @updatedAt @map("updated_at")
 

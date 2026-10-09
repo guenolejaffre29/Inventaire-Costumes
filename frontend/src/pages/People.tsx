@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { createPerson, deletePerson, listPeople, updatePerson, type PersonInput } from "../api/people";
+import { createPerson, deletePerson, listPeople, setDepositCheck, updatePerson, type PersonInput } from "../api/people";
 import { canWriteInventory, type Person, type PersonAgeGroup, type PersonGroup } from "../api/types";
 import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
@@ -95,18 +95,21 @@ function PersonRow({
   person,
   onEdit,
   onDelete,
+  onToggleDeposit,
   isDeleting,
   canEdit,
 }: {
   person: Person;
   onEdit: () => void;
   onDelete: () => void;
+  onToggleDeposit: (depositCheck: boolean) => void;
   isDeleting: boolean;
   canEdit: boolean;
 }) {
   return (
-    <li className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
-      <Link to={`/emprunts?personne=${person.id}`} className="min-w-0 hover:text-brand-600">
+    // flex-wrap : sur téléphone, la case et les boutons passent sous le nom au lieu de l'écraser.
+    <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 text-sm">
+      <Link to={`/emprunts?personne=${person.id}`} className="min-w-[10rem] flex-1 hover:text-brand-600">
         <span className="font-medium block truncate">{person.name}</span>
         <span className="text-xs text-gray-500 dark:text-gray-400">
           {person.activeLoanCount > 0 ? (
@@ -120,16 +123,34 @@ function PersonRow({
           )}
         </span>
       </Link>
-      {canEdit && (
-        <span className="flex items-center gap-2 shrink-0">
-          <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
-            Renommer
-          </Button>
-          <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
-            Supprimer
-          </Button>
-        </span>
-      )}
+      <span className="flex items-center gap-2 shrink-0">
+        {/* Visible par tous ; seuls ceux qui peuvent modifier l'inventaire la cochent. */}
+        <label
+          className={`flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400 ${canEdit ? "cursor-pointer" : ""}`}
+        >
+          <input
+            type="checkbox"
+            className="h-4 w-4 accent-brand-600"
+            checked={person.depositCheck}
+            disabled={!canEdit}
+            onChange={(e) => onToggleDeposit(e.target.checked)}
+            aria-label={`Chèque de caution fourni par ${person.name}`}
+          />
+          <span aria-hidden>
+            <span className="hidden sm:inline">Chèque de </span>caution
+          </span>
+        </label>
+        {canEdit && (
+          <>
+            <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
+              Renommer
+            </Button>
+            <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
+              Supprimer
+            </Button>
+          </>
+        )}
+      </span>
     </li>
   );
 }
@@ -178,6 +199,24 @@ export default function People() {
       notifySuccess("Personne supprimée.");
     },
     onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer cette personne.")),
+  });
+
+  // Mise à jour immédiate de la case, annulée si le serveur refuse.
+  const depositMutation = useMutation({
+    mutationFn: ({ id, depositCheck }: { id: string; depositCheck: boolean }) => setDepositCheck(id, depositCheck),
+    onMutate: async ({ id, depositCheck }) => {
+      await queryClient.cancelQueries({ queryKey: ["people"] });
+      const previous = queryClient.getQueryData<{ people: Person[] }>(["people"]);
+      queryClient.setQueryData<{ people: Person[] }>(["people"], (old) =>
+        old && { people: old.people.map((person) => (person.id === id ? { ...person, depositCheck } : person)) },
+      );
+      return { previous };
+    },
+    onError: (err, _vars, context) => {
+      if (context?.previous) queryClient.setQueryData(["people"], context.previous);
+      notifyError(toUserMessage(err, "Impossible d'enregistrer le chèque de caution."));
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ["people"] }),
   });
 
   // Supprimer une fiche emporte son historique de prêts : on le dit avant, pas après.
@@ -293,6 +332,7 @@ export default function People() {
                           })
                         }
                         onDelete={() => askDelete(person)}
+                        onToggleDeposit={(depositCheck) => depositMutation.mutate({ id: person.id, depositCheck })}
                       />
                     ))}
                   </ul>

@@ -5,11 +5,11 @@ import type { Person } from "../../api/types";
 import { PersonPicker } from "../PersonPicker";
 
 const people: Person[] = [
-  { id: "1", name: "Erwan Enfant", group: "danseurs", ageGroup: "enfants", activeLoanCount: 0, pastLoanCount: 0 },
-  { id: "2", name: "Maiwenn Ado", group: "danseurs", ageGroup: "ados", activeLoanCount: 0, pastLoanCount: 0 },
-  { id: "3", name: "Nolwenn Adulte", group: "danseurs", ageGroup: "adultes", activeLoanCount: 0, pastLoanCount: 0 },
-  { id: "4", name: "Yann Sonneur", group: "sonneurs", ageGroup: "adultes", activeLoanCount: 0, pastLoanCount: 0 },
-  { id: "5", name: "Marion Autre", group: "autres", ageGroup: null, activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "1", name: "Erwan Enfant", group: "danseurs", ageGroup: "enfants", depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "2", name: "Maiwenn Ado", group: "danseurs", ageGroup: "ados", depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "3", name: "Nolwenn Adulte", group: "danseurs", ageGroup: "adultes", depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "4", name: "Yann Sonneur", group: "sonneurs", ageGroup: "adultes", depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "5", name: "Marion Autre", group: "autres", ageGroup: null, depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
 ];
 
 function renderPicker() {

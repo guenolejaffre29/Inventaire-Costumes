@@ -59,6 +59,8 @@ export interface Person {
   name: string;
   group: PersonGroup;
   ageGroup: PersonAgeGroup | null;
+  /** Chèque de caution fourni. */
+  depositCheck: boolean;
   activeLoanCount: number;
   pastLoanCount: number;
 }

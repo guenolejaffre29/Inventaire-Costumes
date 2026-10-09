@@ -1,13 +1,14 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
 import type { Person, UserRole } from "../../api/types";
 import { ToastProvider } from "../../context/ToastContext";
+import { setDepositCheck } from "../../api/people";
 import People from "../People";
 
 const PEOPLE: Person[] = [
-  { id: "p1", name: "Erwan", group: "danseurs", ageGroup: "adultes", activeLoanCount: 0, pastLoanCount: 0 },
+  { id: "p1", name: "Erwan", group: "danseurs", ageGroup: "adultes", depositCheck: false, activeLoanCount: 0, pastLoanCount: 0 },
 ];
 
 vi.mock("../../api/people", () => ({
@@ -15,6 +16,12 @@ vi.mock("../../api/people", () => ({
   createPerson: vi.fn(),
   updatePerson: vi.fn(),
   deletePerson: vi.fn(),
+  // Comme le serveur : la liste rechargée après l'enregistrement reflète la case cochée.
+  setDepositCheck: vi.fn(async (id: string, depositCheck: boolean) => {
+    const person = PEOPLE.find((p) => p.id === id)!;
+    person.depositCheck = depositCheck;
+    return { person };
+  }),
 }));
 
 let currentRole: UserRole = "member";
@@ -51,5 +58,21 @@ describe("People — droits selon le rôle", () => {
     expect(screen.queryByText("Ajouter une personne")).not.toBeInTheDocument();
     expect(screen.queryByText("Renommer")).not.toBeInTheDocument();
     expect(screen.queryByText("Supprimer")).not.toBeInTheDocument();
+  });
+
+  it("member coche le chèque de caution d'une personne", async () => {
+    await renderPeople("member");
+    const box = screen.getByRole("checkbox", { name: "Chèque de caution fourni par Erwan" });
+    expect(box).not.toBeChecked();
+
+    fireEvent.click(box);
+
+    await waitFor(() => expect(setDepositCheck).toHaveBeenCalledWith("p1", true));
+    expect(box).toBeChecked();
+  });
+
+  it("viewer voit le chèque de caution sans pouvoir le modifier", async () => {
+    await renderPeople("viewer");
+    expect(screen.getByRole("checkbox", { name: "Chèque de caution fourni par Erwan" })).toBeDisabled();
   });
 });

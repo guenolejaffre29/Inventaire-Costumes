@@ -1,12 +1,13 @@
 import type { FastifyInstance } from "fastify";
 import { ConflictError, NotFoundError } from "../../lib/errors.js";
-import { createPersonSchema, updatePersonSchema } from "./schemas.js";
+import { createPersonSchema, depositCheckSchema, updatePersonSchema } from "./schemas.js";
 
 const PERSON_SELECT = {
   id: true,
   name: true,
   group: true,
   ageGroup: true,
+  depositCheck: true,
   loans: { select: { returnedAt: true } },
 };
 
@@ -72,6 +73,24 @@ export default async function peopleRoutes(app: FastifyInstance) {
     const person = await app.prisma.person.update({
       where: { id },
       data: { name: input.name, group: input.group, ageGroup: input.ageGroup ?? null },
+      select: PERSON_SELECT,
+    });
+
+    reply.send({ person: withLoanCounts(person) });
+  });
+
+  // Route dédiée : la case se coche depuis la liste, sans repasser par le formulaire complet
+  // (nom, groupe, tranche d'âge) qu'exige PATCH /:id.
+  app.patch("/:id/caution", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
+    const { id } = request.params as { id: string };
+    const { depositCheck } = depositCheckSchema.parse(request.body);
+
+    const existing = await app.prisma.person.findFirst({ where: { id }, select: { id: true } });
+    if (!existing) throw new NotFoundError("Personne");
+
+    const person = await app.prisma.person.update({
+      where: { id },
+      data: { depositCheck },
       select: PERSON_SELECT,
     });
 

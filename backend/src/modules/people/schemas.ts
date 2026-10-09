@@ -21,3 +21,5 @@ function checkAgeGroup(value: { group: string; ageGroup?: string | null }, ctx: 
 
 export const createPersonSchema = personShape.superRefine(checkAgeGroup);
 export const updatePersonSchema = personShape.superRefine(checkAgeGroup);
+
+export const depositCheckSchema = z.object({ depositCheck: z.boolean() });
