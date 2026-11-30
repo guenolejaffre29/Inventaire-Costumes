@@ -178,4 +178,15 @@ describe("Recherche d'emprunts par personne", () => {
       .set("Cookie", cookie);
     expect(history.body.loans[0].returnedAt).not.toBeNull();
   });
+
+  it("inscrit les prêts et les retours dans l'historique", async () => {
+    const item = await createItem(`Gilet historique ${sfx}`);
+    const loanId = await lend(item, `Morgane ${sfx}`);
+    await returnLoan(item, loanId);
+
+    const res = await request(app.server).get("/api/activity-log").set("Cookie", cookie);
+    const summaries = res.body.entries.map((e: { summary: string }) => e.summary);
+    expect(summaries.some((s: string) => s.includes(`a prêté « Gilet historique ${sfx} » à Morgane ${sfx}`))).toBe(true);
+    expect(summaries.some((s: string) => s.includes(`retour de « Gilet historique ${sfx} » par Morgane ${sfx}`))).toBe(true);
+  });
 });

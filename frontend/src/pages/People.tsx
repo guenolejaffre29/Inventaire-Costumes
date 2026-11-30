@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPerson, deletePerson, listPeople, setDepositCheck, updatePerson, type PersonInput } from "../api/people";
 import { canWriteInventory, type Person, type PersonAgeGroup, type PersonGroup } from "../api/types";
-import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
+import { Badge, Button, Card, ConfirmBar, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
@@ -109,7 +109,7 @@ function PersonRow({
   return (
     // flex-wrap : sur téléphone, la case et les boutons passent sous le nom au lieu de l'écraser.
     <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 text-sm">
-      <Link to={`/emprunts?personne=${person.id}`} className="min-w-[10rem] flex-1 hover:text-brand-600">
+      <Link to={`/prets?mode=personnes&personne=${person.id}`} className="min-w-[10rem] flex-1 hover:text-brand-600">
         <span className="font-medium block truncate">{person.name}</span>
         <span className="text-xs text-gray-500 dark:text-gray-400">
           {person.activeLoanCount > 0 ? (
@@ -219,10 +219,10 @@ export default function People() {
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["people"] }),
   });
 
-  // Supprimer une fiche emporte son historique de prêts : on le dit avant, pas après.
+  // Toujours une confirmation, comme partout ailleurs ; si la fiche emporte un historique de
+  // prêts, on le dit avant, pas après.
   function askDelete(person: Person) {
-    if (person.pastLoanCount > 0) setConfirmDelete(person);
-    else deleteMutation.mutate(person.id);
+    setConfirmDelete(person);
   }
 
   const people = data?.people ?? [];
@@ -231,7 +231,12 @@ export default function People() {
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">Personnes</h1>
       <p className="text-sm text-gray-600 dark:text-gray-400">
-        Les prêts se font depuis cette liste : une seule fiche par personne évite les doublons dus à l'orthographe.
+        Le répertoire des personnes à qui l'on prête : une seule fiche par personne évite les doublons dus à
+        l'orthographe. Cliquez sur un nom pour voir ses prêts ; les prêts eux-mêmes se font dans l'onglet{" "}
+        <Link to="/prets" className="text-brand-600 hover:underline">
+          Prêts
+        </Link>
+        .
       </p>
 
       {canEdit &&
@@ -257,25 +262,22 @@ export default function People() {
         ))}
 
       {confirmDelete && (
-        <Card className="p-4 border-red-300 dark:border-red-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">
-            Supprimer « {confirmDelete.name} » effacera aussi ses {confirmDelete.pastLoanCount} emprunt
-            {confirmDelete.pastLoanCount > 1 ? "s" : ""} déjà rendu{confirmDelete.pastLoanCount > 1 ? "s" : ""}.
-            Les costumes concernés ne sont pas touchés.
-          </p>
-          <div className="flex gap-2 shrink-0">
-            <Button variant="secondary" onClick={() => setConfirmDelete(null)}>
-              Annuler
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => deleteMutation.mutate(confirmDelete.id)}
-              disabled={deleteMutation.isPending}
-            >
-              Supprimer quand même
-            </Button>
-          </div>
-        </Card>
+        <ConfirmBar
+          message={
+            confirmDelete.pastLoanCount > 0 ? (
+              <>
+                Supprimer « {confirmDelete.name} » effacera aussi ses {confirmDelete.pastLoanCount} prêt
+                {confirmDelete.pastLoanCount > 1 ? "s" : ""} déjà rendu{confirmDelete.pastLoanCount > 1 ? "s" : ""}.
+                Les costumes concernés ne sont pas touchés.
+              </>
+            ) : (
+              <>Supprimer la fiche de « {confirmDelete.name} » ?</>
+            )
+          }
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
+          isPending={deleteMutation.isPending}
+        />
       )}
 
       {isLoading && (

@@ -8,7 +8,8 @@ import { getRecentItems } from "../lib/recentItems";
 
 const NAV_SHORTCUTS = [
   { to: "/clothes", label: "Costumes", icon: "👕" },
-  { to: "/emprunts", label: "Emprunts", icon: "🧾" },
+  { to: "/prets", label: "Prêts", icon: "🔁" },
+  { to: "/personnes", label: "Personnes", icon: "👥" },
   { to: "/par-categorie", label: "Par catégorie", icon: "🗃️" },
   { to: "/history", label: "Historique", icon: "📜" },
 ];

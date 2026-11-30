@@ -9,6 +9,12 @@ function formatDateTime(iso: string): string {
 
 const ACTION_ICON: Record<string, string> = { create: "➕", update: "✏️", delete: "🗑️" };
 
+/** Les prêts ont leur propre icône : sortie (📤) et retour (📥) se repèrent d'un coup d'œil. */
+function iconFor(entry: { entityType: string; action: string }): string {
+  if (entry.entityType === "loan") return entry.action === "create" ? "📤" : "📥";
+  return ACTION_ICON[entry.action] ?? "•";
+}
+
 export default function History() {
   const [page, setPage] = useState(1);
   const { data, isLoading } = useQuery({
@@ -35,7 +41,7 @@ export default function History() {
           <ul className="divide-y divide-gray-100 dark:divide-gray-800">
             {data.entries.map((entry) => (
               <li key={entry.id} className="flex items-center gap-3 px-3 py-2.5 text-sm">
-                <span aria-hidden>{ACTION_ICON[entry.action] ?? "•"}</span>
+                <span aria-hidden>{iconFor(entry)}</span>
                 <span className="flex-1">{entry.summary}</span>
                 <span className="text-xs text-gray-400 shrink-0">{formatDateTime(entry.createdAt)}</span>
               </li>

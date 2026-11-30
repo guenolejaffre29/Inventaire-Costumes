@@ -99,19 +99,28 @@ export default async function clothingRoutes(app: FastifyInstance) {
   app.get("/", async (request, reply) => {
     const query = listClothingQuerySchema.parse(request.query);
 
+    // « disponible » = au moins une pièce en rayon (ex. 7 chapeaux sur 10, 3 étant prêtés) ;
+    // « prêté » = au moins une pièce sortie. Un article partiellement prêté est donc dans les
+    // deux listes, comme l'indique son « 7/10 ». Prisma ne sait pas comparer la quantité au
+    // nombre de prêts en cours : on récupère d'abord les articles sans aucune pièce en rayon.
+    const unavailableIds =
+      query.status === "available"
+        ? (
+            await app.prisma.$queryRaw<{ id: string }[]>`
+              SELECT ci.id FROM clothing_items ci
+              LEFT JOIN loans l ON l.clothing_item_id = ci.id AND l.returned_at IS NULL
+              GROUP BY ci.id, ci.quantity
+              HAVING COUNT(l.id) >= ci.quantity`
+          ).map((row) => row.id)
+        : undefined;
+
     const where: Prisma.ClothingItemWhereInput = {
       categoryId: query.categoryId,
       locationId: query.locationId,
       conditionId: query.conditionId,
       quantity: query.lowStock ? { lte: 2 } : undefined,
-      // "disponible" = aucune pièce actuellement empruntée, "emprunte" = au moins une.
-      // Une disponibilité partielle (ex. 3 sur 10 empruntées) compte comme "emprunte" ici.
-      loans:
-        query.status === "lent"
-          ? { some: { returnedAt: null } }
-          : query.status === "available"
-            ? { none: { returnedAt: null } }
-            : undefined,
+      id: unavailableIds ? { notIn: unavailableIds } : undefined,
+      loans: query.status === "lent" ? { some: { returnedAt: null } } : undefined,
     };
 
     if (query.search) {
@@ -308,7 +317,14 @@ export default async function clothingRoutes(app: FastifyInstance) {
       throw new ValidationError("Plus aucune pièce disponible pour cet article.");
     }
 
-    await createLoan(app.prisma, { clothingItemId: id, userId, personId, lentAt: new Date() });
+    const loan = await createLoan(app.prisma, { clothingItemId: id, userId, personId, lentAt: new Date() });
+    await logActivity(app.prisma, {
+      userId,
+      entityType: "loan",
+      entityId: loan.id,
+      action: "create",
+      summary: `${request.user!.displayName} a prêté « ${existing.name} » à ${person.name}`,
+    });
 
     const item = await app.prisma.clothingItem.findFirstOrThrow({ where: { id }, include: CLOTHING_INCLUDE });
     reply.status(201).send({ item: withAvailability(item) });
@@ -321,11 +337,21 @@ export default async function clothingRoutes(app: FastifyInstance) {
     const existing = await app.prisma.clothingItem.findFirst({ where: { id } });
     if (!existing) throw new NotFoundError("Costume");
 
-    const loan = await app.prisma.loan.findFirst({ where: { id: loanId, clothingItemId: id } });
+    const loan = await app.prisma.loan.findFirst({
+      where: { id: loanId, clothingItemId: id },
+      include: { person: { select: { name: true } } },
+    });
     if (!loan) throw new NotFoundError("Emprunt");
     if (loan.returnedAt) throw new ValidationError("Cet emprunt a déjà été rendu.");
 
     await returnLoan(app.prisma, loanId, new Date());
+    await logActivity(app.prisma, {
+      userId,
+      entityType: "loan",
+      entityId: loanId,
+      action: "update",
+      summary: `${request.user!.displayName} a enregistré le retour de « ${existing.name} » par ${loan.person.name}`,
+    });
 
     const item = await app.prisma.clothingItem.findFirstOrThrow({ where: { id }, include: CLOTHING_INCLUDE });
     reply.send({ item: withAvailability(item) });

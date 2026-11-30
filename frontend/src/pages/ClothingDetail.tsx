@@ -12,7 +12,7 @@ import {
 import { listPeople } from "../api/people";
 import { canWriteInventory, type ClothingItem } from "../api/types";
 import { PersonPicker } from "../components/PersonPicker";
-import { Badge, Button, Card, Spinner } from "../components/ui";
+import { Badge, Button, Card, ConfirmBar, Spinner } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
@@ -90,7 +90,7 @@ export default function ClothingDetail() {
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
-    // Les prêts apparaissent aussi dans Prêts, Emprunts et Personnes.
+    // Les prêts apparaissent aussi dans Prêts et Personnes.
     queryClient.invalidateQueries({ queryKey: ["loans"] });
     queryClient.invalidateQueries({ queryKey: ["people"] });
   };
@@ -205,17 +205,12 @@ export default function ClothingDetail() {
       </div>
 
       {confirmDelete && (
-        <Card className="p-4 border-red-300 dark:border-red-800 flex items-center justify-between gap-3">
-          <p className="text-sm">Confirmer la suppression définitive de « {item.name} » ?</p>
-          <div className="flex gap-2 shrink-0">
-            <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
-              Annuler
-            </Button>
-            <Button variant="danger" onClick={() => deleteMutation.mutate()} disabled={deleteMutation.isPending}>
-              Confirmer
-            </Button>
-          </div>
-        </Card>
+        <ConfirmBar
+          message={<>Supprimer définitivement « {item.name} » et son historique de prêts et de mouvements ?</>}
+          onConfirm={() => deleteMutation.mutate()}
+          onCancel={() => setConfirmDelete(false)}
+          isPending={deleteMutation.isPending}
+        />
       )}
 
       <Card className="p-4 md:p-6 grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
@@ -320,7 +315,7 @@ export default function ClothingDetail() {
                   <Link to="/personnes" className="text-brand-600 hover:underline">
                     Ajoutez-en une d'abord
                   </Link>{" "}
-                  : les prêts se font depuis cette liste pour éviter les doublons.
+                  : on ne prête qu'à une personne enregistrée, pour éviter les doublons.
                 </p>
               ) : (
                 <>

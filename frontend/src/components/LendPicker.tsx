@@ -10,18 +10,14 @@ import { flattenTree } from "../lib/tree";
 import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "./ui";
 
 const PAGE_SIZE = 12;
-// Plafond de l'API (voir listClothingQuerySchema) : au-delà, la recherche/catégorie doit être
-// affinée pour tout voir. Suffisant en pratique — la recherche existe justement pour ça.
-const FETCH_SIZE = 100;
 
 /**
- * Recherche de costumes à prêter, intégrée directement à la page d'une personne : on reste sur
- * cette page plutôt que de devoir aller chercher chaque pièce dans l'onglet Costumes.
+ * Recherche de costumes à prêter, intégrée à l'onglet Prêts : on reste sur cette page plutôt
+ * que d'aller chercher chaque pièce dans l'onglet Costumes.
  *
- * Ne montre que les pièces avec au moins un exemplaire non emprunté. Le filtre serveur
- * `status=available` ne convient pas ici : il exclut tout article dont NE SERAIT-CE QU'UNE
- * pièce est déjà prêtée (ex. 3 chapeaux sur 10 empruntés), alors qu'il en reste 7 à prêter.
- * Le filtre se fait donc côté client sur `availableQuantity`, après une recherche large.
+ * Le filtre serveur `status=available` ne garde que les articles ayant au moins une pièce en
+ * rayon (un article dont 3 chapeaux sur 10 sont prêtés y figure), et la pagination se fait
+ * côté serveur : tout l'inventaire est accessible, pas seulement les 100 premiers articles.
  */
 export function LendPicker({ personId, personName }: { personId: string; personName: string }) {
   const queryClient = useQueryClient();
@@ -35,21 +31,22 @@ export function LendPicker({ personId, personName }: { personId: string; personN
   const [page, setPage] = useState(1);
 
   const { data, isLoading } = useQuery({
-    queryKey: ["clothes", "lend-picker", search, categoryId],
+    queryKey: ["clothes", "lend-picker", search, categoryId, page],
     queryFn: () =>
       listClothes({
         search: search || undefined,
         categoryId: categoryId || undefined,
+        status: "available",
         sortBy: "name",
         sortOrder: "asc",
-        page: 1,
-        pageSize: FETCH_SIZE,
+        page,
+        pageSize: PAGE_SIZE,
       }),
+    placeholderData: (previous) => previous,
   });
 
-  const availableItems = (data?.items ?? []).filter((item) => item.availableQuantity > 0);
-  const totalPages = Math.max(1, Math.ceil(availableItems.length / PAGE_SIZE));
-  const pageItems = availableItems.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const pageItems = data?.items ?? [];
+  const totalPages = data ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : 1;
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
@@ -113,11 +110,11 @@ export function LendPicker({ personId, personName }: { personId: string; personN
         </div>
       )}
 
-      {data && availableItems.length === 0 && (
+      {data && data.total === 0 && (
         <EmptyState icon="👕" title="Aucune pièce disponible" description="Essayez d'élargir la recherche." />
       )}
 
-      {data && availableItems.length > 0 && (
+      {data && data.total > 0 && (
         <>
           <ul className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
             {pageItems.map((item) => (

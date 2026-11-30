@@ -107,7 +107,13 @@ export default function Settings() {
 
       {tab === "Compte" && <AccountTab />}
       {tab === "États" && canManageTaxonomy(user?.role) && (
-        <FlatListManager<Condition> title="États" queryKey="conditions" api={conditionsApi} reorderable />
+        <FlatListManager<Condition>
+          title="États"
+          queryKey="conditions"
+          api={conditionsApi}
+          reorderable
+          deleteWarning="Les costumes dans cet état n'auront plus d'état renseigné."
+        />
       )}
       {tab === "Utilisateurs" && isAdminRole(user?.role) && <UserAdmin />}
     </div>

@@ -7,13 +7,14 @@ import { listPeople } from "../api/people";
 import { canWriteInventory, type Loan } from "../api/types";
 import { LendPicker } from "../components/LendPicker";
 import { PersonPicker } from "../components/PersonPicker";
+import { LoansByPerson } from "./Loans";
 import { Badge, Button, Card, EmptyState, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
 
-type Mode = "sortie" | "entree";
+type Mode = "sortie" | "entree" | "personnes";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
@@ -21,7 +22,7 @@ function formatDate(iso: string): string {
 
 /**
  * Désassigner un prêt : enregistre le retour en inventaire. Passe par la même route que la
- * fiche d'un costume, donc le retour se voit partout (Emprunts, Personnes, fiche costume).
+ * fiche d'un costume, donc le retour se voit partout (Par personne, Personnes, fiche costume).
  */
 function useReturnLoan() {
   const queryClient = useQueryClient();
@@ -80,7 +81,7 @@ function ActiveLoanRow({
           {showPerson && (
             <>
               {" · "}
-              <Link to={`/emprunts?personne=${loan.person.id}`} className="hover:text-brand-600">
+              <Link to={`/prets?mode=personnes&personne=${loan.person.id}`} className="hover:text-brand-600">
                 {loan.borrowerName}
               </Link>
             </>
@@ -101,7 +102,11 @@ function ActiveLoanRow({
 
 /** Sortie d'inventaire : on choisit une personne, puis on lui assigne des pièces. */
 function CheckOut({ canWrite }: { canWrite: boolean }) {
-  const [personId, setPersonId] = useState("");
+  // La personne choisie vit dans l'URL : « Prêter une pièce à… » depuis la vue Par personne
+  // arrive ici avec elle déjà sélectionnée, et le retour arrière la conserve.
+  const [params, setParams] = useSearchParams();
+  const personId = params.get("personne") ?? "";
+  const setPersonId = (id: string) => setParams(id ? { personne: id } : {}, { replace: true });
   const { data: peopleData } = useQuery({ queryKey: ["people"], queryFn: listPeople });
   const people = peopleData?.people ?? [];
   const person = people.find((p) => p.id === personId);
@@ -232,17 +237,19 @@ function CheckIn({ canWrite }: { canWrite: boolean }) {
 }
 
 /**
- * Onglet « Prêts » : le guichet des sorties et entrées d'inventaire. Les prêts créés ou rendus
- * ici sont les mêmes que partout ailleurs (onglet Emprunts, fiche personne, fiche costume).
+ * Onglet « Prêts » : sorties et entrées d'inventaire, et la vue « Par personne » (qui a quoi,
+ * historique). Les prêts créés ou rendus ici sont les mêmes que sur la fiche d'un costume.
  */
 export default function LoanDesk() {
   const { user } = useAuth();
   const canWrite = canWriteInventory(user?.role);
   const [params, setParams] = useSearchParams();
-  const mode: Mode = params.get("mode") === "entree" || !canWrite ? "entree" : "sortie";
+  const requested = params.get("mode");
+  const mode: Mode =
+    requested === "entree" || requested === "personnes" ? requested : canWrite ? "sortie" : "entree";
 
   const tabClass = (active: boolean) =>
-    `flex-1 rounded-lg px-3 py-2 text-sm font-medium ${
+    `flex-1 rounded-lg px-2 py-2 text-xs sm:text-sm font-medium ${
       active
         ? "bg-brand-600 text-white"
         : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
@@ -273,9 +280,20 @@ export default function LoanDesk() {
         >
           📥 Entrée (retours)
         </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "personnes"}
+          className={tabClass(mode === "personnes")}
+          onClick={() => setParams({ mode: "personnes" }, { replace: true })}
+        >
+          👥 Par personne
+        </button>
       </div>
 
-      {mode === "sortie" ? <CheckOut canWrite={canWrite} /> : <CheckIn canWrite={canWrite} />}
+      {mode === "sortie" && <CheckOut canWrite={canWrite} />}
+      {mode === "entree" && <CheckIn canWrite={canWrite} />}
+      {mode === "personnes" && <LoansByPerson />}
     </div>
   );
 }

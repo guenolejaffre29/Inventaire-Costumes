@@ -1,10 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { listCurrentBorrowers, listLoans } from "../api/loans";
 import { listPeople } from "../api/people";
 import { canWriteInventory, type Loan } from "../api/types";
-import { LendPicker } from "../components/LendPicker";
 import { Badge, Button, Card, EmptyState, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 
@@ -18,7 +16,7 @@ function LoanRow({ loan }: { loan: Loan }) {
       <div>
         <Link
           to={`/clothes/${loan.clothingItem.id}`}
-          state={{ backTo: "/emprunts", backLabel: "Emprunts" }}
+          state={{ backTo: "/prets?mode=personnes", backLabel: "Prêts" }}
           className="font-medium hover:text-brand-600"
         >
           {loan.clothingItem.name}
@@ -69,7 +67,7 @@ function CurrentBorrowersList({ onSelect }: { onSelect: (personId: string) => vo
   return (
     <div className="flex flex-col gap-2">
       <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400">
-        Emprunts en cours ({borrowers.length} personne{borrowers.length > 1 ? "s" : ""})
+        Prêts en cours ({borrowers.length} personne{borrowers.length > 1 ? "s" : ""})
       </h2>
       <Card className="p-2">
         <ul className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -104,10 +102,17 @@ function CurrentBorrowersList({ onSelect }: { onSelect: (personId: string) => vo
 }
 
 /** Détail d'une personne : ce qu'elle a en ce moment, puis ce qu'elle a déjà rendu. */
-function BorrowerDetail({ personId, onBack }: { personId: string; onBack: () => void }) {
+function BorrowerDetail({
+  personId,
+  onBack,
+  onLend,
+}: {
+  personId: string;
+  onBack: () => void;
+  onLend: () => void;
+}) {
   const { user } = useAuth();
   const canLend = canWriteInventory(user?.role);
-  const [showLendPicker, setShowLendPicker] = useState(false);
   const { data, isLoading } = useQuery({
     queryKey: ["loans", "person", personId],
     queryFn: () => listLoans({ personId }),
@@ -127,19 +132,17 @@ function BorrowerDetail({ personId, onBack }: { personId: string; onBack: () => 
         onClick={onBack}
         className="self-start text-sm text-gray-600 hover:text-brand-600 dark:text-gray-400"
       >
-        ← Retour aux emprunts en cours
+        ← Retour aux prêts en cours
       </button>
 
       <h2 className="text-xl font-semibold">{name}</h2>
 
-      {canLend &&
-        (showLendPicker ? (
-          <LendPicker personId={personId} personName={name} />
-        ) : (
-          <Button variant="secondary" className="self-start" onClick={() => setShowLendPicker(true)}>
-            Prêter une pièce
-          </Button>
-        ))}
+      {/* Un seul endroit pour prêter : on bascule sur « Sortie » avec cette personne choisie. */}
+      {canLend && (
+        <Button variant="secondary" className="self-start" onClick={onLend}>
+          Prêter une pièce à {name}
+        </Button>
+      )}
 
       {isLoading && (
         <div className="flex justify-center py-16">
@@ -180,9 +183,12 @@ function BorrowerDetail({ personId, onBack }: { personId: string; onBack: () => 
   );
 }
 
-export default function Loans() {
-  // La personne consultée vit dans l'URL : le retour arrière du navigateur fonctionne,
-  // et un lien vers la fiche d'une personne reste partageable.
+/**
+ * Vue « Par personne » de l'onglet Prêts (ancien onglet Emprunts) : qui a quoi en ce moment,
+ * et l'historique d'une personne. La personne consultée vit dans l'URL : le retour arrière du
+ * navigateur fonctionne, et un lien vers la fiche d'une personne reste partageable.
+ */
+export function LoansByPerson() {
   const [params, setParams] = useSearchParams();
   const selectedPersonId = params.get("personne") ?? "";
   const search = params.get("recherche") ?? "";
@@ -202,10 +208,12 @@ export default function Loans() {
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Emprunts</h1>
-
       {selectedPersonId ? (
-        <BorrowerDetail personId={selectedPersonId} onBack={() => setParam("personne", "")} />
+        <BorrowerDetail
+          personId={selectedPersonId}
+          onBack={() => setParam("personne", "")}
+          onLend={() => setParams({ personne: selectedPersonId })}
+        />
       ) : (
         <>
           <Card className="p-4">

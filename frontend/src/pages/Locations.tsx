@@ -9,6 +9,7 @@ export default function Locations() {
       emptyLabel="Aucun emplacement pour l'instant."
       queryKey="locations"
       api={locationsApi}
+      deleteWarning="Les costumes à cet emplacement n'auront plus d'emplacement, et ses sous-emplacements passeront au premier niveau."
     />
   );
 }

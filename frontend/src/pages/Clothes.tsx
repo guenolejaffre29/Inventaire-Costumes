@@ -193,8 +193,8 @@ export default function Clothes() {
             </SelectField>
             <SelectField label="Statut" value={get("status")} onChange={(e) => set("status", e.target.value)}>
               <option value="">Tous</option>
-              <option value="available">Disponible</option>
-              <option value="lent">Emprunté</option>
+              <option value="available">Au moins une pièce disponible</option>
+              <option value="lent">Au moins une pièce prêtée</option>
             </SelectField>
             <SelectField
               label="Trier par"

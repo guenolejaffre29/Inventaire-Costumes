@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, type ReactNode } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useIsRestoring, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as authApi from "../api/auth";
 import { ApiError } from "../api/client";
 import type { User } from "../api/types";
@@ -17,7 +17,11 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
 
-  const { data, isLoading } = useQuery({
+  // Pendant que le cache persisté est relu (rechargement, lien direct), la requête n'a encore
+  // ni donnée ni appel en cours : sans ce garde-fou, l'app se croyait déconnectée un instant,
+  // passait par /login, puis renvoyait au tableau de bord au lieu de la page demandée.
+  const isRestoring = useIsRestoring();
+  const { data, isPending } = useQuery({
     queryKey: ["auth", "me"],
     queryFn: async () => {
       try {
@@ -53,7 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AuthContextValue>(
     () => ({
       user: data ?? null,
-      isLoading,
+      isLoading: isRestoring || isPending,
       login: async (email, password) => {
         await loginMutation.mutateAsync({ email, password });
       },
@@ -64,7 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await queryClient.invalidateQueries({ queryKey: ["auth", "me"] });
       },
     }),
-    [data, isLoading, loginMutation, logoutMutation, queryClient],
+    [data, isRestoring, isPending, loginMutation, logoutMutation, queryClient],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

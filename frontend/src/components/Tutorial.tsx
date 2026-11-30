@@ -57,28 +57,20 @@ const STEPS: Step[] = [
     body: [
       "Le répertoire des personnes à qui vous prêtez : Danseurs et Sonneurs (chacun réparti en Enfants, Ados, Adultes) et Autres.",
       "Créer les fiches ici évite les doublons : un même nom ne peut pas être saisi deux fois, même écrit différemment.",
-      "Cliquer sur un nom ouvre directement ses emprunts.",
+      "Cliquer sur un nom ouvre directement ses prêts en cours et son historique.",
     ],
     to: { path: "/personnes", label: "Voir les personnes" },
   },
   {
-    icon: "🧾",
-    title: "Prêter et rendre une pièce",
+    icon: "🔁",
+    title: "Prêts",
     body: [
-      "Depuis la fiche d'un costume, « Prêter une pièce » vous fait choisir le groupe, puis la tranche d'âge, puis la personne.",
-      "Plusieurs personnes peuvent emprunter le même costume en même temps, tant qu'il reste des pièces disponibles.",
-      "Chaque prêt se rend individuellement, avec « Marquer comme rendu » en face du nom concerné.",
+      "« Sortie » : choisissez une personne (groupe, tranche d'âge, nom), puis les pièces à lui prêter. Ce qu'elle a déjà s'affiche au-dessus.",
+      "« Entrée » : tous les prêts en cours, avec une recherche par personne, costume ou référence ; « Rendre » enregistre le retour.",
+      "« Par personne » : qui a quoi en ce moment, et l'historique d'une personne, même si elle a tout rendu.",
+      "On peut aussi prêter ou rendre depuis la fiche d'un costume : ce sont les mêmes prêts partout.",
     ],
-  },
-  {
-    icon: "🧾",
-    title: "Emprunts",
-    body: [
-      "Cet onglet liste, par ordre alphabétique, toutes les personnes ayant au moins une pièce en ce moment, avec le nombre de pièces.",
-      "Cliquez sur quelqu'un pour voir ce qu'il détient, puis son historique de retours.",
-      "La recherche sert à retrouver une personne qui a déjà tout rendu.",
-    ],
-    to: { path: "/emprunts", label: "Voir les emprunts" },
+    to: { path: "/prets", label: "Voir les prêts" },
   },
   {
     icon: "🗃️",

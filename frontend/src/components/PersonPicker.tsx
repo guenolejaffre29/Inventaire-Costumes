@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Person, PersonAgeGroup, PersonGroup } from "../api/types";
 import { SelectField } from "./ui";
 
@@ -28,6 +28,17 @@ export function PersonPicker({
 }) {
   const [group, setGroup] = useState<PersonGroup | "">("");
   const [ageGroup, setAgeGroup] = useState<PersonAgeGroup | "">("");
+
+  // Personne déjà choisie de l'extérieur (lien « Prêter une pièce à… », retour arrière) :
+  // on positionne le groupe et la tranche d'âge pour qu'elle apparaisse dans la liste.
+  const preselected = people.find((person) => person.id === selectedPersonId);
+  useEffect(() => {
+    if (preselected && (preselected.group !== group || (preselected.ageGroup ?? "") !== ageGroup)) {
+      setGroup(preselected.group);
+      setAgeGroup(preselected.ageGroup ?? "");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la sélection change
+  }, [preselected?.id]);
 
   const needsAgeGroup = group !== "" && group !== "autres";
   const canListPeople = group === "autres" || (needsAgeGroup && ageGroup !== "");

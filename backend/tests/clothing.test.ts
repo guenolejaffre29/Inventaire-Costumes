@@ -338,6 +338,25 @@ describe("Gestion des vêtements", () => {
       .set("Cookie", cookie)
       .set(CSRF_HEADER);
     expect(availableList.body.items.map((i: { name: string }) => i.name)).toEqual([`Article filtré disponible ${sfx}`]);
+
+    // Partiellement prêté (1 sur 2) : il reste une pièce en rayon, donc il est aussi « disponible ».
+    const partial = await request(app.server)
+      .get("/api/clothes")
+      .query({ search: `Article filtré emprunté ${sfx}`, status: "available" })
+      .set("Cookie", cookie);
+    expect(partial.body.items).toHaveLength(1);
+
+    // Entièrement prêté : plus aucune pièce en rayon, il sort de la liste « disponible ».
+    await request(app.server)
+      .post(`/api/clothes/${withLoanRes.body.item.id}/loans`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER)
+      .send({ personId: await createPerson(app, cookie, `Filtre test bis ${sfx}`) });
+    const full = await request(app.server)
+      .get("/api/clothes")
+      .query({ search: `Article filtré emprunté ${sfx}`, status: "available" })
+      .set("Cookie", cookie);
+    expect(full.body.items).toHaveLength(0);
   });
 
   it("exporte les vêtements en CSV", async () => {

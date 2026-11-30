@@ -70,4 +70,11 @@ describe("PersonPicker", () => {
 
     expect(onSelect).toHaveBeenCalledWith("");
   });
+
+  it("affiche directement une personne déjà choisie, avec son groupe et sa tranche d'âge", () => {
+    render(<PersonPicker people={people} selectedPersonId="2" onSelect={vi.fn()} />);
+    expect(screen.getByLabelText("Groupe")).toHaveValue("danseurs");
+    expect(screen.getByLabelText("Tranche d'âge")).toHaveValue("ados");
+    expect(screen.getByLabelText("Personne")).toHaveValue("2");
+  });
 });

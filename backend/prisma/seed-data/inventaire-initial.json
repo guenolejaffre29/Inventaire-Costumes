@@ -5,21 +5,13 @@
   "summary": {
     "clothingItems": 524,
     "totalQuantity": 2716,
-    "categories": 32,
+    "categories": 19,
     "locations": 0,
     "people": 2,
     "openLoans": 1
   },
   "tables": {
     "categories": [
-      {
-        "id": "9f8686bb-b971-4501-b53a-2a91a14d78ff",
-        "parentId": null,
-        "name": "T-shirts",
-        "position": 0,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
       {
         "id": "25308023-ffbf-4615-b961-9deb8e7c12c9",
         "parentId": null,
@@ -45,28 +37,12 @@
         "updatedAt": "2026-09-17T13:31:09.998Z"
       },
       {
-        "id": "7a0dc478-b65f-4da3-ab8f-f52169a3c845",
-        "parentId": null,
-        "name": "Chemises",
-        "position": 1,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "4f27355f-6338-487a-afa0-3b3fa23e6d28",
         "parentId": "25308023-ffbf-4615-b961-9deb8e7c12c9",
         "name": "Costume civil",
         "position": 1,
         "createdAt": "2026-09-17T13:31:10.108Z",
         "updatedAt": "2026-09-17T13:31:10.108Z"
-      },
-      {
-        "id": "6585a22b-6aaf-4df5-8655-78b9a3c47bf4",
-        "parentId": null,
-        "name": "Pulls",
-        "position": 2,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
       },
       {
         "id": "c3ab2891-6f5b-4667-97e6-2857945de96b",
@@ -77,14 +53,6 @@
         "updatedAt": "2026-09-17T13:31:10.277Z"
       },
       {
-        "id": "c9ff853a-4856-478f-8505-13b8af43d2a8",
-        "parentId": null,
-        "name": "Sweats",
-        "position": 3,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "10427f6d-a66f-422e-89b0-4c70dbc09d97",
         "parentId": "25308023-ffbf-4615-b961-9deb8e7c12c9",
         "name": "Costume 1870",
@@ -93,28 +61,12 @@
         "updatedAt": "2026-09-17T13:31:10.327Z"
       },
       {
-        "id": "6aa423fb-d371-4887-bee4-3c616ff92969",
-        "parentId": null,
-        "name": "Vestes",
-        "position": 4,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "88efd4c1-1ee1-4007-a61f-164761699f33",
         "parentId": "25308023-ffbf-4615-b961-9deb8e7c12c9",
         "name": "Costume Pourlet",
         "position": 4,
         "createdAt": "2026-09-17T13:31:10.369Z",
         "updatedAt": "2026-09-17T13:31:10.369Z"
-      },
-      {
-        "id": "1816aa01-6aa5-41ee-b90e-00befe7b4e9a",
-        "parentId": null,
-        "name": "Manteaux",
-        "position": 5,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
       },
       {
         "id": "90df5a49-fd06-497b-a1d6-088ab0e5fcd4",
@@ -133,36 +85,12 @@
         "updatedAt": "2026-09-17T13:31:10.492Z"
       },
       {
-        "id": "57c74ce6-f260-486c-9966-76771cf736a3",
-        "parentId": null,
-        "name": "Pantalons",
-        "position": 6,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
-        "id": "231d7365-a730-41dd-b0db-30159b50cd14",
-        "parentId": null,
-        "name": "Jeans",
-        "position": 7,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "286cd6db-de3e-4a27-b6fd-231726c5afcc",
         "parentId": "25308023-ffbf-4615-b961-9deb8e7c12c9",
         "name": "Accessoires",
         "position": 7,
         "createdAt": "2026-09-17T13:31:10.623Z",
         "updatedAt": "2026-09-17T13:31:10.623Z"
-      },
-      {
-        "id": "21b81d31-914d-4375-abaf-6a0e1db4a361",
-        "parentId": null,
-        "name": "Shorts",
-        "position": 8,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
       },
       {
         "id": "7deff7df-c37e-41ca-9dda-be975858d692",
@@ -173,28 +101,12 @@
         "updatedAt": "2026-09-17T13:31:10.793Z"
       },
       {
-        "id": "4ac1abaf-b6cd-4c84-8e2b-9be0fa56396e",
-        "parentId": null,
-        "name": "Sous-vêtements",
-        "position": 9,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "c725c885-fc18-4787-a4ce-92ffd5670e31",
         "parentId": "3b768044-f06c-4141-bd07-f9b13fe1de1d",
         "name": "Costumes 1870-1890",
         "position": 9,
         "createdAt": "2026-09-17T13:31:10.915Z",
         "updatedAt": "2026-09-17T13:31:10.915Z"
-      },
-      {
-        "id": "f24f6a86-c3b6-4033-ab1b-94cc4d91d758",
-        "parentId": null,
-        "name": "Chaussures",
-        "position": 10,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
       },
       {
         "id": "922c2cf7-b002-45c7-a1e2-d30d43e6fdee",
@@ -205,28 +117,12 @@
         "updatedAt": "2026-09-17T13:31:11.141Z"
       },
       {
-        "id": "70ea0701-3998-4caf-ab8e-600ff1fc59dc",
-        "parentId": null,
-        "name": "Accessoires",
-        "position": 11,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
-      },
-      {
         "id": "10c78f2e-f368-4481-aeae-1c8ba95793fb",
         "parentId": "3b768044-f06c-4141-bd07-f9b13fe1de1d",
         "name": "Costumes 1920-1930",
         "position": 11,
         "createdAt": "2026-09-17T13:31:11.773Z",
         "updatedAt": "2026-09-17T13:31:11.773Z"
-      },
-      {
-        "id": "da13c624-cf81-4d70-9396-856758198404",
-        "parentId": null,
-        "name": "Autres",
-        "position": 12,
-        "createdAt": "2026-09-17T13:31:09.906Z",
-        "updatedAt": "2026-09-17T13:31:09.906Z"
       },
       {
         "id": "e525ba3c-6d60-4d55-89fa-b41548010124",

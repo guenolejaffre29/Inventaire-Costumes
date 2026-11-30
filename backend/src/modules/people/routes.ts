@@ -1,4 +1,5 @@
 import type { FastifyInstance } from "fastify";
+import { logActivity } from "../../lib/activity-log.js";
 import { ConflictError, NotFoundError } from "../../lib/errors.js";
 import { createPersonSchema, depositCheckSchema, updatePersonSchema } from "./schemas.js";
 
@@ -52,6 +53,14 @@ export default async function peopleRoutes(app: FastifyInstance) {
       select: PERSON_SELECT,
     });
 
+    await logActivity(app.prisma, {
+      userId,
+      entityType: "person",
+      entityId: person.id,
+      action: "create",
+      summary: `${request.user!.displayName} a ajouté la personne « ${person.name} »`,
+    });
+
     reply.status(201).send({ person: withLoanCounts(person) });
   });
 
@@ -76,6 +85,17 @@ export default async function peopleRoutes(app: FastifyInstance) {
       select: PERSON_SELECT,
     });
 
+    await logActivity(app.prisma, {
+      userId: request.user!.id,
+      entityType: "person",
+      entityId: id,
+      action: "update",
+      summary:
+        existing.name === person.name
+          ? `${request.user!.displayName} a modifié la fiche de « ${person.name} »`
+          : `${request.user!.displayName} a renommé « ${existing.name} » en « ${person.name} »`,
+    });
+
     reply.send({ person: withLoanCounts(person) });
   });
 
@@ -92,6 +112,16 @@ export default async function peopleRoutes(app: FastifyInstance) {
       where: { id },
       data: { depositCheck },
       select: PERSON_SELECT,
+    });
+
+    await logActivity(app.prisma, {
+      userId: request.user!.id,
+      entityType: "person",
+      entityId: id,
+      action: "update",
+      summary: depositCheck
+        ? `${request.user!.displayName} a noté le chèque de caution de « ${person.name} »`
+        : `${request.user!.displayName} a retiré le chèque de caution de « ${person.name} »`,
     });
 
     reply.send({ person: withLoanCounts(person) });
@@ -119,6 +149,14 @@ export default async function peopleRoutes(app: FastifyInstance) {
       app.prisma.loan.deleteMany({ where: { personId: id } }),
       app.prisma.person.delete({ where: { id } }),
     ]);
+
+    await logActivity(app.prisma, {
+      userId: request.user!.id,
+      entityType: "person",
+      entityId: id,
+      action: "delete",
+      summary: `${request.user!.displayName} a supprimé la personne « ${existing.name} »`,
+    });
     reply.status(204).send();
   });
 }
