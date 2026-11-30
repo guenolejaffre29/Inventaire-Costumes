@@ -1,18 +1,20 @@
 import { useState, type FormEvent } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { toUserMessage } from "../lib/errorMessage";
 import { Button, Card, TextField } from "../components/ui";
 
 export default function Login() {
   const { user, login } = useAuth();
+  const location = useLocation();
+  const from = (location.state as { from?: string } | null)?.from;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to={from && from.startsWith("/") && !from.startsWith("//") ? from : "/"} replace />;
   }
 
   async function handleSubmit(event: FormEvent) {

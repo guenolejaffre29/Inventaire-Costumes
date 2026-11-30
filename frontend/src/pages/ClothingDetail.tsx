@@ -7,18 +7,19 @@ import {
   deleteClothingItem,
   getClothingItem,
   getClothingMovements,
-  returnLoan,
 } from "../api/clothes";
 import { listPeople } from "../api/people";
 import { canWriteInventory, type ClothingItem } from "../api/types";
 import { PersonPicker } from "../components/PersonPicker";
-import { Badge, Button, Card, Spinner } from "../components/ui";
+import { Badge, Button, Card, ConfirmBar, Spinner } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
 import { readBackOrigin } from "../lib/backOrigin";
 import { toUserMessage } from "../lib/errorMessage";
 import { forgetRecentItem, recordRecentItem } from "../lib/recentItems";
+import { useReturnLoan } from "../hooks/useReturnLoan";
+import { formatEuros } from "../lib/format";
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -62,7 +63,8 @@ export default function ClothingDetail() {
   const { notifySuccess, notifyError } = useToast();
   const { user } = useAuth();
   const canEdit = canWriteInventory(user?.role);
-  const { isOnline, queueAdjustQuantity, queueLend, queueReturn } = useOffline();
+  const { isOnline, queueAdjustQuantity, queueLend } = useOffline();
+  const { giveBack, isPending: isReturning } = useReturnLoan();
   const [selectedPersonId, setSelectedPersonId] = useState("");
   const [showLendForm, setShowLendForm] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -90,7 +92,7 @@ export default function ClothingDetail() {
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
-    // Les prêts apparaissent aussi dans Prêts, Emprunts et Personnes.
+    // Les prêts apparaissent aussi dans Prêts et Personnes.
     queryClient.invalidateQueries({ queryKey: ["loans"] });
     queryClient.invalidateQueries({ queryKey: ["people"] });
   };
@@ -107,18 +109,9 @@ export default function ClothingDetail() {
       invalidate();
       setShowLendForm(false);
       setSelectedPersonId("");
-      notifySuccess("Pièce marquée comme empruntée.");
+      notifySuccess(`Pièce prêtée à ${people.find((p) => p.id === selectedPersonId)?.name ?? "la personne choisie"}.`);
     },
     onError: (err) => notifyError(toUserMessage(err, "Impossible de prêter cette pièce.")),
-  });
-
-  const returnMutation = useMutation({
-    mutationFn: (loanId: string) => returnLoan(id!, loanId),
-    onSuccess: () => {
-      invalidate();
-      notifySuccess("Pièce marquée comme rendue.");
-    },
-    onError: (err) => notifyError(toUserMessage(err, "Impossible de marquer cette pièce comme rendue.")),
   });
 
   const deleteMutation = useMutation({
@@ -155,12 +148,7 @@ export default function ClothingDetail() {
   }
 
   function handleReturn(item: ClothingItem, loanId: string, borrowerName: string) {
-    if (!isOnline) {
-      queueReturn(item, loanId, borrowerName);
-      notifySuccess("Hors-ligne : retour enregistré, sera synchronisé au retour du réseau.");
-      return;
-    }
-    returnMutation.mutate(loanId);
+    giveBack([{ itemId: item.id, itemName: item.name, loanId, borrowerName }]);
   }
 
   if (isLoading) {
@@ -205,17 +193,12 @@ export default function ClothingDetail() {
       </div>
 
       {confirmDelete && (
-        <Card className="p-4 border-red-300 dark:border-red-800 flex items-center justify-between gap-3">
-          <p className="text-sm">Confirmer la suppression définitive de « {item.name} » ?</p>
-          <div className="flex gap-2 shrink-0">
-            <Button variant="secondary" onClick={() => setConfirmDelete(false)}>
-              Annuler
-            </Button>
-            <Button variant="danger" onClick={() => deleteMutation.mutate()} disabled={deleteMutation.isPending}>
-              Confirmer
-            </Button>
-          </div>
-        </Card>
+        <ConfirmBar
+          message={<>Supprimer définitivement « {item.name} » et son historique de prêts et de mouvements ?</>}
+          onConfirm={() => deleteMutation.mutate()}
+          onCancel={() => setConfirmDelete(false)}
+          isPending={deleteMutation.isPending}
+        />
       )}
 
       <Card className="p-4 md:p-6 grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
@@ -235,11 +218,11 @@ export default function ClothingDetail() {
           <>
             <div>
               <div className="text-gray-500 dark:text-gray-400">Valeur estimée (par pièce)</div>
-              <div className="font-medium">{Number(item.estimatedValue).toFixed(2)} €</div>
+              <div className="font-medium">{formatEuros(Number(item.estimatedValue))}</div>
             </div>
             <div>
               <div className="text-gray-500 dark:text-gray-400">Valeur totale ({item.quantity} pièce{item.quantity > 1 ? "s" : ""})</div>
-              <div className="font-medium">{(Number(item.estimatedValue) * item.quantity).toFixed(2)} €</div>
+              <div className="font-medium">{formatEuros(Number(item.estimatedValue) * item.quantity)}</div>
             </div>
           </>
         )}
@@ -251,36 +234,44 @@ export default function ClothingDetail() {
         )}
       </Card>
 
+      {/* Une seule carte : combien on en possède (corrigeable par −1 / +1), combien sont là. */}
       <Card className="p-4 md:p-6 flex flex-col gap-3">
-        <h2 className="font-semibold">Stock</h2>
-        <div className="flex items-center gap-3">
-          {canEdit && (
-            <Button
-              variant="secondary"
-              onClick={() => handleAdjust(-1, item)}
-              disabled={item.availableQuantity <= 0 || adjustMutation.isPending}
-            >
-              −1
-            </Button>
-          )}
-          <span className="text-xl font-semibold w-10 text-center">{item.quantity}</span>
-          {canEdit && (
-            <Button variant="secondary" onClick={() => handleAdjust(1, item)} disabled={adjustMutation.isPending}>
-              +1
-            </Button>
-          )}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-semibold">Stock et disponibilité</h2>
+          <div className="flex items-center gap-3">
+            {canEdit && (
+              <Button
+                variant="secondary"
+                aria-label="Retirer une pièce du stock"
+                onClick={() => handleAdjust(-1, item)}
+                disabled={item.availableQuantity <= 0 || adjustMutation.isPending}
+              >
+                −1
+              </Button>
+            )}
+            <span className="text-center">
+              <span className="text-xl font-semibold">{item.quantity}</span>
+              <span className="block text-xs text-gray-500 dark:text-gray-400">
+                pièce{item.quantity > 1 ? "s" : ""} au total
+              </span>
+            </span>
+            {canEdit && (
+              <Button
+                variant="secondary"
+                aria-label="Ajouter une pièce au stock"
+                onClick={() => handleAdjust(1, item)}
+                disabled={adjustMutation.isPending}
+              >
+                +1
+              </Button>
+            )}
+          </div>
         </div>
-      </Card>
-
-      <Card className="p-4 md:p-6 flex flex-col gap-3">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold">Disponibilité</h2>
-          <span
-            className="font-medium text-gray-900 dark:text-gray-100"
-          >
-            {item.availableQuantity} / {item.quantity} disponible{item.quantity > 1 ? "s" : ""}
-          </span>
-        </div>
+        <p className="font-medium text-gray-900 dark:text-gray-100">
+          {item.availableQuantity} / {item.quantity} disponible{item.quantity > 1 ? "s" : ""}
+          {item.activeLoans.length > 0 &&
+            ` · ${item.activeLoans.length} prêtée${item.activeLoans.length > 1 ? "s" : ""}`}
+        </p>
 
         {item.activeLoans.length > 0 && (
           <ul className="flex flex-col divide-y divide-gray-100 dark:divide-gray-800">
@@ -297,11 +288,11 @@ export default function ClothingDetail() {
                   {canEdit && (
                     <Button
                       variant="secondary"
-                      disabled={pendingSync || returnMutation.isPending}
-                      title={pendingSync ? "Cet emprunt sera synchronisé avant de pouvoir être rendu." : undefined}
+                      disabled={pendingSync || isReturning}
+                      title={pendingSync ? "Ce prêt sera synchronisé avant de pouvoir être rendu." : undefined}
                       onClick={() => handleReturn(item, loan.id, loan.borrowerName)}
                     >
-                      Marquer comme rendu
+                      Rendre
                     </Button>
                   )}
                 </li>
@@ -320,7 +311,7 @@ export default function ClothingDetail() {
                   <Link to="/personnes" className="text-brand-600 hover:underline">
                     Ajoutez-en une d'abord
                   </Link>{" "}
-                  : les prêts se font depuis cette liste pour éviter les doublons.
+                  : on ne prête qu'à une personne enregistrée, pour éviter les doublons.
                 </p>
               ) : (
                 <>

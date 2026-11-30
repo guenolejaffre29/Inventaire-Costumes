@@ -1,4 +1,4 @@
-import { useId, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useEffect, useId, useRef, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
@@ -118,4 +118,44 @@ export function Badge({ children, tone = "gray" }: { children: ReactNode; tone?:
     amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
   };
   return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
+}
+
+/**
+ * Confirmation d'une action destructrice, affichée dans la page (jamais une fenêtre du
+ * navigateur) : même présentation partout — costumes, personnes, catégories, états, comptes.
+ */
+export function ConfirmBar({
+  message,
+  confirmLabel = "Supprimer",
+  onConfirm,
+  onCancel,
+  isPending = false,
+}: {
+  message: ReactNode;
+  confirmLabel?: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+  isPending?: boolean;
+}) {
+  // Le bouton « Supprimer » peut être loin dans la liste : on amène la confirmation à l'écran.
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.scrollIntoView?.({ block: "center", behavior: "smooth" });
+  }, []);
+
+  return (
+    <Card className="p-4 border-red-300 dark:border-red-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div ref={ref} role="alert" className="text-sm">
+        {message}
+      </div>
+      <div className="flex gap-2 shrink-0">
+        <Button variant="secondary" onClick={onCancel}>
+          Annuler
+        </Button>
+        <Button variant="danger" onClick={onConfirm} disabled={isPending}>
+          {confirmLabel}
+        </Button>
+      </div>
+    </Card>
+  );
 }

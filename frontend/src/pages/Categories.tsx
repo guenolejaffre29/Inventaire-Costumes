@@ -9,6 +9,7 @@ export default function Categories() {
       emptyLabel="Aucune catégorie pour l'instant."
       queryKey="categories"
       api={categoriesApi}
+      deleteWarning="Les costumes rangés dans cette catégorie n'auront plus de catégorie, et ses sous-catégories passeront au premier niveau."
     />
   );
 }

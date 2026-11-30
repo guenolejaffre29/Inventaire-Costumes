@@ -178,4 +178,49 @@ describe("Recherche d'emprunts par personne", () => {
       .set("Cookie", cookie);
     expect(history.body.loans[0].returnedAt).not.toBeNull();
   });
+
+  it("inscrit les prêts et les retours dans l'historique", async () => {
+    const item = await createItem(`Gilet historique ${sfx}`);
+    const loanId = await lend(item, `Morgane ${sfx}`);
+    await returnLoan(item, loanId);
+
+    const res = await request(app.server).get("/api/activity-log").set("Cookie", cookie);
+    const summaries = res.body.entries.map((e: { summary: string }) => e.summary);
+    expect(summaries.some((s: string) => s.includes(`a prêté « Gilet historique ${sfx} » à Morgane ${sfx}`))).toBe(true);
+    expect(summaries.some((s: string) => s.includes(`retour de « Gilet historique ${sfx} » par Morgane ${sfx}`))).toBe(true);
+  });
+
+  it("annule un retour enregistré par erreur, sans changer la date de sortie", async () => {
+    const item = await createItem(`Coiffe annulée ${sfx}`);
+    const loanId = await lend(item, `Rozenn ${sfx}`);
+    await returnLoan(item, loanId);
+
+    const undo = await request(app.server)
+      .post(`/api/clothes/${item}/loans/${loanId}/undo-return`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+    expect(undo.status).toBe(200);
+    expect(undo.body.item.availableQuantity).toBe(0);
+    expect(undo.body.item.activeLoans[0].id).toBe(loanId);
+
+    // Déjà en cours : une deuxième annulation est refusée.
+    const again = await request(app.server)
+      .post(`/api/clothes/${item}/loans/${loanId}/undo-return`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+    expect(again.status).toBe(400);
+  });
+
+  it("refuse d'annuler un retour si la pièce a déjà été prêtée à quelqu'un d'autre", async () => {
+    const item = await createItem(`Tablier repris ${sfx}`);
+    const loanId = await lend(item, `Gaël ${sfx}`);
+    await returnLoan(item, loanId);
+    await lend(item, `Katell ${sfx}`);
+
+    const undo = await request(app.server)
+      .post(`/api/clothes/${item}/loans/${loanId}/undo-return`)
+      .set("Cookie", cookie)
+      .set(CSRF_HEADER);
+    expect(undo.status).toBe(400);
+  });
 });

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, Card, SelectField, TextField } from "./ui";
+import { Button, Card, ConfirmBar, SelectField, TextField } from "./ui";
 import { canManageTaxonomy } from "../api/types";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
@@ -28,11 +28,14 @@ export function TreeManager<T extends TreeItem>({
   emptyLabel,
   queryKey,
   api,
+  deleteWarning,
 }: {
   title: string;
   emptyLabel: string;
   queryKey: string;
   api: TreeApi<T>;
+  /** Conséquence de la suppression, rappelée dans la confirmation. */
+  deleteWarning?: string;
 }) {
   const queryClient = useQueryClient();
   const { user } = useAuth();
@@ -42,6 +45,7 @@ export function TreeManager<T extends TreeItem>({
   const [newParentId, setNewParentId] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState("");
+  const [confirmTarget, setConfirmTarget] = useState<T | null>(null);
 
   const { data, isLoading } = useQuery({ queryKey: [queryKey], queryFn: api.list });
   const items: T[] = (data?.[api.listKey] as T[]) ?? [];
@@ -74,6 +78,7 @@ export function TreeManager<T extends TreeItem>({
     mutationFn: (id: string) => api.remove(id),
     onSuccess: () => {
       invalidate();
+      setConfirmTarget(null);
       notifySuccess("Supprimé avec succès.");
     },
     onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer cet élément.")),
@@ -97,7 +102,7 @@ export function TreeManager<T extends TreeItem>({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h2 className="text-lg font-semibold">{title}</h2>
 
       {canEdit && (
         <Card className="p-4 flex flex-col gap-3">
@@ -124,6 +129,19 @@ export function TreeManager<T extends TreeItem>({
             </div>
           </div>
         </Card>
+      )}
+
+      {confirmTarget && (
+        <ConfirmBar
+          message={
+            <>
+              Supprimer « {confirmTarget.name} » ?{deleteWarning ? ` ${deleteWarning}` : ""}
+            </>
+          }
+          onConfirm={() => deleteMutation.mutate(confirmTarget.id)}
+          onCancel={() => setConfirmTarget(null)}
+          isPending={deleteMutation.isPending}
+        />
       )}
 
       <Card className="p-2">
@@ -192,7 +210,7 @@ export function TreeManager<T extends TreeItem>({
                     variant="ghost"
                     className="px-2 py-1 text-xs text-red-600"
                     onClick={() => {
-                      if (confirm(`Supprimer « ${node.name} » ?`)) deleteMutation.mutate(node.id);
+                      setConfirmTarget(node);
                     }}
                   >
                     Supprimer

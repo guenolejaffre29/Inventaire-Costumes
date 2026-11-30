@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPerson, deletePerson, listPeople, setDepositCheck, updatePerson, type PersonInput } from "../api/people";
 import { canWriteInventory, type Person, type PersonAgeGroup, type PersonGroup } from "../api/types";
-import { Badge, Button, Card, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
+import { Badge, Button, Card, ConfirmBar, EmptyState, SelectField, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
@@ -109,7 +109,7 @@ function PersonRow({
   return (
     // flex-wrap : sur téléphone, la case et les boutons passent sous le nom au lieu de l'écraser.
     <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-3 py-2.5 text-sm">
-      <Link to={`/emprunts?personne=${person.id}`} className="min-w-[10rem] flex-1 hover:text-brand-600">
+      <Link to={`/prets?mode=personnes&personne=${person.id}`} className="min-w-[10rem] flex-1 hover:text-brand-600">
         <span className="font-medium block truncate">{person.name}</span>
         <span className="text-xs text-gray-500 dark:text-gray-400">
           {person.activeLoanCount > 0 ? (
@@ -117,9 +117,9 @@ function PersonRow({
               {person.activeLoanCount} pièce{person.activeLoanCount > 1 ? "s" : ""} en cours
             </span>
           ) : person.pastLoanCount > 0 ? (
-            `${person.pastLoanCount} emprunt${person.pastLoanCount > 1 ? "s" : ""} rendu${person.pastLoanCount > 1 ? "s" : ""}`
+            `${person.pastLoanCount} prêt${person.pastLoanCount > 1 ? "s" : ""} rendu${person.pastLoanCount > 1 ? "s" : ""}`
           ) : (
-            "aucun emprunt"
+            "aucun prêt"
           )}
         </span>
       </Link>
@@ -143,7 +143,7 @@ function PersonRow({
         {canEdit && (
           <>
             <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
-              Renommer
+              Modifier
             </Button>
             <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
               Supprimer
@@ -219,10 +219,10 @@ export default function People() {
     onSettled: () => queryClient.invalidateQueries({ queryKey: ["people"] }),
   });
 
-  // Supprimer une fiche emporte son historique de prêts : on le dit avant, pas après.
+  // Toujours une confirmation, comme partout ailleurs ; si la fiche emporte un historique de
+  // prêts, on le dit avant, pas après.
   function askDelete(person: Person) {
-    if (person.pastLoanCount > 0) setConfirmDelete(person);
-    else deleteMutation.mutate(person.id);
+    setConfirmDelete(person);
   }
 
   const people = data?.people ?? [];
@@ -231,51 +231,42 @@ export default function People() {
     <div className="flex flex-col gap-4">
       <h1 className="text-2xl font-semibold">Personnes</h1>
       <p className="text-sm text-gray-600 dark:text-gray-400">
-        Les prêts se font depuis cette liste : une seule fiche par personne évite les doublons dus à l'orthographe.
+        Le répertoire des personnes à qui l'on prête : une seule fiche par personne évite les doublons dus à
+        l'orthographe. Cliquez sur un nom pour voir ses prêts ; les prêts eux-mêmes se font dans l'onglet{" "}
+        <Link to="/prets" className="text-brand-600 hover:underline">
+          Prêts
+        </Link>
+        .
       </p>
 
-      {canEdit &&
-        (editing ? (
-          <PersonForm
-            title="Modifier une personne"
-            value={editing.input}
-            onChange={(input) => setEditing({ ...editing, input })}
-            onSubmit={() => updateMutation.mutate()}
-            onCancel={() => setEditing(null)}
-            submitLabel="Enregistrer"
-            isPending={updateMutation.isPending}
-          />
-        ) : (
-          <PersonForm
-            title="Ajouter une personne"
-            value={form}
-            onChange={setForm}
-            onSubmit={() => createMutation.mutate()}
-            submitLabel="Ajouter"
-            isPending={createMutation.isPending}
-          />
-        ))}
+      {canEdit && (
+        <PersonForm
+          title="Ajouter une personne"
+          value={form}
+          onChange={setForm}
+          onSubmit={() => createMutation.mutate()}
+          submitLabel="Ajouter"
+          isPending={createMutation.isPending}
+        />
+      )}
 
       {confirmDelete && (
-        <Card className="p-4 border-red-300 dark:border-red-800 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm">
-            Supprimer « {confirmDelete.name} » effacera aussi ses {confirmDelete.pastLoanCount} emprunt
-            {confirmDelete.pastLoanCount > 1 ? "s" : ""} déjà rendu{confirmDelete.pastLoanCount > 1 ? "s" : ""}.
-            Les costumes concernés ne sont pas touchés.
-          </p>
-          <div className="flex gap-2 shrink-0">
-            <Button variant="secondary" onClick={() => setConfirmDelete(null)}>
-              Annuler
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => deleteMutation.mutate(confirmDelete.id)}
-              disabled={deleteMutation.isPending}
-            >
-              Supprimer quand même
-            </Button>
-          </div>
-        </Card>
+        <ConfirmBar
+          message={
+            confirmDelete.pastLoanCount > 0 ? (
+              <>
+                Supprimer « {confirmDelete.name} » effacera aussi ses {confirmDelete.pastLoanCount} prêt
+                {confirmDelete.pastLoanCount > 1 ? "s" : ""} déjà rendu{confirmDelete.pastLoanCount > 1 ? "s" : ""}.
+                Les costumes concernés ne sont pas touchés.
+              </>
+            ) : (
+              <>Supprimer la fiche de « {confirmDelete.name} » ?</>
+            )
+          }
+          onConfirm={() => deleteMutation.mutate(confirmDelete.id)}
+          onCancel={() => setConfirmDelete(null)}
+          isPending={deleteMutation.isPending}
+        />
       )}
 
       {isLoading && (
@@ -319,7 +310,21 @@ export default function People() {
                 )}
                 <Card className="p-2">
                   <ul className="divide-y divide-gray-100 dark:divide-gray-800">
-                    {section.members.map((person) => (
+                    {section.members.map((person) =>
+                      // Le formulaire s'ouvre à la place de la ligne, pas tout en haut de la page.
+                      editing?.id === person.id ? (
+                        <li key={person.id} className="p-1">
+                          <PersonForm
+                            title={`Modifier « ${person.name} »`}
+                            value={editing.input}
+                            onChange={(input) => setEditing({ ...editing, input })}
+                            onSubmit={() => updateMutation.mutate()}
+                            onCancel={() => setEditing(null)}
+                            submitLabel="Enregistrer"
+                            isPending={updateMutation.isPending}
+                          />
+                        </li>
+                      ) : (
                       <PersonRow
                         key={person.id}
                         person={person}
@@ -334,7 +339,8 @@ export default function People() {
                         onDelete={() => askDelete(person)}
                         onToggleDeposit={(depositCheck) => depositMutation.mutate({ id: person.id, depositCheck })}
                       />
-                    ))}
+                      ),
+                    )}
                   </ul>
                 </Card>
               </div>

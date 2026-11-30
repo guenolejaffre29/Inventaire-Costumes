@@ -3,11 +3,10 @@ import { Link } from "react-router-dom";
 import { fetchCategoryValues, type CategoryValueEntry } from "../api/taxonomies";
 import { Card, EmptyState, Spinner } from "../components/ui";
 import { useCategories } from "../hooks/useTaxonomies";
+import { formatEuros } from "../lib/format";
 import { flattenTree } from "../lib/tree";
 
-function formatEuros(value: number): string {
-  return `${value.toFixed(2)} €`;
-}
+
 
 /**
  * Valeur estimée de l'inventaire, ventilée par catégorie. « Valeur estimée » d'une pièce
@@ -62,7 +61,7 @@ export default function CategoryValues() {
                       <tr key={node.id}>
                         <td className="py-2">
                           <Link
-                            to={`/par-categorie?categoryId=${node.id}`}
+                            to={`/clothes?categoryId=${node.id}`}
                             className="hover:text-brand-600"
                             style={{ paddingLeft: `${depth * 1.25}rem` }}
                           >

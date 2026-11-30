@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Button, Card, TextField } from "./ui";
+import { Button, Card, ConfirmBar, TextField } from "./ui";
 import { useToast } from "../context/ToastContext";
 import { toUserMessage } from "../lib/errorMessage";
 
@@ -24,17 +24,21 @@ export function FlatListManager<T extends FlatItem>({
   queryKey,
   api,
   reorderable = false,
+  deleteWarning,
 }: {
   title: string;
   queryKey: string;
   api: FlatApi<T>;
   reorderable?: boolean;
+  /** Conséquence de la suppression, rappelée dans la confirmation. */
+  deleteWarning?: string;
 }) {
   const queryClient = useQueryClient();
   const { notifySuccess, notifyError } = useToast();
   const [newName, setNewName] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState("");
+  const [confirmTarget, setConfirmTarget] = useState<T | null>(null);
 
   const { data, isLoading } = useQuery({ queryKey: [queryKey], queryFn: api.list });
   const items: T[] = ((data?.[api.listKey] as T[]) ?? []).slice().sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
@@ -63,7 +67,10 @@ export function FlatListManager<T extends FlatItem>({
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.remove(id),
-    onSuccess: invalidate,
+    onSuccess: () => {
+      invalidate();
+      setConfirmTarget(null);
+    },
     onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer cet élément.")),
   });
 
@@ -89,6 +96,18 @@ export function FlatListManager<T extends FlatItem>({
           Ajouter
         </Button>
       </div>
+      {confirmTarget && (
+        <ConfirmBar
+          message={
+            <>
+              Supprimer « {confirmTarget.name} » ?{deleteWarning ? ` ${deleteWarning}` : ""}
+            </>
+          }
+          onConfirm={() => deleteMutation.mutate(confirmTarget.id)}
+          onCancel={() => setConfirmTarget(null)}
+          isPending={deleteMutation.isPending}
+        />
+      )}
       {isLoading && <p className="text-sm text-gray-500">Chargement…</p>}
       <ul className="divide-y divide-gray-100 dark:divide-gray-800">
         {items.map((item, index) => (
@@ -137,7 +156,7 @@ export function FlatListManager<T extends FlatItem>({
               variant="ghost"
               className="px-2 py-1 text-xs text-red-600"
               onClick={() => {
-                if (confirm(`Supprimer « ${item.name} » ?`)) deleteMutation.mutate(item.id);
+                setConfirmTarget(item);
               }}
             >
               Supprimer

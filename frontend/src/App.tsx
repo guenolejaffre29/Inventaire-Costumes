@@ -14,12 +14,8 @@ import Dashboard from "./pages/Dashboard";
 import Clothes from "./pages/Clothes";
 import ClothingForm from "./pages/ClothingForm";
 import ClothingDetail from "./pages/ClothingDetail";
-import Categories from "./pages/Categories";
-import Locations from "./pages/Locations";
-import CategoryBrowser from "./pages/CategoryBrowser";
 import CategoryValues from "./pages/CategoryValues";
 import LoanDesk from "./pages/LoanDesk";
-import Loans from "./pages/Loans";
 import People from "./pages/People";
 import History from "./pages/History";
 import Settings from "./pages/Settings";
@@ -32,10 +28,27 @@ function FullPageSpinner() {
   );
 }
 
+/** L'ancien onglet Emprunts est devenu la vue « Par personne » de Prêts : les anciens liens et
+ * favoris (?personne=…, ?recherche=…) y mènent toujours. */
+function LegacyLoansRedirect() {
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  params.set("mode", "personnes");
+  return <Navigate to={`/prets?${params}`} replace />;
+}
+
+function LegacyCategoryRedirect() {
+  const location = useLocation();
+  const categoryId = new URLSearchParams(location.search).get("categoryId");
+  return <Navigate to={categoryId ? `/clothes?categoryId=${encodeURIComponent(categoryId)}` : "/clothes"} replace />;
+}
+
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, isLoading } = useAuth();
+  const location = useLocation();
   if (isLoading) return <FullPageSpinner />;
-  if (!user) return <Navigate to="/login" replace />;
+  // On retient la page demandée : après connexion, on y revient au lieu du tableau de bord.
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   return <>{children}</>;
 }
 
@@ -90,12 +103,14 @@ export default function App() {
         <Route path="/clothes/new" element={<ClothingForm />} />
         <Route path="/clothes/:id" element={<ClothingDetail />} />
         <Route path="/clothes/:id/edit" element={<ClothingForm />} />
-        <Route path="/categories" element={<Categories />} />
-        <Route path="/locations" element={<Locations />} />
-        <Route path="/par-categorie" element={<CategoryBrowser />} />
+        {/* Anciennes adresses : la structure vit désormais dans Paramètres, et « Par catégorie »
+            est le filtre Catégorie de la liste des costumes. Les favoris continuent de marcher. */}
+        <Route path="/categories" element={<Navigate to="/settings?onglet=categories" replace />} />
+        <Route path="/locations" element={<Navigate to="/settings?onglet=emplacements" replace />} />
+        <Route path="/par-categorie" element={<LegacyCategoryRedirect />} />
         <Route path="/valeur-par-categorie" element={<CategoryValues />} />
         <Route path="/prets" element={<LoanDesk />} />
-        <Route path="/emprunts" element={<Loans />} />
+        <Route path="/emprunts" element={<LegacyLoansRedirect />} />
         <Route path="/personnes" element={<People />} />
         <Route path="/history" element={<History />} />
         <Route path="/settings" element={<Settings />} />

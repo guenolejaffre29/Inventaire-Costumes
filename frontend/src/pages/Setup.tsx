@@ -125,7 +125,7 @@ export default function Setup() {
                 selected={mode === "seed"}
                 onSelect={() => setMode("seed")}
                 title={`Reprendre l'inventaire livré — ${seed.label}`}
-                description={`${seed.summary.clothingItems} costumes (${seed.summary.totalQuantity} pièces), ${seed.summary.categories} catégories, ${seed.summary.people} personne(s), ${seed.summary.openLoans} emprunt(s) en cours.`}
+                description={`${seed.summary.clothingItems} costumes (${seed.summary.totalQuantity} pièces), ${seed.summary.categories} catégories, ${seed.summary.people} personne(s), ${seed.summary.openLoans} prêt(s) en cours.`}
                 detail={`Données arrêtées au ${new Date(seed.exportedAt).toLocaleDateString("fr-FR")}.`}
               />
             )}

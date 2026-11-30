@@ -63,6 +63,11 @@ export function returnLoan(id: string, loanId: string) {
   return apiFetch<{ item: ClothingItem }>(`/clothes/${id}/loans/${loanId}/return`, { method: "POST" });
 }
 
+/** Annule un retour enregistré par erreur (bouton « Annuler » du message de confirmation). */
+export function undoReturnLoan(id: string, loanId: string) {
+  return apiFetch<{ item: ClothingItem }>(`/clothes/${id}/loans/${loanId}/undo-return`, { method: "POST" });
+}
+
 export function getClothingMovements(id: string) {
   return apiFetch<{ movements: { id: string; delta: number; reason: string | null; createdAt: string }[] }>(
     `/clothes/${id}/movements`,

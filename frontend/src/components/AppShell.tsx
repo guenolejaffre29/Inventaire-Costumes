@@ -8,12 +8,8 @@ const NAV_ITEMS = [
   { to: "/", label: "Tableau de bord", icon: "🏠", end: true },
   { to: "/clothes", label: "Costumes", icon: "👕" },
   { to: "/prets", label: "Prêts", icon: "🔁" },
-  { to: "/emprunts", label: "Emprunts", icon: "🧾" },
   { to: "/personnes", label: "Personnes", icon: "👥" },
-  { to: "/par-categorie", label: "Par catégorie", icon: "🗃️" },
   { to: "/valeur-par-categorie", label: "Valeur", icon: "💰" },
-  { to: "/categories", label: "Catégories", icon: "📂" },
-  { to: "/locations", label: "Emplacements", icon: "📍" },
   { to: "/history", label: "Historique", icon: "📜" },
   { to: "/settings", label: "Paramètres", icon: "⚙️" },
 ];

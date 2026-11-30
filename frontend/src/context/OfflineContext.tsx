@@ -104,7 +104,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
 
     setQueue(getQueue());
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
-    // Les prêts apparaissent aussi dans Prêts, Emprunts et Personnes.
+    // Les prêts apparaissent aussi dans Prêts et Personnes.
     queryClient.invalidateQueries({ queryKey: ["loans"] });
     queryClient.invalidateQueries({ queryKey: ["people"] });
     setIsSyncing(false);

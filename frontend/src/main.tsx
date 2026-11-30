@@ -37,7 +37,7 @@ const persister = createSyncStoragePersister({
 // de structure : sinon le cache persistant d'une version précédente est réhydraté tel quel et
 // le rendu échoue sur des champs absents (vécu lors du passage aux emprunts multiples, où les
 // articles en cache n'avaient ni `activeLoans` ni `availableQuantity`).
-const CACHE_BUSTER = "2-loans-par-piece";
+const CACHE_BUSTER = "3-prets-par-personne";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
