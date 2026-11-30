@@ -79,8 +79,6 @@ export default function Clothes() {
         locationId: get("locationId") || undefined,
         conditionId: get("conditionId") || undefined,
         status: (get("status") as "available" | "lent") || undefined,
-        color: get("color") || undefined,
-        size: get("size") || undefined,
         lowStock: get("lowStock") === "true" || undefined,
         sortBy: (get("sortBy") as "name" | "createdAt" | "quantity" | "estimatedValue") || "createdAt",
         sortOrder: (get("sortOrder") as "asc" | "desc") || "desc",
@@ -198,8 +196,6 @@ export default function Clothes() {
               <option value="available">Disponible</option>
               <option value="lent">Emprunté</option>
             </SelectField>
-            <TextField label="Couleur" value={get("color")} onChange={(e) => set("color", e.target.value)} />
-            <TextField label="Taille" value={get("size")} onChange={(e) => set("size", e.target.value)} />
             <SelectField
               label="Trier par"
               value={`${get("sortBy") || "createdAt"}:${get("sortOrder") || "desc"}`}

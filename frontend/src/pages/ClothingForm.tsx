@@ -12,8 +12,6 @@ const EMPTY_FORM: ClothingInput = {
   name: "",
   reference: "",
   categoryId: "",
-  size: "",
-  color: "",
   conditionId: "",
   locationId: "",
   quantity: 1,
@@ -48,8 +46,6 @@ export default function ClothingForm() {
       name: item.name,
       reference: item.reference,
       categoryId: item.categoryId ?? "",
-      size: item.size ?? "",
-      color: item.color ?? "",
       conditionId: item.conditionId ?? "",
       locationId: item.locationId ?? "",
       quantity: item.quantity,
@@ -69,8 +65,6 @@ export default function ClothingForm() {
         categoryId: input.categoryId || null,
         conditionId: input.conditionId || null,
         locationId: input.locationId || null,
-        size: input.size || null,
-        color: input.color || null,
         description: input.description || null,
       };
       return isEditing ? updateClothingItem(id!, payload) : createClothingItem(payload);
@@ -138,8 +132,6 @@ export default function ClothingForm() {
                 </option>
               ))}
             </SelectField>
-            <TextField label="Taille" value={form.size ?? ""} onChange={(e) => setForm({ ...form, size: e.target.value })} />
-            <TextField label="Couleur" value={form.color ?? ""} onChange={(e) => setForm({ ...form, color: e.target.value })} />
             <SelectField
               label="État"
               value={form.conditionId ?? ""}

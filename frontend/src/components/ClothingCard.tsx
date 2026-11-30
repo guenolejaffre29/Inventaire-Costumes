@@ -3,7 +3,7 @@ import type { ClothingItem } from "../api/types";
 import { Badge, Card } from "./ui";
 
 export function ClothingCard({ item }: { item: ClothingItem }) {
-  const details = [item.category?.name, item.size && `Taille ${item.size}`, item.color].filter(Boolean);
+  const details = [item.category?.name].filter(Boolean);
 
   return (
     <Link to={`/clothes/${item.id}`} className="block">
@@ -17,7 +17,7 @@ export function ClothingCard({ item }: { item: ClothingItem }) {
         </div>
         <div className="flex flex-col items-end gap-1 shrink-0">
           <span
-            className={`text-sm ${item.availableQuantity <= 2 ? "text-amber-600 dark:text-amber-400 font-medium" : "text-gray-600 dark:text-gray-300"}`}
+            className="text-sm text-gray-900 dark:text-gray-100"
           >
             Disponible : {item.availableQuantity}/{item.quantity}
           </span>

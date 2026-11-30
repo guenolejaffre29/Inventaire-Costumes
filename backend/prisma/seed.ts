@@ -10,10 +10,10 @@ const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? "admin@example.com";
 const ADMIN_NAME = process.env.SEED_ADMIN_NAME ?? "Administrateur";
 
 const DEMO_ITEMS = [
-  { name: "T-shirt Nike noir", category: "T-shirts", brand: "Nike", size: "M", color: "Noir", condition: "Très bon état", quantity: 2, estimatedValue: 15 },
-  { name: "Jean Levi's bleu", category: "Jeans", brand: "Levi's", size: "42", color: "Bleu", condition: "Bon état", quantity: 1, estimatedValue: 35 },
-  { name: "Sweat Adidas gris", category: "Sweats", brand: "Adidas", size: "L", color: "Gris", condition: "Comme neuf", quantity: 1, estimatedValue: 25 },
-  { name: "Veste Carhartt marron", category: "Vestes", brand: "Carhartt", size: "L", color: "Marron", condition: "Bon état", quantity: 1, estimatedValue: 60 },
+  { name: "T-shirt Nike noir", category: "T-shirts", brand: "Nike", condition: "Très bon état", quantity: 2, estimatedValue: 15 },
+  { name: "Jean Levi's bleu", category: "Jeans", brand: "Levi's", condition: "Bon état", quantity: 1, estimatedValue: 35 },
+  { name: "Sweat Adidas gris", category: "Sweats", brand: "Adidas", condition: "Comme neuf", quantity: 1, estimatedValue: 25 },
+  { name: "Veste Carhartt marron", category: "Vestes", brand: "Carhartt", condition: "Bon état", quantity: 1, estimatedValue: 60 },
 ];
 
 async function main() {
@@ -69,8 +69,6 @@ async function main() {
         name: demoItem.name,
         categoryId: categories.find((c) => c.name === demoItem.category)?.id,
         brandId: brand.id,
-        size: demoItem.size,
-        color: demoItem.color,
         conditionId: conditions.find((c) => c.name === demoItem.condition)?.id,
         quantity: demoItem.quantity,
         estimatedValue: demoItem.estimatedValue,

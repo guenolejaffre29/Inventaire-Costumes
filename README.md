@@ -305,17 +305,21 @@ La **valeur estimée** saisie sur un article s'entend **par pièce** : la fiche 
 
 ## Prêter depuis la fiche d'une personne
 
-Dans l'onglet **Emprunts**, la fiche d'une personne propose « Prêter une pièce » : une recherche (nom, référence, couleur, catégorie) reste sur cette page et permet de prêter directement une pièce disponible, sans passer par la fiche de l'article.
+Dans l'onglet **Emprunts**, la fiche d'une personne propose « Prêter une pièce » : une recherche (nom, référence, catégorie) reste sur cette page et permet de prêter directement une pièce disponible, sans passer par la fiche de l'article.
 
 ## Feuille de route
 
 Le MVP couvre : authentification par codes de connexion, gestion complète des vêtements (CRUD, recherche, filtres, tri), catégories et emplacements hiérarchiques, états configurables, gestion des quantités avec historique des mouvements, tableau de bord avec statistiques, historique des actions, interface responsive avec mode sombre.
 
 L'import/export CSV est disponible directement dans l'application (boutons « Exporter en CSV » / « Importer un CSV » sur la page Vêtements) :
-- **Export** — toutes les colonnes utiles (référence, nom, catégorie, taille, couleur, état, emplacement, quantité, valeur, disponibilité, emprunteurs, description).
+- **Export** — toutes les colonnes utiles (référence, nom, catégorie, état, emplacement, quantité, valeur, disponibilité, emprunteurs, description).
 - **Import** — réutilise le même format. Une ligne dont la **référence correspond à un article existant** le met à jour (avec journalisation du mouvement de stock si la quantité change) ; sinon un nouvel article est créé (référence auto-générée si la colonne est vide). Catégorie/état/emplacement sont créés automatiquement s'ils n'existent pas encore. Les lignes invalides (nom ou quantité manquants/incorrects) sont signalées sans bloquer le reste de l'import.
 
 Le tableau de bord affiche aussi l'évolution de la quantité totale sur 12 mois (`GET /api/dashboard/history`). Sauvegardes/restauration disponibles (`npm run db:backup` / `db:restore`, voir plus haut).
+
+### Onglet Prêts (sorties et entrées d'inventaire)
+
+L'onglet **Prêts** sert de guichet : en **Sortie**, on choisit une personne (groupe → tranche d'âge → nom) puis on lui assigne des pièces disponibles, et ses prêts en cours s'affichent juste au-dessus pour pouvoir les rendre ; en **Entrée**, la liste de tous les prêts en cours (filtrable par personne, costume ou référence) permet d'enregistrer chaque retour d'un clic. Ce sont les mêmes prêts que partout ailleurs : ils apparaissent aussitôt dans l'onglet Emprunts, la fiche de la personne et la fiche du costume. Les comptes en lecture seule ne voient que la liste des prêts en cours.
 
 ### Suivi des emprunts par personne
 

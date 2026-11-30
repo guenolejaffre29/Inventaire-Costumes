@@ -11,8 +11,6 @@ function makeItem(overrides: Partial<ClothingItem> = {}): ClothingItem {
     name: "Gilet ville noir",
     categoryId: null,
     category: null,
-    size: null,
-    color: null,
     conditionId: null,
     condition: null,
     locationId: null,
@@ -62,19 +60,17 @@ describe("ClothingCard", () => {
     expect(screen.getByText("1 emprunté")).toBeInTheDocument();
   });
 
-  it("affiche la catégorie, la taille et la couleur quand elles sont renseignées", () => {
+  it("affiche la catégorie quand elle est renseignée", () => {
     renderCard(
       makeItem({
         category: { id: "c1", name: "Vestes", parentId: null, position: 0 },
-        size: "L",
-        color: "Marron",
       }),
     );
 
-    expect(screen.getByText(/GVN-001 · Vestes · Taille L · Marron/)).toBeInTheDocument();
+    expect(screen.getByText(/GVN-001 · Vestes/)).toBeInTheDocument();
   });
 
-  it("n'affiche que la référence quand catégorie, taille et couleur sont vides", () => {
+  it("n'affiche que la référence quand la catégorie est vide", () => {
     renderCard(makeItem());
     expect(screen.getByText("GVN-001")).toBeInTheDocument();
   });

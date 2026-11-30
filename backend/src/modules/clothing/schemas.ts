@@ -6,8 +6,6 @@ export const createClothingSchema = z.object({
   // (voir lib/reference.ts). Fournie, elle doit être unique dans tout l'inventaire.
   reference: z.string().trim().min(1).max(50).optional(),
   categoryId: z.string().uuid().nullable().optional(),
-  size: z.string().max(50).nullable().optional(),
-  color: z.string().max(50).nullable().optional(),
   conditionId: z.string().uuid().nullable().optional(),
   locationId: z.string().uuid().nullable().optional(),
   quantity: z.number().int().min(0).default(1),
@@ -32,8 +30,6 @@ export const listClothingQuerySchema = z.object({
   locationId: z.string().uuid().optional(),
   conditionId: z.string().uuid().optional(),
   status: z.enum(["available", "lent"]).optional(),
-  color: z.string().max(50).optional(),
-  size: z.string().max(50).optional(),
   lowStock: z.coerce.boolean().optional(),
   sortBy: z.enum(["name", "createdAt", "quantity", "estimatedValue"]).default("createdAt"),
   sortOrder: z.enum(["asc", "desc"]).default("desc"),

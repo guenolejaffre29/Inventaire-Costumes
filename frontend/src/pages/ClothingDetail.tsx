@@ -90,6 +90,9 @@ export default function ClothingDetail() {
 
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
+    // Les prêts apparaissent aussi dans Prêts, Emprunts et Personnes.
+    queryClient.invalidateQueries({ queryKey: ["loans"] });
+    queryClient.invalidateQueries({ queryKey: ["people"] });
   };
 
   const adjustMutation = useMutation({
@@ -221,14 +224,6 @@ export default function ClothingDetail() {
           <div className="font-medium">{item.category?.name ?? "—"}</div>
         </div>
         <div>
-          <div className="text-gray-500 dark:text-gray-400">Taille</div>
-          <div className="font-medium">{item.size ?? "—"}</div>
-        </div>
-        <div>
-          <div className="text-gray-500 dark:text-gray-400">Couleur</div>
-          <div className="font-medium">{item.color ?? "—"}</div>
-        </div>
-        <div>
           <div className="text-gray-500 dark:text-gray-400">État</div>
           <div className="font-medium">{item.condition?.name ?? "—"}</div>
         </div>
@@ -281,7 +276,7 @@ export default function ClothingDetail() {
         <div className="flex items-center justify-between">
           <h2 className="font-semibold">Disponibilité</h2>
           <span
-            className={`font-medium ${item.availableQuantity <= 0 ? "text-amber-600 dark:text-amber-400" : "text-emerald-600 dark:text-emerald-400"}`}
+            className="font-medium text-gray-900 dark:text-gray-100"
           >
             {item.availableQuantity} / {item.quantity} disponible{item.quantity > 1 ? "s" : ""}
           </span>

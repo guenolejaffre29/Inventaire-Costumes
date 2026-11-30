@@ -16,3 +16,8 @@ export const listLoansQuerySchema = z
 export const listBorrowersQuerySchema = z.object({
   search: z.string().max(200).optional(),
 });
+
+/** Tous les prêts en cours (onglet « Prêts »), filtrables par personne ou par costume. */
+export const listActiveLoansQuerySchema = z.object({
+  search: z.string().max(200).optional(),
+});

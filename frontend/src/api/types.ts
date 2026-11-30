@@ -78,8 +78,6 @@ export interface ClothingItem {
   name: string;
   categoryId: string | null;
   category: Category | null;
-  size: string | null;
-  color: string | null;
   conditionId: string | null;
   condition: Condition | null;
   locationId: string | null;
