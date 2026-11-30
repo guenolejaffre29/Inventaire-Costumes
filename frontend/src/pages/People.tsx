@@ -163,6 +163,7 @@ export default function People() {
   const [form, setForm] = useState<PersonInput>(EMPTY_FORM);
   const [editing, setEditing] = useState<{ id: string; input: PersonInput } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Person | null>(null);
+  const [search, setSearch] = useState("");
 
   const { data, isLoading } = useQuery({ queryKey: ["people"], queryFn: listPeople });
 
@@ -225,7 +226,9 @@ export default function People() {
     setConfirmDelete(person);
   }
 
-  const people = data?.people ?? [];
+  const allPeople = data?.people ?? [];
+  const term = search.trim().toLocaleLowerCase("fr");
+  const people = term ? allPeople.filter((person) => person.name.toLocaleLowerCase("fr").includes(term)) : allPeople;
 
   return (
     <div className="flex flex-col gap-4">
@@ -275,7 +278,22 @@ export default function People() {
         </div>
       )}
 
-      {data && people.length === 0 && (
+      {allPeople.length > 0 && (
+        <Card className="p-4">
+          <TextField
+            label="Rechercher une personne"
+            placeholder="Nom…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </Card>
+      )}
+
+      {data && allPeople.length > 0 && people.length === 0 && (
+        <EmptyState icon="🔎" title="Personne à ce nom" description="Vérifiez l'orthographe, ou ajoutez cette personne ci-dessus." />
+      )}
+
+      {data && allPeople.length === 0 && (
         <EmptyState
           icon="👥"
           title="Aucune personne enregistrée"

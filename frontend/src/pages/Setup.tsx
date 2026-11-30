@@ -4,6 +4,7 @@ import { Link, Navigate } from "react-router-dom";
 import * as setupApi from "../api/setup";
 import { Button, Card, Spinner, TextField } from "../components/ui";
 import { toUserMessage } from "../lib/errorMessage";
+import { formatDay } from "../lib/format";
 
 type Mode = "seed" | "empty";
 
@@ -126,7 +127,7 @@ export default function Setup() {
                 onSelect={() => setMode("seed")}
                 title={`Reprendre l'inventaire livré — ${seed.label}`}
                 description={`${seed.summary.clothingItems} costumes (${seed.summary.totalQuantity} pièces), ${seed.summary.categories} catégories, ${seed.summary.people} personne(s), ${seed.summary.openLoans} prêt(s) en cours.`}
-                detail={`Données arrêtées au ${new Date(seed.exportedAt).toLocaleDateString("fr-FR")}.`}
+                detail={`Données arrêtées au ${formatDay(seed.exportedAt)}.`}
               />
             )}
             <ModeCard

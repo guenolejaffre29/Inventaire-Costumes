@@ -32,7 +32,7 @@ export default function Clothes() {
   const { params, get, set, setParams } = useFilters();
   // Ouverts d'office quand on arrive avec un filtre déjà posé (ex. depuis la page Valeur).
   const [showFilters, setShowFilters] = useState(() =>
-    ["categoryId", "locationId", "conditionId", "status"].some((key) => params.get(key)),
+    ["categoryId", "locationId", "conditionId", "status", "lowStock"].some((key) => params.get(key)),
   );
   const [importResult, setImportResult] = useState<ImportSummary | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -198,6 +198,10 @@ export default function Clothes() {
               <option value="">Tous</option>
               <option value="available">Au moins une pièce disponible</option>
               <option value="lent">Au moins une pièce prêtée</option>
+            </SelectField>
+            <SelectField label="Stock" value={get("lowStock")} onChange={(e) => set("lowStock", e.target.value)}>
+              <option value="">Tous</option>
+              <option value="true">Stock bas (2 pièces ou moins)</option>
             </SelectField>
             <SelectField
               label="Trier par"

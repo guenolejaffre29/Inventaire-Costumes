@@ -11,7 +11,7 @@ import {
 import { listPeople } from "../api/people";
 import { canWriteInventory, type ClothingItem } from "../api/types";
 import { PersonPicker } from "../components/PersonPicker";
-import { Badge, Button, Card, ConfirmBar, Spinner } from "../components/ui";
+import { Badge, Button, Card, ConfirmBar, SelectField, Spinner } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useOffline } from "../context/OfflineContext";
 import { useToast } from "../context/ToastContext";
@@ -19,11 +19,8 @@ import { readBackOrigin } from "../lib/backOrigin";
 import { toUserMessage } from "../lib/errorMessage";
 import { forgetRecentItem, recordRecentItem } from "../lib/recentItems";
 import { useReturnLoan } from "../hooks/useReturnLoan";
-import { formatEuros } from "../lib/format";
+import { formatDateTime, formatEuros } from "../lib/format";
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
-}
 
 function BackLink() {
   const location = useLocation();
@@ -56,6 +53,8 @@ function BackLink() {
   );
 }
 
+const REMOVE_REASONS = ["Perdue", "Abîmée ou jetée", "Donnée ou vendue", "Erreur de comptage", "Autre"];
+
 export default function ClothingDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -68,6 +67,9 @@ export default function ClothingDetail() {
   const [selectedPersonId, setSelectedPersonId] = useState("");
   const [showLendForm, setShowLendForm] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // −1 retire définitivement une pièce du stock : on demande pourquoi avant de le faire.
+  const [removing, setRemoving] = useState(false);
+  const [removeReason, setRemoveReason] = useState(REMOVE_REASONS[0]);
 
   const { data: peopleData } = useQuery({ queryKey: ["people"], queryFn: listPeople });
   const people = peopleData?.people ?? [];
@@ -98,8 +100,11 @@ export default function ClothingDetail() {
   };
 
   const adjustMutation = useMutation({
-    mutationFn: (delta: number) => adjustQuantity(id!, delta),
-    onSuccess: invalidate,
+    mutationFn: ({ delta, reason }: { delta: number; reason?: string }) => adjustQuantity(id!, delta, reason),
+    onSuccess: () => {
+      invalidate();
+      setRemoving(false);
+    },
     onError: (err) => notifyError(toUserMessage(err, "Impossible d'ajuster le stock.")),
   });
 
@@ -125,13 +130,14 @@ export default function ClothingDetail() {
     onError: (err) => notifyError(toUserMessage(err, "Impossible de supprimer ce costume.")),
   });
 
-  function handleAdjust(delta: number, item: ClothingItem) {
+  function handleAdjust(delta: number, item: ClothingItem, reason?: string) {
     if (!isOnline) {
       queueAdjustQuantity(item, delta);
+      setRemoving(false);
       notifySuccess("Hors-ligne : ajustement enregistré, sera synchronisé au retour du réseau.");
       return;
     }
-    adjustMutation.mutate(delta);
+    adjustMutation.mutate({ delta, reason });
   }
 
   function handleLend(item: ClothingItem) {
@@ -243,7 +249,7 @@ export default function ClothingDetail() {
               <Button
                 variant="secondary"
                 aria-label="Retirer une pièce du stock"
-                onClick={() => handleAdjust(-1, item)}
+                onClick={() => setRemoving(true)}
                 disabled={item.availableQuantity <= 0 || adjustMutation.isPending}
               >
                 −1
@@ -267,6 +273,35 @@ export default function ClothingDetail() {
             )}
           </div>
         </div>
+        {removing && (
+          <div className="flex flex-col gap-2 rounded-lg border border-red-300 dark:border-red-800 p-3 sm:flex-row sm:items-end">
+            <SelectField
+              label="Retirer une pièce du stock : pourquoi ?"
+              value={removeReason}
+              onChange={(e) => setRemoveReason(e.target.value)}
+              className="flex-1"
+            >
+              {REMOVE_REASONS.map((reason) => (
+                <option key={reason} value={reason}>
+                  {reason}
+                </option>
+              ))}
+            </SelectField>
+            <div className="flex gap-2">
+              <Button variant="secondary" onClick={() => setRemoving(false)}>
+                Annuler
+              </Button>
+              <Button
+                variant="danger"
+                disabled={adjustMutation.isPending}
+                onClick={() => handleAdjust(-1, item, `Retrait : ${removeReason.toLocaleLowerCase("fr")}`)}
+              >
+                Retirer 1 pièce
+              </Button>
+            </div>
+          </div>
+        )}
+
         <p className="font-medium text-gray-900 dark:text-gray-100">
           {item.availableQuantity} / {item.quantity} disponible{item.quantity > 1 ? "s" : ""}
           {item.activeLoans.length > 0 &&
@@ -282,7 +317,7 @@ export default function ClothingDetail() {
                   <div>
                     <Badge tone="amber">{loan.borrowerName}</Badge>
                     <span className="ml-2 text-gray-500 dark:text-gray-400">
-                      {pendingSync ? "en attente de synchronisation" : `depuis le ${formatDate(loan.lentAt)}`}
+                      {pendingSync ? "en attente de synchronisation" : `depuis le ${formatDateTime(loan.lentAt)}`}
                     </span>
                   </div>
                   {canEdit && (
@@ -299,6 +334,14 @@ export default function ClothingDetail() {
               );
             })}
           </ul>
+        )}
+
+        {canEdit && item.availableQuantity <= 0 && (
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {item.quantity === 0
+              ? "Aucune pièce en stock : ajoutez-en avec +1 pour pouvoir la prêter."
+              : "Toutes les pièces sont prêtées : enregistrez un retour pour pouvoir la prêter à nouveau."}
+          </p>
         )}
 
         {canEdit &&
@@ -349,7 +392,7 @@ export default function ClothingDetail() {
                   <span className={m.delta > 0 ? "text-emerald-600 dark:text-emerald-400 font-medium" : "text-red-600 dark:text-red-400 font-medium"}>
                     {m.delta > 0 ? `+${m.delta}` : m.delta}
                   </span>
-                  <span className="text-gray-400">{formatDate(m.createdAt)}</span>
+                  <span className="text-gray-400">{formatDateTime(m.createdAt)}</span>
                 </span>
               </li>
             ))}

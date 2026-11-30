@@ -10,12 +10,10 @@ import { LoansByPerson } from "./Loans";
 import { Badge, Button, Card, ConfirmBar, EmptyState, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { useReturnLoan, type ReturnTarget } from "../hooks/useReturnLoan";
+import { formatDateTime } from "../lib/format";
 
 type Mode = "sortie" | "entree" | "personnes";
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 /** Un prêt de l'onglet, sous la forme attendue par useReturnLoan. */
 function toTarget(loan: Loan): ReturnTarget {
@@ -57,7 +55,7 @@ function ActiveLoanRow({
             </>
           )}
         </div>
-        <div className="text-xs text-gray-400">Sorti le {formatDate(loan.lentAt)}</div>
+        <div className="text-xs text-gray-400">Sorti le {formatDateTime(loan.lentAt)}</div>
       </div>
       {canWrite ? (
         <Button className="text-xs px-2 py-1 shrink-0" variant="secondary" onClick={() => onReturn(loan)} disabled={disabled}>

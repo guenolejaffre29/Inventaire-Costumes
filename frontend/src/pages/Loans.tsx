@@ -5,10 +5,8 @@ import { listPeople } from "../api/people";
 import { canWriteInventory, type Loan } from "../api/types";
 import { Badge, Button, Card, EmptyState, Spinner, TextField } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
+import { formatDateTime } from "../lib/format";
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function LoanRow({ loan }: { loan: Loan }) {
   return (
@@ -28,9 +26,9 @@ function LoanRow({ loan }: { loan: Loan }) {
       </div>
       <div className="text-right shrink-0">
         {loan.returnedAt ? (
-          <Badge tone="gray">Rendu le {formatDate(loan.returnedAt)}</Badge>
+          <Badge tone="gray">Rendu le {formatDateTime(loan.returnedAt)}</Badge>
         ) : (
-          <Badge tone="amber">Prêté le {formatDate(loan.lentAt)}</Badge>
+          <Badge tone="amber">Prêté le {formatDateTime(loan.lentAt)}</Badge>
         )}
       </div>
     </li>
@@ -81,7 +79,7 @@ function CurrentBorrowersList({ onSelect }: { onSelect: (personId: string) => vo
                 <span className="min-w-0">
                   <span className="font-medium block truncate">{borrower.name}</span>
                   <span className="text-xs text-gray-500 dark:text-gray-400">
-                    depuis le {formatDate(borrower.since)}
+                    depuis le {formatDateTime(borrower.since)}
                   </span>
                 </span>
                 <span className="flex items-center gap-2 shrink-0">
