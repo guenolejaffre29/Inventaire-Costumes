@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import { listBorrowersQuerySchema, listLoansQuerySchema } from "./schemas.js";
+import { listActiveLoansQuerySchema, listBorrowersQuerySchema, listLoansQuerySchema } from "./schemas.js";
 
 const CLOTHING_ITEM_SELECT = {
   id: true,
@@ -39,6 +39,36 @@ export default async function loansRoutes(app: FastifyInstance) {
       total,
       page,
       pageSize,
+    });
+  });
+
+  /** Tous les prêts en cours, du plus récent au plus ancien : liste des « sorties » de
+   * l'onglet Prêts, d'où l'on enregistre les retours. La recherche porte sur le nom de la
+   * personne, le nom du costume ou sa référence. */
+  app.get("/active", async (request, reply) => {
+    const { search } = listActiveLoansQuerySchema.parse(request.query);
+    const term = search?.trim();
+    const contains = (value: string) => ({ contains: value, mode: "insensitive" as const });
+    const loans = await app.prisma.loan.findMany({
+      where: {
+        returnedAt: null,
+        ...(term
+          ? {
+              OR: [
+                { person: { name: contains(term) } },
+                { clothingItem: { name: contains(term) } },
+                { clothingItem: { reference: contains(term) } },
+              ],
+            }
+          : {}),
+      },
+      orderBy: { lentAt: "desc" },
+      take: 500,
+      include: LOAN_INCLUDE,
+    });
+
+    reply.send({
+      loans: loans.map(({ person, ...loan }) => ({ ...loan, person, borrowerName: person.name })),
     });
   });
 

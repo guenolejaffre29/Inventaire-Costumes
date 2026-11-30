@@ -22,3 +22,8 @@ export interface CurrentBorrower {
 export function listCurrentBorrowers() {
   return apiFetch<{ borrowers: CurrentBorrower[] }>("/loans/current-borrowers");
 }
+
+/** Tous les prêts en cours (onglet « Prêts »), filtrables par personne, costume ou référence. */
+export function listActiveLoans(search: string) {
+  return apiFetch<{ loans: Loan[] }>("/loans/active", { query: { search: search || undefined } });
+}

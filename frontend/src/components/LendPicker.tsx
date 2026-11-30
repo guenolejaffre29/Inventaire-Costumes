@@ -54,6 +54,7 @@ export function LendPicker({ personId, personName }: { personId: string; personN
   const invalidate = () => {
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
     queryClient.invalidateQueries({ queryKey: ["loans"] });
+    queryClient.invalidateQueries({ queryKey: ["people"] });
   };
 
   const lendMutation = useMutation({
@@ -81,7 +82,7 @@ export function LendPicker({ personId, personName }: { personId: string; personN
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <TextField
           label="Rechercher"
-          placeholder="Nom, référence, couleur…"
+          placeholder="Nom ou référence…"
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);

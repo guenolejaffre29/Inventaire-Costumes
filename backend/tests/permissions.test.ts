@@ -81,7 +81,7 @@ describe("Permissions et isolation multi-utilisateurs", () => {
       .patch(`/api/clothes/${itemId}`)
       .set("Cookie", cookieMembre)
       .set(CSRF_HEADER)
-      .send({ color: "Bleu" });
+      .send({ description: "Bleu" });
     expect(patchAsMembre.status).toBe(200);
 
     const listAsMembre = await request(app.server).get("/api/clothes").set("Cookie", cookieMembre).set(CSRF_HEADER);

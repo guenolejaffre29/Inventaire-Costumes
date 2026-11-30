@@ -7,8 +7,6 @@ const EXPECTED_HEADERS = [
   "reference",
   "nom",
   "categorie",
-  "taille",
-  "couleur",
   "etat",
   "emplacement",
   "quantite",
@@ -122,8 +120,6 @@ export async function importClothesFromCsv(
       const estimatedValueText = get(row, "valeur_estimee");
       const estimatedValue = estimatedValueText ? Number.parseFloat(estimatedValueText.replace(",", ".")) : null;
       const description = get(row, "description") || null;
-      const size = get(row, "taille") || null;
-      const color = get(row, "couleur") || null;
 
       const reference = get(row, "reference");
       const existing = reference ? itemsByReference.get(reference) : undefined;
@@ -140,7 +136,7 @@ export async function importClothesFromCsv(
         const delta = quantity - existing.quantity;
         await prisma.clothingItem.update({
           where: { id: existing.id },
-          data: { name, categoryId, conditionId, locationId, size, color, quantity, estimatedValue, description },
+          data: { name, categoryId, conditionId, locationId, quantity, estimatedValue, description },
         });
         if (delta !== 0) {
           await prisma.inventoryMovement.create({
@@ -164,8 +160,6 @@ export async function importClothesFromCsv(
             categoryId,
             conditionId,
             locationId,
-            size,
-            color,
             quantity,
             estimatedValue,
             description,

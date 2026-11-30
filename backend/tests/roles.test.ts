@@ -48,7 +48,7 @@ describe("Rôles editor et viewer", () => {
 
   describe("editor (modificateur)", () => {
     it("peut créer une pièce, puis modifier n'importe lequel de ses champs", async () => {
-      const created = await createItemAs(editorCookie, `Gilet editor ${sfx}`, { color: "Bleu" });
+      const created = await createItemAs(editorCookie, `Gilet editor ${sfx}`, { description: "Bleu" });
       expect(created.status).toBe(201);
       const itemId = created.body.item.id;
 
@@ -56,10 +56,10 @@ describe("Rôles editor et viewer", () => {
         .patch(`/api/clothes/${itemId}`)
         .set("Cookie", editorCookie)
         .set(CSRF_HEADER)
-        .send({ name: `Gilet renommé ${sfx}`, color: "Vert", quantity: 5, reference: `EDIT-REF-${sfx}` });
+        .send({ name: `Gilet renommé ${sfx}`, description: "Vert", quantity: 5, reference: `EDIT-REF-${sfx}` });
       expect(res.status).toBe(200);
       expect(res.body.item.name).toBe(`Gilet renommé ${sfx}`);
-      expect(res.body.item.color).toBe("Vert");
+      expect(res.body.item.description).toBe("Vert");
       expect(res.body.item.reference).toBe(`EDIT-REF-${sfx}`);
     });
 
@@ -222,7 +222,7 @@ describe("Rôles editor et viewer", () => {
         .patch(`/api/clothes/${itemId}`)
         .set("Cookie", viewerCookie)
         .set(CSRF_HEADER)
-        .send({ color: "Rouge" });
+        .send({ description: "Rouge" });
       expect(patch.status).toBe(403);
 
       const adjust = await request(app.server)

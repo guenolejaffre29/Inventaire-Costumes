@@ -62,8 +62,6 @@ export default async function clothingRoutes(app: FastifyInstance) {
         "reference",
         "nom",
         "categorie",
-        "taille",
-        "couleur",
         "etat",
         "emplacement",
         "quantite",
@@ -76,8 +74,6 @@ export default async function clothingRoutes(app: FastifyInstance) {
         item.reference,
         item.name,
         item.category?.name ?? "",
-        item.size ?? "",
-        item.color ?? "",
         item.condition?.name ?? "",
         item.location?.name ?? "",
         item.quantity,
@@ -107,8 +103,6 @@ export default async function clothingRoutes(app: FastifyInstance) {
       categoryId: query.categoryId,
       locationId: query.locationId,
       conditionId: query.conditionId,
-      color: query.color ? { equals: query.color, mode: "insensitive" } : undefined,
-      size: query.size ? { equals: query.size, mode: "insensitive" } : undefined,
       quantity: query.lowStock ? { lte: 2 } : undefined,
       // "disponible" = aucune pièce actuellement empruntée, "emprunte" = au moins une.
       // Une disponibilité partielle (ex. 3 sur 10 empruntées) compte comme "emprunte" ici.
@@ -126,7 +120,6 @@ export default async function clothingRoutes(app: FastifyInstance) {
         { name: { contains: term, mode: "insensitive" } },
         { description: { contains: term, mode: "insensitive" } },
         { reference: { contains: term, mode: "insensitive" } },
-        { color: { contains: term, mode: "insensitive" } },
       ];
     }
 

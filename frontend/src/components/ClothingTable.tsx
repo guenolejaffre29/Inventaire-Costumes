@@ -13,8 +13,6 @@ export function ClothingTable({ items, linkState }: { items: ClothingItem[]; lin
           <th className="py-2 pr-4 font-medium">Nom</th>
           <th className="py-2 pr-4 font-medium">Référence</th>
           <th className="py-2 pr-4 font-medium">Catégorie</th>
-          <th className="py-2 pr-4 font-medium">Taille</th>
-          <th className="py-2 pr-4 font-medium">Couleur</th>
           <th className="py-2 pr-4 font-medium">État</th>
           <th className="py-2 pr-4 font-medium">Disponible</th>
           <th className="py-2 pr-4 font-medium">Emprunté par</th>
@@ -33,10 +31,8 @@ export function ClothingTable({ items, linkState }: { items: ClothingItem[]; lin
             </td>
             <td className="py-2 pr-4 text-gray-500 dark:text-gray-400">{item.reference}</td>
             <td className="py-2 pr-4">{item.category?.name ?? "—"}</td>
-            <td className="py-2 pr-4">{item.size ?? "—"}</td>
-            <td className="py-2 pr-4">{item.color ?? "—"}</td>
             <td className="py-2 pr-4">{item.condition?.name ?? "—"}</td>
-            <td className={`py-2 pr-4 ${item.availableQuantity <= 2 ? "text-amber-600 dark:text-amber-400 font-medium" : ""}`}>
+            <td className="py-2 pr-4 text-gray-900 dark:text-gray-100">
               {item.availableQuantity}/{item.quantity}
             </td>
             <td className="py-2 pr-4">

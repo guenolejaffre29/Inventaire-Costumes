@@ -179,8 +179,6 @@ model ClothingItem {
   name            String
   categoryId      String?        @map("category_id")
   category        Category?      @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  size            String?
-  color           String?
   conditionId     String?        @map("condition_id")
   condition       Condition?     @relation(fields: [conditionId], references: [id], onDelete: SetNull)
   locationId      String?        @map("location_id")

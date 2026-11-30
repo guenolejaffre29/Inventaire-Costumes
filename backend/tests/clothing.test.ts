@@ -23,7 +23,7 @@ describe("Gestion des vêtements", () => {
       .post("/api/clothes")
       .set("Cookie", cookie)
       .set(CSRF_HEADER)
-      .send({ name: "Gilet ville noir", quantity: 3, color: "Noir", size: "M" });
+      .send({ name: "Gilet ville noir", quantity: 3 });
 
     expect(res.status).toBe(201);
     expect(res.body.item.reference).toMatch(/^GVN-\d{3}$/);
@@ -125,10 +125,10 @@ describe("Gestion des vêtements", () => {
       .patch(`/api/clothes/${createRes.body.item.id}`)
       .set("Cookie", cookie)
       .set(CSRF_HEADER)
-      .send({ color: "Bleu" });
+      .send({ description: "Bleu" });
 
     expect(res.status).toBe(200);
-    expect(res.body.item.color).toBe("Bleu");
+    expect(res.body.item.description).toBe("Bleu");
   });
 
   it("supprime un vêtement", async () => {
@@ -167,23 +167,6 @@ describe("Gestion des vêtements", () => {
     expect(res.status).toBe(200);
     expect(res.body.items.length).toBeGreaterThan(0);
     expect(res.body.items.every((i: { name: string }) => i.name.toLowerCase().includes("imperméable"))).toBe(true);
-  });
-
-  it("filtre par couleur", async () => {
-    await request(app.server)
-      .post("/api/clothes")
-      .set("Cookie", cookie)
-      .set(CSRF_HEADER)
-      .send({ name: "Écharpe filtrable", quantity: 1, color: "Turquoise" });
-
-    const res = await request(app.server)
-      .get("/api/clothes")
-      .query({ color: "Turquoise" })
-      .set("Cookie", cookie)
-      .set(CSRF_HEADER);
-
-    expect(res.body.items.every((i: { color: string }) => i.color === "Turquoise")).toBe(true);
-    expect(res.body.items.length).toBeGreaterThan(0);
   });
 
   it("empêche le stock de devenir négatif", async () => {
@@ -362,13 +345,14 @@ describe("Gestion des vêtements", () => {
       .post("/api/clothes")
       .set("Cookie", cookie)
       .set(CSRF_HEADER)
-      .send({ name: "Écharpe export CSV", quantity: 2, color: "Bleu" });
+      .send({ name: "Écharpe export CSV", quantity: 2 });
 
     const res = await request(app.server).get("/api/clothes/export.csv").set("Cookie", cookie).set(CSRF_HEADER);
 
     expect(res.status).toBe(200);
     expect(res.headers["content-type"]).toContain("text/csv");
-    expect(res.text).toContain("reference,nom,categorie");
+    expect(res.text).toContain("reference,nom,categorie,etat");
+    expect(res.text).not.toContain("taille");
     expect(res.text).toContain("Écharpe export CSV");
   });
 });

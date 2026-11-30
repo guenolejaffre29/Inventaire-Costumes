@@ -16,7 +16,7 @@ interface OfflineContextValue {
   queue: OfflineAction[];
   queueAdjustQuantity: (item: ClothingItem, delta: number) => void;
   queueLend: (item: ClothingItem, personId: string, borrowerName: string) => void;
-  queueReturn: (item: ClothingItem, loanId: string, borrowerName: string) => void;
+  queueReturn: (item: Pick<ClothingItem, "id" | "name">, loanId: string, borrowerName: string) => void;
 }
 
 const OfflineContext = createContext<OfflineContextValue | null>(null);
@@ -104,6 +104,9 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
 
     setQueue(getQueue());
     queryClient.invalidateQueries({ queryKey: ["clothes"] });
+    // Les prêts apparaissent aussi dans Prêts, Emprunts et Personnes.
+    queryClient.invalidateQueries({ queryKey: ["loans"] });
+    queryClient.invalidateQueries({ queryKey: ["people"] });
     setIsSyncing(false);
 
     if (succeeded > 0) {
@@ -141,7 +144,7 @@ export function OfflineProvider({ children }: { children: ReactNode }) {
     }));
   }
 
-  function queueReturn(item: ClothingItem, loanId: string, borrowerName: string) {
+  function queueReturn(item: Pick<ClothingItem, "id" | "name">, loanId: string, borrowerName: string) {
     enqueue({ type: "return", itemId: item.id, itemName: item.name, loanId, borrowerName });
     setQueue(getQueue());
     applyOptimisticUpdate(queryClient, item.id, (i) => ({

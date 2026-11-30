@@ -7,8 +7,6 @@ export interface ClothesFilters {
   locationId?: string;
   conditionId?: string;
   status?: "available" | "lent";
-  color?: string;
-  size?: string;
   lowStock?: boolean;
   sortBy?: "name" | "createdAt" | "quantity" | "estimatedValue";
   sortOrder?: "asc" | "desc";
@@ -31,8 +29,6 @@ export interface ClothingInput {
   /** Facultative : laissée vide, une référence est générée automatiquement à partir du nom. */
   reference?: string;
   categoryId?: string | null;
-  size?: string | null;
-  color?: string | null;
   conditionId?: string | null;
   locationId?: string | null;
   quantity: number;

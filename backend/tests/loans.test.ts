@@ -147,4 +147,35 @@ describe("Recherche d'emprunts par personne", () => {
     expect(erwanRes.body.total).toBe(1);
     expect(erwanRes.body.loans[0].returnedAt).toBeNull();
   });
+
+  it("liste tous les prêts en cours (onglet Prêts) et retire ceux qui sont rendus", async () => {
+    const item = await createItem(`Gilet brodé ${sfx}`, 2);
+    const loanA = await lend(item, `Soizic ${sfx}`);
+    await lend(item, `Tanguy ${sfx}`);
+
+    const before = await request(app.server)
+      .get("/api/loans/active")
+      .query({ search: `Gilet brodé ${sfx}` })
+      .set("Cookie", cookie);
+    expect(before.status).toBe(200);
+    expect(before.body.loans.map((l: { borrowerName: string }) => l.borrowerName).sort()).toEqual([
+      `Soizic ${sfx}`,
+      `Tanguy ${sfx}`,
+    ]);
+
+    await returnLoan(item, loanA);
+
+    const byPerson = await request(app.server)
+      .get("/api/loans/active")
+      .query({ search: `Soizic ${sfx}` })
+      .set("Cookie", cookie);
+    expect(byPerson.body.loans).toHaveLength(0);
+
+    // Le retour fait depuis l'onglet Prêts se voit aussi dans l'historique de la personne.
+    const history = await request(app.server)
+      .get("/api/loans")
+      .query({ personId: await personneId(`Soizic ${sfx}`) })
+      .set("Cookie", cookie);
+    expect(history.body.loans[0].returnedAt).not.toBeNull();
+  });
 });

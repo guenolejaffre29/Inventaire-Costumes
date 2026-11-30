@@ -36,7 +36,7 @@ const STEPS: Step[] = [
     icon: "👕",
     title: "Costumes",
     body: [
-      "La liste complète de l'inventaire. La recherche porte sur le nom, la référence ou la couleur ; les filtres affinent par catégorie, emplacement, état ou disponibilité.",
+      "La liste complète de l'inventaire. La recherche porte sur le nom ou la référence ; les filtres affinent par catégorie, emplacement, état ou disponibilité.",
       "« + Ajouter » crée une pièce — sa référence est générée automatiquement à partir de son nom.",
       "Les boutons CSV permettent d'exporter l'inventaire vers un tableur, ou d'en réimporter un.",
     ],

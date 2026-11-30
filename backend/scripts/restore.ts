@@ -70,8 +70,8 @@ async function main() {
   const legacyLoans: Prisma.LoanCreateManyInput[] = [];
   backup.tables.clothingItems = backup.tables.clothingItems.map((item) => {
     const raw = item as unknown as Record<string, unknown>;
-    // brandId a disparu du modèle en même temps que les marques.
-    const { status, borrowedBy, borrowedAt, brandId, ...rest } = raw;
+    // brandId a disparu du modèle en même temps que les marques ; size et color ensuite.
+    const { status, borrowedBy, borrowedAt, brandId, size, color, ...rest } = raw;
     if (!hadLoansTable && status === "lent") {
       legacyLoans.push({
         clothingItemId: rest.id as string,

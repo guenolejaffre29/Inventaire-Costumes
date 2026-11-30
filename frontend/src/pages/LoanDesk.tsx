@@ -1,0 +1,281 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { returnLoan } from "../api/clothes";
+import { listActiveLoans } from "../api/loans";
+import { listPeople } from "../api/people";
+import { canWriteInventory, type Loan } from "../api/types";
+import { LendPicker } from "../components/LendPicker";
+import { PersonPicker } from "../components/PersonPicker";
+import { Badge, Button, Card, EmptyState, Spinner, TextField } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
+import { useOffline } from "../context/OfflineContext";
+import { useToast } from "../context/ToastContext";
+import { toUserMessage } from "../lib/errorMessage";
+
+type Mode = "sortie" | "entree";
+
+function formatDate(iso: string): string {
+  return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
+}
+
+/**
+ * Désassigner un prêt : enregistre le retour en inventaire. Passe par la même route que la
+ * fiche d'un costume, donc le retour se voit partout (Emprunts, Personnes, fiche costume).
+ */
+function useReturnLoan() {
+  const queryClient = useQueryClient();
+  const { notifySuccess, notifyError } = useToast();
+  const { isOnline, queueReturn } = useOffline();
+
+  const mutation = useMutation({
+    mutationFn: (loan: Loan) => returnLoan(loan.clothingItem.id, loan.id),
+    onSuccess: (_data, loan) => {
+      queryClient.invalidateQueries({ queryKey: ["clothes"] });
+      queryClient.invalidateQueries({ queryKey: ["loans"] });
+      queryClient.invalidateQueries({ queryKey: ["people"] });
+      notifySuccess(`« ${loan.clothingItem.name} » rendu par ${loan.borrowerName}.`);
+    },
+    onError: (err) => notifyError(toUserMessage(err, "Impossible d'enregistrer ce retour.")),
+  });
+
+  function giveBack(loan: Loan) {
+    if (!isOnline) {
+      queueReturn(loan.clothingItem, loan.id, loan.borrowerName);
+      notifySuccess("Hors-ligne : retour enregistré, sera synchronisé au retour du réseau.");
+      return;
+    }
+    mutation.mutate(loan);
+  }
+
+  return { giveBack, isPending: mutation.isPending };
+}
+
+function ActiveLoanRow({
+  loan,
+  showPerson,
+  canWrite,
+  onReturn,
+  disabled,
+}: {
+  loan: Loan;
+  showPerson: boolean;
+  canWrite: boolean;
+  onReturn: (loan: Loan) => void;
+  disabled: boolean;
+}) {
+  return (
+    <li className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
+      <div className="min-w-0">
+        <Link
+          to={`/clothes/${loan.clothingItem.id}`}
+          state={{ backTo: "/prets", backLabel: "Prêts" }}
+          className="font-medium hover:text-brand-600 block truncate"
+        >
+          {loan.clothingItem.name}
+        </Link>
+        <div className="text-gray-500 dark:text-gray-400 truncate">
+          {loan.clothingItem.reference}
+          {loan.clothingItem.category ? ` · ${loan.clothingItem.category.name}` : ""}
+          {showPerson && (
+            <>
+              {" · "}
+              <Link to={`/emprunts?personne=${loan.person.id}`} className="hover:text-brand-600">
+                {loan.borrowerName}
+              </Link>
+            </>
+          )}
+        </div>
+        <div className="text-xs text-gray-400">Sorti le {formatDate(loan.lentAt)}</div>
+      </div>
+      {canWrite ? (
+        <Button className="text-xs px-2 py-1 shrink-0" variant="secondary" onClick={() => onReturn(loan)} disabled={disabled}>
+          Rendre
+        </Button>
+      ) : (
+        <Badge tone="amber">En prêt</Badge>
+      )}
+    </li>
+  );
+}
+
+/** Sortie d'inventaire : on choisit une personne, puis on lui assigne des pièces. */
+function CheckOut({ canWrite }: { canWrite: boolean }) {
+  const [personId, setPersonId] = useState("");
+  const { data: peopleData } = useQuery({ queryKey: ["people"], queryFn: listPeople });
+  const people = peopleData?.people ?? [];
+  const person = people.find((p) => p.id === personId);
+  const { giveBack, isPending } = useReturnLoan();
+
+  const { data: loansData } = useQuery({
+    queryKey: ["loans", "active", "person", personId],
+    queryFn: () => listActiveLoans(person!.name),
+    enabled: Boolean(person),
+  });
+  // La recherche est textuelle : on ne garde que les prêts de cette personne précise.
+  const personLoans = (loansData?.loans ?? []).filter((loan) => loan.person.id === personId);
+
+  if (!canWrite) {
+    return (
+      <EmptyState
+        icon="🔒"
+        title="Lecture seule"
+        description="Votre compte ne permet pas d'enregistrer des prêts. Consultez les prêts en cours dans « Entrée »."
+      />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="p-4 flex flex-col gap-2">
+        <h2 className="font-semibold">À qui prêter ?</h2>
+        <PersonPicker people={people} selectedPersonId={personId} onSelect={setPersonId} />
+        {people.length === 0 && (
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Aucune personne enregistrée : ajoutez-en depuis l'onglet{" "}
+            <Link to="/personnes" className="text-brand-600 hover:underline">
+              Personnes
+            </Link>
+            .
+          </p>
+        )}
+      </Card>
+
+      {person && (
+        <>
+          {personLoans.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+                Déjà prêté à {person.name} ({personLoans.length})
+              </h3>
+              <Card className="p-2">
+                <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+                  {personLoans.map((loan) => (
+                    <ActiveLoanRow
+                      key={loan.id}
+                      loan={loan}
+                      showPerson={false}
+                      canWrite
+                      onReturn={giveBack}
+                      disabled={isPending}
+                    />
+                  ))}
+                </ul>
+              </Card>
+            </div>
+          )}
+          <LendPicker personId={person.id} personName={person.name} />
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Entrée en inventaire : tous les prêts en cours, chacun se rend d'un clic. */
+function CheckIn({ canWrite }: { canWrite: boolean }) {
+  const [search, setSearch] = useState("");
+  const { giveBack, isPending } = useReturnLoan();
+  const { data, isLoading } = useQuery({
+    queryKey: ["loans", "active", "search", search.trim()],
+    queryFn: () => listActiveLoans(search.trim()),
+  });
+  const loans = data?.loans ?? [];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="p-4">
+        <TextField
+          label="Rechercher un prêt en cours"
+          placeholder="Personne, costume ou référence…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </Card>
+
+      {isLoading && (
+        <div className="flex justify-center py-16">
+          <Spinner />
+        </div>
+      )}
+
+      {data && loans.length === 0 && (
+        <EmptyState
+          icon="✅"
+          title={search.trim() ? "Aucun prêt en cours trouvé" : "Aucun prêt en cours"}
+          description={search.trim() ? "Essayez un autre nom ou une autre référence." : "Toutes les pièces sont rentrées."}
+        />
+      )}
+
+      {loans.length > 0 && (
+        <div className="flex flex-col gap-2">
+          <h2 className="text-sm font-semibold text-gray-500 dark:text-gray-400">
+            Prêts en cours ({loans.length})
+          </h2>
+          <Card className="p-2">
+            <ul className="divide-y divide-gray-100 dark:divide-gray-800">
+              {loans.map((loan) => (
+                <ActiveLoanRow
+                  key={loan.id}
+                  loan={loan}
+                  showPerson
+                  canWrite={canWrite}
+                  onReturn={giveBack}
+                  disabled={isPending}
+                />
+              ))}
+            </ul>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Onglet « Prêts » : le guichet des sorties et entrées d'inventaire. Les prêts créés ou rendus
+ * ici sont les mêmes que partout ailleurs (onglet Emprunts, fiche personne, fiche costume).
+ */
+export default function LoanDesk() {
+  const { user } = useAuth();
+  const canWrite = canWriteInventory(user?.role);
+  const [params, setParams] = useSearchParams();
+  const mode: Mode = params.get("mode") === "entree" || !canWrite ? "entree" : "sortie";
+
+  const tabClass = (active: boolean) =>
+    `flex-1 rounded-lg px-3 py-2 text-sm font-medium ${
+      active
+        ? "bg-brand-600 text-white"
+        : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+    }`;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <h1 className="text-2xl font-semibold">Prêts</h1>
+
+      <div className="flex gap-2" role="tablist">
+        {canWrite && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "sortie"}
+            className={tabClass(mode === "sortie")}
+            onClick={() => setParams({}, { replace: true })}
+          >
+            📤 Sortie (prêter)
+          </button>
+        )}
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === "entree"}
+          className={tabClass(mode === "entree")}
+          onClick={() => setParams({ mode: "entree" }, { replace: true })}
+        >
+          📥 Entrée (retours)
+        </button>
+      </div>
+
+      {mode === "sortie" ? <CheckOut canWrite={canWrite} /> : <CheckIn canWrite={canWrite} />}
+    </div>
+  );
+}
