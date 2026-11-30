@@ -75,4 +75,13 @@ describe("People — droits selon le rôle", () => {
     await renderPeople("viewer");
     expect(screen.getByRole("checkbox", { name: "Chèque de caution fourni par Erwan" })).toBeDisabled();
   });
+
+  it("filtre la liste par nom", async () => {
+    await renderPeople("viewer");
+    fireEvent.change(screen.getByLabelText("Rechercher une personne"), { target: { value: "zzz" } });
+    expect(screen.queryByText("Erwan")).not.toBeInTheDocument();
+    expect(screen.getByText("Personne à ce nom")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("Rechercher une personne"), { target: { value: "erw" } });
+    expect(screen.getByText("Erwan")).toBeInTheDocument();
+  });
 });

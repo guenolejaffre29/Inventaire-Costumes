@@ -7,6 +7,7 @@ import { canWriteInventory } from "../api/types";
 import { Card, Spinner } from "../components/ui";
 import { useAuth } from "../context/AuthContext";
 import { getRecentItems } from "../lib/recentItems";
+import { formatDateTime } from "../lib/format";
 
 /** Actions courantes en un clic, plutôt qu'une copie du menu. */
 const ACTION_SHORTCUTS = [
@@ -16,9 +17,6 @@ const ACTION_SHORTCUTS = [
   { to: "/prets?mode=personnes", label: "Qui a quoi ?", icon: "👥", write: false },
 ];
 
-function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 function StatTile({
   label,

@@ -2,10 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { listActivityLog } from "../api/activity";
 import { Button, Card, EmptyState, Spinner } from "../components/ui";
+import { formatDateTime } from "../lib/format";
 
-function formatDateTime(iso: string): string {
-  return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
-}
 
 const ACTION_ICON: Record<string, string> = { create: "➕", update: "✏️", delete: "🗑️" };
 
