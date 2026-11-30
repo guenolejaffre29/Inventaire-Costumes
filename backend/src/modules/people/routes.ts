@@ -139,7 +139,7 @@ export default async function peopleRoutes(app: FastifyInstance) {
     // Seuls les prêts en cours bloquent : tant qu'une pièce est dehors, on doit savoir chez qui.
     if (existing._count.loans > 0) {
       throw new ConflictError(
-        `« ${existing.name} » a ${existing._count.loans} pièce(s) en cours d'emprunt : enregistrez leur retour avant de supprimer la fiche.`,
+        `« ${existing.name} » a ${existing._count.loans} pièce(s) en prêt : enregistrez leur retour avant de supprimer la fiche.`,
       );
     }
 

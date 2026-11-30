@@ -17,6 +17,16 @@ export default async function dashboardRoutes(app: FastifyInstance) {
         prisma.clothingItem.groupBy({ by: ["conditionId"], _count: { _all: true } }),
       ]);
 
+    // Les prêts sont l'activité principale : combien de pièces dehors, chez combien de personnes,
+    // et combien de ces personnes n'ont pas encore donné de chèque de caution.
+    const [piecesOnLoan, borrowers] = await Promise.all([
+      prisma.loan.count({ where: { returnedAt: null } }),
+      prisma.person.findMany({
+        where: { loans: { some: { returnedAt: null } } },
+        select: { depositCheck: true },
+      }),
+    ]);
+
     const itemsToRepairCount = repairCondition
       ? await prisma.clothingItem.count({ where: { conditionId: repairCondition.id } })
       : 0;
@@ -33,6 +43,9 @@ export default async function dashboardRoutes(app: FastifyInstance) {
       totalQuantity: quantitySum._sum.quantity ?? 0,
       totalCategories: categoriesCount,
       itemsToRepair: itemsToRepairCount,
+      piecesOnLoan,
+      borrowersCount: borrowers.length,
+      borrowersWithoutDeposit: borrowers.filter((b) => !b.depositCheck).length,
       distributionByCategory: itemsByCategory.map((row) => ({
         label: row.categoryId ? (categoryNames.get(row.categoryId) ?? "Autre") : "Sans catégorie",
         count: row._count._all,

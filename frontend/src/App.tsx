@@ -14,9 +14,6 @@ import Dashboard from "./pages/Dashboard";
 import Clothes from "./pages/Clothes";
 import ClothingForm from "./pages/ClothingForm";
 import ClothingDetail from "./pages/ClothingDetail";
-import Categories from "./pages/Categories";
-import Locations from "./pages/Locations";
-import CategoryBrowser from "./pages/CategoryBrowser";
 import CategoryValues from "./pages/CategoryValues";
 import LoanDesk from "./pages/LoanDesk";
 import People from "./pages/People";
@@ -38,6 +35,12 @@ function LegacyLoansRedirect() {
   const params = new URLSearchParams(location.search);
   params.set("mode", "personnes");
   return <Navigate to={`/prets?${params}`} replace />;
+}
+
+function LegacyCategoryRedirect() {
+  const location = useLocation();
+  const categoryId = new URLSearchParams(location.search).get("categoryId");
+  return <Navigate to={categoryId ? `/clothes?categoryId=${encodeURIComponent(categoryId)}` : "/clothes"} replace />;
 }
 
 function RequireAuth({ children }: { children: ReactNode }) {
@@ -100,9 +103,11 @@ export default function App() {
         <Route path="/clothes/new" element={<ClothingForm />} />
         <Route path="/clothes/:id" element={<ClothingDetail />} />
         <Route path="/clothes/:id/edit" element={<ClothingForm />} />
-        <Route path="/categories" element={<Categories />} />
-        <Route path="/locations" element={<Locations />} />
-        <Route path="/par-categorie" element={<CategoryBrowser />} />
+        {/* Anciennes adresses : la structure vit désormais dans Paramètres, et « Par catégorie »
+            est le filtre Catégorie de la liste des costumes. Les favoris continuent de marcher. */}
+        <Route path="/categories" element={<Navigate to="/settings?onglet=categories" replace />} />
+        <Route path="/locations" element={<Navigate to="/settings?onglet=emplacements" replace />} />
+        <Route path="/par-categorie" element={<LegacyCategoryRedirect />} />
         <Route path="/valeur-par-categorie" element={<CategoryValues />} />
         <Route path="/prets" element={<LoanDesk />} />
         <Route path="/emprunts" element={<LegacyLoansRedirect />} />

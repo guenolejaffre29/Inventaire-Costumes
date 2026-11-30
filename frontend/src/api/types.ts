@@ -124,6 +124,11 @@ export interface DashboardStatistics {
   totalQuantity: number;
   totalCategories: number;
   itemsToRepair: number;
+  /** Pièces actuellement prêtées, et chez combien de personnes. */
+  piecesOnLoan: number;
+  borrowersCount: number;
+  /** Parmi ces personnes, celles qui n'ont pas donné de chèque de caution. */
+  borrowersWithoutDeposit: number;
   distributionByCategory: { label: string; count: number }[];
   distributionByCondition: { label: string; count: number }[];
 }

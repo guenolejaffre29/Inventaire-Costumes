@@ -117,9 +117,9 @@ function PersonRow({
               {person.activeLoanCount} pièce{person.activeLoanCount > 1 ? "s" : ""} en cours
             </span>
           ) : person.pastLoanCount > 0 ? (
-            `${person.pastLoanCount} emprunt${person.pastLoanCount > 1 ? "s" : ""} rendu${person.pastLoanCount > 1 ? "s" : ""}`
+            `${person.pastLoanCount} prêt${person.pastLoanCount > 1 ? "s" : ""} rendu${person.pastLoanCount > 1 ? "s" : ""}`
           ) : (
-            "aucun emprunt"
+            "aucun prêt"
           )}
         </span>
       </Link>
@@ -143,7 +143,7 @@ function PersonRow({
         {canEdit && (
           <>
             <Button variant="ghost" className="text-xs px-2 py-1" onClick={onEdit}>
-              Renommer
+              Modifier
             </Button>
             <Button variant="ghost" className="text-xs px-2 py-1 text-red-600" onClick={onDelete} disabled={isDeleting}>
               Supprimer
@@ -239,27 +239,16 @@ export default function People() {
         .
       </p>
 
-      {canEdit &&
-        (editing ? (
-          <PersonForm
-            title="Modifier une personne"
-            value={editing.input}
-            onChange={(input) => setEditing({ ...editing, input })}
-            onSubmit={() => updateMutation.mutate()}
-            onCancel={() => setEditing(null)}
-            submitLabel="Enregistrer"
-            isPending={updateMutation.isPending}
-          />
-        ) : (
-          <PersonForm
-            title="Ajouter une personne"
-            value={form}
-            onChange={setForm}
-            onSubmit={() => createMutation.mutate()}
-            submitLabel="Ajouter"
-            isPending={createMutation.isPending}
-          />
-        ))}
+      {canEdit && (
+        <PersonForm
+          title="Ajouter une personne"
+          value={form}
+          onChange={setForm}
+          onSubmit={() => createMutation.mutate()}
+          submitLabel="Ajouter"
+          isPending={createMutation.isPending}
+        />
+      )}
 
       {confirmDelete && (
         <ConfirmBar
@@ -321,7 +310,21 @@ export default function People() {
                 )}
                 <Card className="p-2">
                   <ul className="divide-y divide-gray-100 dark:divide-gray-800">
-                    {section.members.map((person) => (
+                    {section.members.map((person) =>
+                      // Le formulaire s'ouvre à la place de la ligne, pas tout en haut de la page.
+                      editing?.id === person.id ? (
+                        <li key={person.id} className="p-1">
+                          <PersonForm
+                            title={`Modifier « ${person.name} »`}
+                            value={editing.input}
+                            onChange={(input) => setEditing({ ...editing, input })}
+                            onSubmit={() => updateMutation.mutate()}
+                            onCancel={() => setEditing(null)}
+                            submitLabel="Enregistrer"
+                            isPending={updateMutation.isPending}
+                          />
+                        </li>
+                      ) : (
                       <PersonRow
                         key={person.id}
                         person={person}
@@ -336,7 +339,8 @@ export default function People() {
                         onDelete={() => askDelete(person)}
                         onToggleDeposit={(depositCheck) => depositMutation.mutate({ id: person.id, depositCheck })}
                       />
-                    ))}
+                      ),
+                    )}
                   </ul>
                 </Card>
               </div>

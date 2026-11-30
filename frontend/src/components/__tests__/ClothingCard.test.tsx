@@ -43,9 +43,9 @@ describe("ClothingCard", () => {
     expect(screen.getByText("Disponible : 3/3")).toBeInTheDocument();
   });
 
-  it("affiche un badge « emprunté(s) » seulement si au moins une pièce est empruntée", () => {
+  it("affiche un badge « prêté(s) » seulement si au moins une pièce est prêtée", () => {
     const { rerender } = renderCard(makeItem({ activeLoans: [] }));
-    expect(screen.queryByText(/emprunté/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/prêté/)).not.toBeInTheDocument();
 
     rerender(
       <MemoryRouter>
@@ -57,7 +57,7 @@ describe("ClothingCard", () => {
         />
       </MemoryRouter>,
     );
-    expect(screen.getByText("1 emprunté")).toBeInTheDocument();
+    expect(screen.getByText("1 prêté")).toBeInTheDocument();
   });
 
   it("affiche la catégorie quand elle est renseignée", () => {

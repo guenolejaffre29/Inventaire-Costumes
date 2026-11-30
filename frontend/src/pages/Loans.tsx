@@ -30,7 +30,7 @@ function LoanRow({ loan }: { loan: Loan }) {
         {loan.returnedAt ? (
           <Badge tone="gray">Rendu le {formatDate(loan.returnedAt)}</Badge>
         ) : (
-          <Badge tone="amber">Emprunté le {formatDate(loan.lentAt)}</Badge>
+          <Badge tone="amber">Prêté le {formatDate(loan.lentAt)}</Badge>
         )}
       </div>
     </li>
@@ -58,8 +58,8 @@ function CurrentBorrowersList({ onSelect }: { onSelect: (personId: string) => vo
     return (
       <EmptyState
         icon="✅"
-        title="Aucun emprunt en cours"
-        description="Tous les costumes sont rentrés. Utilisez la recherche ci-dessus pour retrouver un emprunt passé."
+        title="Aucun prêt en cours"
+        description="Tous les costumes sont rentrés. Utilisez la recherche ci-dessus pour retrouver un prêt passé."
       />
     );
   }
@@ -151,7 +151,7 @@ function BorrowerDetail({
       )}
 
       {data && data.total === 0 && (
-        <EmptyState icon="📭" title="Aucun emprunt" description="Cette personne n'a jamais emprunté de costume." />
+        <EmptyState icon="📭" title="Aucun prêt" description="Rien n'a encore été prêté à cette personne." />
       )}
 
       {activeLoans.length > 0 && (
@@ -219,7 +219,7 @@ export function LoansByPerson() {
           <Card className="p-4">
             <TextField
               label="Rechercher une personne"
-              placeholder="Nom de l'emprunteur…"
+              placeholder="Nom de la personne…"
               value={search}
               onChange={(e) => setParam("recherche", e.target.value)}
             />
@@ -249,7 +249,7 @@ function SearchResults({ loans, onSelect }: { loans: Loan[]; onSelect: (personId
 
   if (people.length === 0) {
     return (
-      <EmptyState icon="📭" title="Aucun prêt trouvé" description="Personne portant ce nom n'a jamais emprunté de costume." />
+      <EmptyState icon="📭" title="Aucun prêt trouvé" description="Aucun prêt pour une personne portant ce nom." />
     );
   }
 

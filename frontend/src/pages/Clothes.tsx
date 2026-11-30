@@ -30,7 +30,10 @@ function useFilters() {
 
 export default function Clothes() {
   const { params, get, set, setParams } = useFilters();
-  const [showFilters, setShowFilters] = useState(false);
+  // Ouverts d'office quand on arrive avec un filtre déjà posé (ex. depuis la page Valeur).
+  const [showFilters, setShowFilters] = useState(() =>
+    ["categoryId", "locationId", "conditionId", "status"].some((key) => params.get(key)),
+  );
   const [importResult, setImportResult] = useState<ImportSummary | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();

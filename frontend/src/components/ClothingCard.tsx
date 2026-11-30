@@ -23,7 +23,7 @@ export function ClothingCard({ item }: { item: ClothingItem }) {
           </span>
           {item.activeLoans.length > 0 && (
             <Badge tone="amber">
-              {item.activeLoans.length} emprunté{item.activeLoans.length > 1 ? "s" : ""}
+              {item.activeLoans.length} prêté{item.activeLoans.length > 1 ? "s" : ""}
             </Badge>
           )}
         </div>

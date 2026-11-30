@@ -15,7 +15,7 @@ export function ClothingTable({ items, linkState }: { items: ClothingItem[]; lin
           <th className="py-2 pr-4 font-medium">Catégorie</th>
           <th className="py-2 pr-4 font-medium">État</th>
           <th className="py-2 pr-4 font-medium">Disponible</th>
-          <th className="py-2 pr-4 font-medium">Emprunté par</th>
+          <th className="py-2 pr-4 font-medium">Prêté à</th>
         </tr>
       </thead>
       <tbody>
@@ -36,8 +36,9 @@ export function ClothingTable({ items, linkState }: { items: ClothingItem[]; lin
               {item.availableQuantity}/{item.quantity}
             </td>
             <td className="py-2 pr-4">
+              {/* La colonne Disponible dit déjà « tout est là » : ici, seulement qui a quoi. */}
               {item.activeLoans.length === 0 ? (
-                <Badge tone="green">Disponible</Badge>
+                <span className="text-gray-400">—</span>
               ) : (
                 <Badge tone="amber">{item.activeLoans.map((l) => l.borrowerName).join(", ")}</Badge>
               )}

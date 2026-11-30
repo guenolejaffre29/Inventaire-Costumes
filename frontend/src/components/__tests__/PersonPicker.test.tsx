@@ -77,4 +77,17 @@ describe("PersonPicker", () => {
     expect(screen.getByLabelText("Tranche d'âge")).toHaveValue("ados");
     expect(screen.getByLabelText("Personne")).toHaveValue("2");
   });
+
+  it("permet de choisir une personne en tapant son nom", async () => {
+    const user = userEvent.setup();
+    const { onSelect } = renderPicker();
+    await user.type(screen.getByLabelText("Rechercher par nom"), "maiw");
+    await user.click(screen.getByRole("button", { name: "Maiwenn Ado" }));
+    expect(onSelect).toHaveBeenCalledWith("2");
+  });
+
+  it("prévient quand la personne choisie n'a pas de chèque de caution", () => {
+    render(<PersonPicker people={people} selectedPersonId="4" onSelect={vi.fn()} />);
+    expect(screen.getByRole("note")).toHaveTextContent("Yann Sonneur n'a pas encore donné de chèque de caution");
+  });
 });

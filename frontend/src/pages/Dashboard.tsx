@@ -3,33 +3,55 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { listInventoryMovements } from "../api/activity";
 import { fetchDashboardStatistics } from "../api/dashboard";
+import { canWriteInventory } from "../api/types";
 import { Card, Spinner } from "../components/ui";
+import { useAuth } from "../context/AuthContext";
 import { getRecentItems } from "../lib/recentItems";
 
-const NAV_SHORTCUTS = [
-  { to: "/clothes", label: "Costumes", icon: "👕" },
-  { to: "/prets", label: "Prêts", icon: "🔁" },
-  { to: "/personnes", label: "Personnes", icon: "👥" },
-  { to: "/par-categorie", label: "Par catégorie", icon: "🗃️" },
-  { to: "/history", label: "Historique", icon: "📜" },
+/** Actions courantes en un clic, plutôt qu'une copie du menu. */
+const ACTION_SHORTCUTS = [
+  { to: "/prets", label: "Prêter", icon: "📤", write: true },
+  { to: "/prets?mode=entree", label: "Enregistrer un retour", icon: "📥", write: true },
+  { to: "/clothes/new", label: "Ajouter un costume", icon: "➕", write: true },
+  { to: "/prets?mode=personnes", label: "Qui a quoi ?", icon: "👥", write: false },
 ];
 
 function formatDateTime(iso: string): string {
   return new Date(iso).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" });
 }
 
-function StatTile({ label, value, tone = "default" }: { label: string; value: string | number; tone?: "default" | "warning" }) {
-  return (
-    <Card className="p-4">
+function StatTile({
+  label,
+  value,
+  detail,
+  to,
+  tone = "default",
+}: {
+  label: string;
+  value: string | number;
+  detail?: string;
+  to?: string;
+  tone?: "default" | "warning";
+}) {
+  const content = (
+    <Card className={`p-4 h-full ${to ? "hover:border-brand-400 transition-colors" : ""}`}>
       <div className="text-sm text-gray-500 dark:text-gray-400">{label}</div>
       <div className={`text-2xl font-semibold mt-1 ${tone === "warning" ? "text-amber-600 dark:text-amber-400" : ""}`}>
         {value}
       </div>
+      {detail && <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{detail}</div>}
     </Card>
+  );
+  return to ? (
+    <Link to={to} className="block">
+      {content}
+    </Link>
+  ) : (
+    content
   );
 }
 
-function RecentItemsCard() {
+function RecentItemsCard({ canWrite }: { canWrite: boolean }) {
   // Lu une seule fois au montage : la liste ne bouge pas tant qu'on reste sur la page.
   const [recent] = useState(getRecentItems);
 
@@ -61,7 +83,7 @@ function RecentItemsCard() {
       )}
 
       <div className="flex flex-wrap gap-2 pt-1">
-        {NAV_SHORTCUTS.map((shortcut) => (
+        {ACTION_SHORTCUTS.filter((shortcut) => canWrite || !shortcut.write).map((shortcut) => (
           <Link
             key={shortcut.to}
             to={shortcut.to}
@@ -130,6 +152,8 @@ function RecentMovementsCard() {
 }
 
 export default function Dashboard() {
+  const { user } = useAuth();
+  const canWrite = canWriteInventory(user?.role);
   const { data, isLoading, isError } = useQuery({
     queryKey: ["dashboard", "statistics"],
     queryFn: fetchDashboardStatistics,
@@ -152,14 +176,34 @@ export default function Dashboard() {
       <h1 className="text-2xl font-semibold">Tableau de bord</h1>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatTile label="Total costumes" value={data.totalItems} />
-        <StatTile label="Quantité totale" value={data.totalQuantity} />
-        <StatTile label="Catégories" value={data.totalCategories} />
-        <StatTile label="Articles à réparer" value={data.itemsToRepair} tone={data.itemsToRepair > 0 ? "warning" : "default"} />
+        <StatTile
+          label="Costumes"
+          value={data.totalItems.toLocaleString("fr-FR")}
+          detail={`${data.totalQuantity.toLocaleString("fr-FR")} pièces au total`}
+          to="/clothes"
+        />
+        <StatTile
+          label="Pièces en prêt"
+          value={data.piecesOnLoan}
+          detail={`chez ${data.borrowersCount} personne${data.borrowersCount > 1 ? "s" : ""}`}
+          to="/prets?mode=entree"
+        />
+        <StatTile
+          label="Sans chèque de caution"
+          value={data.borrowersWithoutDeposit}
+          detail="parmi les personnes qui ont un prêt"
+          to="/personnes"
+          tone={data.borrowersWithoutDeposit > 0 ? "warning" : "default"}
+        />
+        <StatTile
+          label="Articles à réparer"
+          value={data.itemsToRepair}
+          tone={data.itemsToRepair > 0 ? "warning" : "default"}
+        />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-4 items-start">
-        <RecentItemsCard />
+        <RecentItemsCard canWrite={canWrite} />
         <RecentMovementsCard />
       </div>
     </div>

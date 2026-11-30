@@ -27,7 +27,7 @@ const STEPS: Step[] = [
     icon: "🏠",
     title: "Tableau de bord",
     body: [
-      "L'écran d'accueil résume l'inventaire : nombre de costumes, quantité totale, catégories et articles à réparer.",
+      "L'écran d'accueil résume l'inventaire : nombre de costumes, pièces en prêt, personnes concernées et articles à réparer.",
       "Il vous propose aussi de reprendre les dernières fiches consultées, et affiche les derniers mouvements de stock.",
     ],
     to: { path: "/", label: "Voir le tableau de bord" },
@@ -73,22 +73,14 @@ const STEPS: Step[] = [
     to: { path: "/prets", label: "Voir les prêts" },
   },
   {
-    icon: "🗃️",
-    title: "Par catégorie",
-    body: [
-      "Pour préparer un spectacle, choisissez une catégorie et obtenez d'un coup toutes ses pièces sous forme de tableau.",
-      "Depuis une fiche ouverte ainsi, le bouton de retour vous ramène exactement à cette catégorie.",
-    ],
-    to: { path: "/par-categorie", label: "Voir par catégorie" },
-  },
-  {
     icon: "📂",
-    title: "Catégories et Emplacements",
+    title: "Catégories, emplacements et valeur",
     body: [
-      "Ces deux onglets organisent l'inventaire. Les catégories décrivent la nature des pièces, les emplacements disent où elles sont rangées.",
-      "Les deux acceptent des sous-niveaux (par exemple Costumes bretons → Coiffes) et se réordonnent.",
+      "Pour voir toutes les pièces d'une catégorie (préparer un spectacle, par exemple), utilisez le filtre Catégorie de l'onglet Costumes.",
+      "Les catégories et les emplacements se gèrent dans Paramètres : ils acceptent des sous-niveaux (par exemple Filles → Costumes 1900) et se réordonnent.",
+      "L'onglet Valeur donne la valeur estimée de l'inventaire, catégorie par catégorie ; un clic sur une catégorie ouvre ses costumes.",
     ],
-    to: { path: "/categories", label: "Voir les catégories" },
+    to: { path: "/settings?onglet=categories", label: "Voir les catégories" },
   },
   {
     icon: "📜",
@@ -103,7 +95,7 @@ const STEPS: Step[] = [
     icon: "⚙️",
     title: "Paramètres",
     body: [
-      "Vous y changez votre mot de passe et gérez la liste des états (Neuf, Bon état, À réparer…).",
+      "Vous y changez votre mot de passe et gérez la structure de l'inventaire : catégories, emplacements et états (Neuf, Bon état, À réparer…).",
       "C'est aussi là que vous pourrez relancer ce guide à tout moment.",
     ],
     to: { path: "/settings", label: "Voir les paramètres" },
@@ -113,7 +105,7 @@ const STEPS: Step[] = [
     title: "Gérer les comptes",
     adminOnly: true,
     body: [
-      "En tant qu'administrateur, l'onglet Utilisateurs des Paramètres vous permet de créer un compte pour chaque bénévole, avec le rôle adapté : lecteur (consultation seule), modificateur (gère costumes, personnes et emprunts au quotidien), membre (accès complet à l'inventaire) ou administrateur.",
+      "En tant qu'administrateur, l'onglet Utilisateurs des Paramètres vous permet de créer un compte pour chaque bénévole, avec le rôle adapté : lecteur (consultation seule), modificateur (gère costumes, personnes et prêts au quotidien), membre (accès complet à l'inventaire) ou administrateur.",
       "La création affiche un code de connexion à usage unique, valable 48 h, que la personne utilise pour choisir son mot de passe. Aucun mot de passe ne circule jamais entre vous.",
       "Le même mécanisme réinitialise un mot de passe oublié.",
       "Un compte peut être désactivé (réactivable) ou supprimé définitivement. Dans les deux cas ce que la personne a saisi reste dans l'inventaire : seul le nom de l'auteur disparaît.",

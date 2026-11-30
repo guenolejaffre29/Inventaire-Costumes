@@ -129,7 +129,7 @@ export async function importClothesFromCsv(
         if (quantity < activeLoanCount) {
           summary.errors.push({
             row: rowNumber,
-            message: `Quantité ${quantity} inférieure au nombre de pièces actuellement empruntées (${activeLoanCount}), ligne ignorée.`,
+            message: `Quantité ${quantity} inférieure au nombre de pièces actuellement prêtées (${activeLoanCount}), ligne ignorée.`,
           });
           continue;
         }

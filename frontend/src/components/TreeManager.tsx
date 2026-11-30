@@ -102,7 +102,7 @@ export function TreeManager<T extends TreeItem>({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h2 className="text-lg font-semibold">{title}</h2>
 
       {canEdit && (
         <Card className="p-4 flex flex-col gap-3">

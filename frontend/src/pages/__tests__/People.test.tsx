@@ -45,10 +45,10 @@ async function renderPeople(role: UserRole) {
 }
 
 describe("People — droits selon le rôle", () => {
-  it("member peut ajouter, renommer et supprimer une personne", async () => {
+  it("member peut ajouter, modifier et supprimer une personne", async () => {
     await renderPeople("member");
     expect(screen.getByText("Ajouter une personne")).toBeInTheDocument();
-    expect(screen.getByText("Renommer")).toBeInTheDocument();
+    expect(screen.getByText("Modifier")).toBeInTheDocument();
     expect(screen.getByText("Supprimer")).toBeInTheDocument();
   });
 
@@ -56,7 +56,7 @@ describe("People — droits selon le rôle", () => {
     await renderPeople("viewer");
     expect(screen.getByText("Erwan")).toBeInTheDocument();
     expect(screen.queryByText("Ajouter une personne")).not.toBeInTheDocument();
-    expect(screen.queryByText("Renommer")).not.toBeInTheDocument();
+    expect(screen.queryByText("Modifier")).not.toBeInTheDocument();
     expect(screen.queryByText("Supprimer")).not.toBeInTheDocument();
   });
 

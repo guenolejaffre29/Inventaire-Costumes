@@ -114,7 +114,7 @@ export function UserAdmin() {
         </form>
         <p className="text-xs text-gray-500 dark:text-gray-400">
           <strong>Lecteur</strong> : consultation seule. <strong>Modificateur</strong> : gère costumes, personnes et
-          emprunts au quotidien, sans créer de catégorie ni de compte. <strong>Membre</strong> : accès complet à
+          prêts au quotidien, sans créer de catégorie ni de compte. <strong>Membre</strong> : accès complet à
           l'inventaire, y compris catégories/emplacements/états.
         </p>
         {lastActivationCode && (
@@ -194,7 +194,7 @@ export function UserAdmin() {
                     irréversible.
                   </p>
                   <p className="text-xs text-red-700 dark:text-red-400">
-                    Les costumes, personnes et emprunts que cette personne a saisis restent dans l'inventaire ; seul
+                    Les costumes, personnes et prêts que cette personne a saisis restent dans l'inventaire ; seul
                     le nom de l'auteur disparaît. Si elle utilise l'application hors ligne, les actions qu'elle n'a pas
                     encore synchronisées seront refusées et donc perdues.
                   </p>

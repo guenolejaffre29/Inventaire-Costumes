@@ -236,7 +236,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
       const activeLoanCount = await countActiveLoans(app.prisma, id);
       if (newQuantity < activeLoanCount) {
         throw new ValidationError(
-          `Impossible de descendre à ${newQuantity} : ${activeLoanCount} pièce(s) actuellement empruntée(s).`,
+          `Impossible de descendre à ${newQuantity} : ${activeLoanCount} pièce(s) actuellement prêtée(s).`,
         );
       }
     }
@@ -286,7 +286,7 @@ export default async function clothingRoutes(app: FastifyInstance) {
       const activeLoanCount = await countActiveLoans(app.prisma, id);
       if (newQuantity < activeLoanCount) {
         throw new ValidationError(
-          `Impossible de descendre à ${newQuantity} : ${activeLoanCount} pièce(s) actuellement empruntée(s).`,
+          `Impossible de descendre à ${newQuantity} : ${activeLoanCount} pièce(s) actuellement prêtée(s).`,
         );
       }
     }
@@ -341,8 +341,8 @@ export default async function clothingRoutes(app: FastifyInstance) {
       where: { id: loanId, clothingItemId: id },
       include: { person: { select: { name: true } } },
     });
-    if (!loan) throw new NotFoundError("Emprunt");
-    if (loan.returnedAt) throw new ValidationError("Cet emprunt a déjà été rendu.");
+    if (!loan) throw new NotFoundError("Prêt");
+    if (loan.returnedAt) throw new ValidationError("Ce prêt a déjà été rendu.");
 
     await returnLoan(app.prisma, loanId, new Date());
     await logActivity(app.prisma, {
@@ -351,6 +351,40 @@ export default async function clothingRoutes(app: FastifyInstance) {
       entityId: loanId,
       action: "update",
       summary: `${request.user!.displayName} a enregistré le retour de « ${existing.name} » par ${loan.person.name}`,
+    });
+
+    const item = await app.prisma.clothingItem.findFirstOrThrow({ where: { id }, include: CLOTHING_INCLUDE });
+    reply.send({ item: withAvailability(item) });
+  });
+
+  /** Annule un retour enregistré par erreur : le prêt redevient « en cours », avec sa date de
+   * sortie d'origine (plutôt qu'un nouveau prêt daté de maintenant). */
+  app.post("/:id/loans/:loanId/undo-return", { preHandler: app.requireInventoryWrite }, async (request, reply) => {
+    const { id, loanId } = request.params as { id: string; loanId: string };
+    const userId = request.user!.id;
+
+    const existing = await app.prisma.clothingItem.findFirst({ where: { id } });
+    if (!existing) throw new NotFoundError("Costume");
+
+    const loan = await app.prisma.loan.findFirst({
+      where: { id: loanId, clothingItemId: id },
+      include: { person: { select: { name: true } } },
+    });
+    if (!loan) throw new NotFoundError("Prêt");
+    if (!loan.returnedAt) throw new ValidationError("Ce prêt est déjà en cours.");
+
+    const activeLoanCount = await countActiveLoans(app.prisma, id);
+    if (activeLoanCount >= existing.quantity) {
+      throw new ValidationError("Cette pièce a déjà été prêtée à nouveau : impossible d'annuler le retour.");
+    }
+
+    await app.prisma.loan.update({ where: { id: loanId }, data: { returnedAt: null } });
+    await logActivity(app.prisma, {
+      userId,
+      entityType: "loan",
+      entityId: loanId,
+      action: "update",
+      summary: `${request.user!.displayName} a annulé le retour de « ${existing.name} » par ${loan.person.name}`,
     });
 
     const item = await app.prisma.clothingItem.findFirstOrThrow({ where: { id }, include: CLOTHING_INCLUDE });
