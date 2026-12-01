@@ -44,7 +44,7 @@ describe("NewInventory", () => {
     });
     renderPage();
     expect(await screen.findByText(/Démarrer un nouvel inventaire/)).toBeInTheDocument();
-    expect(screen.getByText("Sur Railway")).toBeInTheDocument();
+    expect(screen.getByText("Sur un VPS OVH")).toBeInTheDocument();
     expect(screen.getByText("Retour à la connexion")).toBeInTheDocument();
   });
 });
