@@ -71,6 +71,7 @@ model User {
   activityLogs        ActivityLog[]
   loans               Loan[]
   people              Person[]
+  inventoryCounts     InventoryCount[]
 
   @@map("users")
 }
@@ -189,8 +190,9 @@ model ClothingItem {
   createdAt       DateTime       @default(now()) @map("created_at")
   updatedAt       DateTime       @updatedAt @map("updated_at")
 
-  movements InventoryMovement[]
-  loans     Loan[]
+  movements      InventoryMovement[]
+  loans          Loan[]
+  inventoryCount InventoryCount?
 
   @@unique([reference])
   @@index([userId, categoryId])
@@ -251,6 +253,27 @@ model InventoryMovement {
 
   @@index([clothingItemId])
   @@map("inventory_movements")
+}
+
+/// Comptage du « Mode inventaire » : le nombre de pièces réellement vues en rayon pour un
+/// article, en attente d'être appliqué. Ces lignes ne touchent jamais `clothing_items` tant
+/// que « Tout finir » n'a pas été confirmé ; elles survivent donc à un changement d'onglet,
+/// d'appareil ou à une déconnexion : la session reste en cours aussi longtemps qu'il le faut.
+model InventoryCount {
+  id                 String       @id @default(uuid())
+  clothingItemId     String       @unique @map("clothing_item_id")
+  clothingItem       ClothingItem @relation(fields: [clothingItemId], references: [id], onDelete: Cascade)
+  /// Pièces comptées physiquement en rayon (les pièces prêtées ne peuvent pas être vues).
+  countedQuantity    Int          @map("counted_quantity")
+  /// Prêts en cours au moment du comptage : figés ici pour qu'un prêt ou un retour fait après
+  /// le comptage ne soit ni compté deux fois, ni oublié. Nouveau total = compté + ce nombre.
+  activeLoansAtCount Int          @map("active_loans_at_count")
+  userId             String?      @map("user_id")
+  user               User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt          DateTime     @default(now()) @map("created_at")
+  updatedAt          DateTime     @updatedAt @map("updated_at")
+
+  @@map("inventory_counts")
 }
 
 model ActivityLog {

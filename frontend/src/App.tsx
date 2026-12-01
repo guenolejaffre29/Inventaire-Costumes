@@ -18,6 +18,7 @@ import CategoryValues from "./pages/CategoryValues";
 import LoanDesk from "./pages/LoanDesk";
 import People from "./pages/People";
 import History from "./pages/History";
+import InventoryMode from "./pages/InventoryMode";
 import Settings from "./pages/Settings";
 
 function FullPageSpinner() {
@@ -112,6 +113,7 @@ export default function App() {
         <Route path="/prets" element={<LoanDesk />} />
         <Route path="/emprunts" element={<LegacyLoansRedirect />} />
         <Route path="/personnes" element={<People />} />
+        <Route path="/mode-inventaire" element={<InventoryMode />} />
         <Route path="/history" element={<History />} />
         <Route path="/settings" element={<Settings />} />
       </Route>
