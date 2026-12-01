@@ -58,8 +58,9 @@ export default function NewInventory() {
               les ports 80 et 443.
             </li>
             <li>
-              Dans <strong>Domaines → Zone DNS</strong>, faites pointer un nom de domaine (enregistrement{" "}
-              <code>A</code>) vers l'adresse IP du nouveau VPS.
+              Choisissez un <strong>nouveau nom de domaine</strong>, différent de celui de
+              l'inventaire actuel. Dans <strong>Domaines → Zone DNS</strong>, faites-le pointer
+              (enregistrement <code>A</code>) vers l'adresse IP du nouveau VPS.
             </li>
             <li>
               Sur le VPS : clonez le dépôt, puis <code>cp .env.example .env</code> et renseignez{" "}
