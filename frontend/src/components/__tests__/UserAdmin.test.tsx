@@ -100,8 +100,8 @@ describe("Gestion des comptes", () => {
     const usersApi = await import("../../api/users");
 
     const memberRow = row(list, "Un Membre");
-    await user.selectOptions(memberRow.getByLabelText("Rôle de Un Membre"), "Modificateur");
+    await user.selectOptions(memberRow.getByLabelText("Rôle de Un Membre"), "Lecteur");
 
-    expect(usersApi.updateUser).toHaveBeenCalledWith("u-member", { role: "editor" });
+    expect(usersApi.updateUser).toHaveBeenCalledWith("u-member", { role: "viewer" });
   });
 });

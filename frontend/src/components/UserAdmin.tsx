@@ -10,15 +10,17 @@ import { toUserMessage } from "../lib/errorMessage";
 const ROLE_LABELS: Record<UserRole, string> = {
   superadmin: "Superadministrateur",
   admin: "Administrateur",
-  member: "Membre",
-  editor: "Modificateur",
+  member: "Modificateur",
+  // Ancien rôle restreint, plus attribuable : seuls d'éventuels comptes existants l'ont encore.
+  editor: "Modificateur restreint (ancien)",
   viewer: "Lecteur",
 };
 
 // superadmin n'est jamais dans cette liste : compte fondateur unique, non attribuable
 // (voir backend/src/modules/users/schemas.ts). "admin" y figure mais n'est proposé, à la
 // création comme au changement de rôle, qu'au superadministrateur (voir isSuperAdmin plus bas).
-const ASSIGNABLE_ROLE_OPTIONS: UserRole[] = ["viewer", "editor", "member", "admin"];
+// "editor" (ancien modificateur restreint) n'est plus proposé.
+const ASSIGNABLE_ROLE_OPTIONS: UserRole[] = ["viewer", "member", "admin"];
 
 export function UserAdmin() {
   const queryClient = useQueryClient();
@@ -113,9 +115,8 @@ export function UserAdmin() {
           </Button>
         </form>
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          <strong>Lecteur</strong> : consultation seule. <strong>Modificateur</strong> : gère costumes, personnes et
-          prêts au quotidien, sans créer de catégorie ni de compte. <strong>Membre</strong> : accès complet à
-          l'inventaire, y compris catégories/emplacements/états.
+          <strong>Lecteur</strong> : consultation seule. <strong>Modificateur</strong> : accès complet à
+          l'inventaire, y compris catégories/emplacements/états, sans gérer les comptes.
         </p>
         {lastActivationCode && (
           <p className="text-sm bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 rounded-lg px-3 py-2">
@@ -146,6 +147,11 @@ export function UserAdmin() {
                     disabled={changeRoleMutation.isPending}
                     onChange={(e) => changeRoleMutation.mutate({ id: user.id, role: e.target.value as UserRole })}
                   >
+                    {user.role === "editor" && (
+                      <option value="editor" disabled>
+                        {ROLE_LABELS.editor}
+                      </option>
+                    )}
                     {ASSIGNABLE_ROLE_OPTIONS.map(
                       (r) =>
                         (r !== "admin" || isSuperAdmin) && (

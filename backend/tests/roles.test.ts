@@ -290,7 +290,7 @@ describe("Rôles editor et viewer", () => {
   });
 
   describe("changement de rôle d'un compte existant", () => {
-    it("un admin peut faire passer un membre modificateur puis lecteur", async () => {
+    it("un admin peut faire passer un membre lecteur, mais plus en ancien rôle editor", async () => {
       const member = await createUserDirectly(app, "member");
 
       const toEditor = await request(app.server)
@@ -298,8 +298,7 @@ describe("Rôles editor et viewer", () => {
         .set("Cookie", adminCookie)
         .set(CSRF_HEADER)
         .send({ role: "editor" });
-      expect(toEditor.status).toBe(200);
-      expect(toEditor.body.user.role).toBe("editor");
+      expect(toEditor.status).toBe(400);
 
       const toViewer = await request(app.server)
         .patch(`/api/users/${member.user.id}`)
@@ -323,14 +322,13 @@ describe("Rôles editor et viewer", () => {
   });
 
   describe("création des comptes editor/viewer par un admin", () => {
-    it("un admin peut créer un compte editor et un compte viewer", async () => {
+    it("un admin peut créer un compte viewer, mais plus un compte editor (rôle retiré)", async () => {
       const editorRes = await request(app.server)
         .post("/api/users")
         .set("Cookie", adminCookie)
         .set(CSRF_HEADER)
         .send({ email: `nouvel-editor-${sfx}@example.com`, displayName: "Nouvel Editor", role: "editor" });
-      expect(editorRes.status).toBe(201);
-      expect(editorRes.body.user.role).toBe("editor");
+      expect(editorRes.status).toBe(400);
 
       const viewerRes = await request(app.server)
         .post("/api/users")

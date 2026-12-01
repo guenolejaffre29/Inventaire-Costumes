@@ -105,7 +105,7 @@ const STEPS: Step[] = [
     title: "Gérer les comptes",
     adminOnly: true,
     body: [
-      "En tant qu'administrateur, l'onglet Utilisateurs des Paramètres vous permet de créer un compte pour chaque bénévole, avec le rôle adapté : lecteur (consultation seule), modificateur (gère costumes, personnes et prêts au quotidien), membre (accès complet à l'inventaire) ou administrateur.",
+      "En tant qu'administrateur, l'onglet Utilisateurs des Paramètres vous permet de créer un compte pour chaque bénévole, avec le rôle adapté : lecteur (consultation seule), modificateur (accès complet à l'inventaire) ou administrateur.",
       "La création affiche un code de connexion à usage unique, valable 48 h, que la personne utilise pour choisir son mot de passe. Aucun mot de passe ne circule jamais entre vous.",
       "Le même mécanisme réinitialise un mot de passe oublié.",
       "Un compte peut être désactivé (réactivable) ou supprimé définitivement. Dans les deux cas ce que la personne a saisi reste dans l'inventaire : seul le nom de l'auteur disparaît.",

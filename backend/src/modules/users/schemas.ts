@@ -2,7 +2,9 @@ import { z } from "zod";
 
 // superadmin n'est jamais attribuable via l'API (voir routes.ts : posé uniquement par la
 // migration, sur le compte fondateur).
-const ASSIGNABLE_ROLES = ["admin", "member", "editor", "viewer"] as const;
+// "member" est affiché « Modificateur » dans l'interface. "editor" (ancien modificateur
+// restreint) n'est plus attribuable ; la valeur reste en base pour les comptes existants.
+const ASSIGNABLE_ROLES = ["admin", "member", "viewer"] as const;
 
 export const createUserSchema = z.object({
   email: z.string().email(),
