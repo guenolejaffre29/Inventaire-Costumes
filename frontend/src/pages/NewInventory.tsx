@@ -50,29 +50,31 @@ export default function NewInventory() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold">Sur Railway</h2>
+          <h2 className="text-sm font-semibold">Sur un VPS OVH</h2>
           <ol className="text-sm text-gray-700 dark:text-gray-300 flex flex-col gap-2 list-decimal list-inside">
             <li>
-              <strong>New Project</strong> → <em>Deploy from GitHub repo</em> → un nouveau projet
-              séparé, pas un service ajouté à celui-ci.
+              Commandez un <strong>nouveau VPS</strong> (Ubuntu) dans l'espace client OVH et installez
+              Docker dessus. N'utilisez pas le VPS de l'inventaire actuel : les deux se disputeraient
+              les ports 80 et 443.
             </li>
             <li>
-              <strong>New → Database → PostgreSQL</strong> dans ce nouveau projet.
+              Dans <strong>Domaines → Zone DNS</strong>, faites pointer un nom de domaine (enregistrement{" "}
+              <code>A</code>) vers l'adresse IP du nouveau VPS.
             </li>
             <li>
-              Onglet <strong>Variables</strong> du service applicatif : <code>DATABASE_URL</code>{" "}
-              (référence à ce nouveau Postgres), <code>COOKIE_SECRET</code> (une nouvelle valeur,{" "}
-              <code>openssl rand -hex 32</code>), <code>CORS_ORIGIN</code> et{" "}
-              <code>NODE_ENV=production</code>.
+              Sur le VPS : clonez le dépôt, puis <code>cp .env.example .env</code> et renseignez{" "}
+              <code>POSTGRES_PASSWORD</code> et <code>COOKIE_SECRET</code> (de nouvelles valeurs,{" "}
+              <code>openssl rand -hex 32</code>), <code>DOMAIN</code> (le nom de domaine) et{" "}
+              <code>PUBLIC_ORIGIN</code> (<code>https://</code> + ce domaine).
             </li>
             <li>
-              <strong>Settings → Networking → Generate Domain</strong>, puis reportez l'adresse
-              dans <code>CORS_ORIGIN</code>.
+              Lancez <code>docker compose up -d --build</code> : Caddy obtient le certificat HTTPS tout
+              seul.
             </li>
             <li>Ouvrez cette adresse immédiatement pour faire la configuration vous-même.</li>
           </ol>
           <p className="text-xs text-gray-500 dark:text-gray-400">
-            Détail complet dans la section « Déploiement sur Railway » du README du projet.
+            Détail complet dans la section « 10. Déploiement » du README du projet.
           </p>
         </div>
 
