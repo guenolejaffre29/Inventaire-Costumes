@@ -64,10 +64,10 @@ export default function AppShell() {
   }, [menuOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col md:h-screen md:overflow-hidden">
       <OfflineBanner />
-      <div className="flex-1 flex flex-col md:flex-row">
-      <aside className="hidden md:flex md:w-64 md:flex-col md:border-r md:border-gray-200 md:dark:border-gray-800 md:p-4 md:gap-6">
+      <div className="flex-1 flex flex-col md:flex-row md:min-h-0">
+      <aside className="hidden md:flex md:w-64 md:shrink-0 md:overflow-y-auto md:flex-col md:border-r md:border-gray-200 md:dark:border-gray-800 md:p-4 md:gap-6">
         <div className="flex items-center gap-2 px-2">
           <span className="text-2xl">👕</span>
           <span className="font-semibold text-lg">Inventaire</span>
@@ -169,9 +169,12 @@ export default function AppShell() {
         </div>
       )}
 
-      <main className="flex-1 p-4 md:p-8 max-w-6xl mx-auto w-full">
-        <Outlet />
-      </main>
+      {/* Sur ordinateur, seul ce conteneur défile : le menu latéral reste fixe. */}
+      <div className="flex-1 md:min-h-0 md:overflow-y-auto">
+        <main className="p-4 md:p-8 max-w-6xl mx-auto w-full">
+          <Outlet />
+        </main>
+      </div>
       </div>
     </div>
   );
