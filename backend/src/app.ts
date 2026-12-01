@@ -16,6 +16,7 @@ import loansRoutes from "./modules/loans/routes.js";
 import peopleRoutes from "./modules/people/routes.js";
 import activityLogRoutes from "./modules/activity-log/routes.js";
 import dashboardRoutes from "./modules/dashboard/routes.js";
+import inventoryCountsRoutes from "./modules/inventory-counts/routes.js";
 
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
@@ -45,6 +46,7 @@ export async function buildApp(): Promise<FastifyInstance> {
   await app.register(peopleRoutes, { prefix: "/api/people" });
   await app.register(activityLogRoutes, { prefix: "/api/activity-log" });
   await app.register(dashboardRoutes, { prefix: "/api/dashboard" });
+  await app.register(inventoryCountsRoutes, { prefix: "/api/inventory-counts" });
 
   // En dernier : le gestionnaire « route inconnue » de ce plugin ne doit pas intercepter les routes d'API.
   await app.register(staticFrontendPlugin);

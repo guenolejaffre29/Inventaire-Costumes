@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: "/clothes", label: "Costumes", icon: "👕" },
   { to: "/prets", label: "Prêts", icon: "🔁" },
   { to: "/personnes", label: "Personnes", icon: "👥" },
+  { to: "/mode-inventaire", label: "Mode inventaire", icon: "📋" },
   { to: "/valeur-par-categorie", label: "Valeur", icon: "💰" },
   { to: "/history", label: "Historique", icon: "📜" },
   { to: "/settings", label: "Paramètres", icon: "⚙️" },

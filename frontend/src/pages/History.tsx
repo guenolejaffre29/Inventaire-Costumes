@@ -9,6 +9,7 @@ const ACTION_ICON: Record<string, string> = { create: "➕", update: "✏️", d
 
 /** Les prêts ont leur propre icône : sortie (📤) et retour (📥) se repèrent d'un coup d'œil. */
 function iconFor(entry: { entityType: string; action: string }): string {
+  if (entry.entityType === "inventory") return "📋";
   if (entry.entityType === "loan") return entry.action === "create" ? "📤" : "📥";
   return ACTION_ICON[entry.action] ?? "•";
 }
